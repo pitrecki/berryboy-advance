@@ -3,7 +3,7 @@
 Updated **2026-11-30**, for **0.9.2-SNAPSHOT**. Latest published phone preview:
 [**0.9.1**](https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.1).
 
-**M1–M7 complete within their recorded host/preview scope. Next: M9 demanding-game playback profiles; M8 needs a usable BBOS target.**
+**M1–M7 and M9 complete within their recorded host/preview scope. Next acceptance: M8 on a usable BBOS target. The 0.9.2 preview awaits the release decision.**
 Use the supplied games and existing frontend. New CPU/DMA/VRAM investigations
 need a demonstrated milestone blocker or an explicit user priority.
 
@@ -25,9 +25,10 @@ Prix race; Tony Hawk 2 has a naturally completed timed run with a landed trick
 and retained score. Doom II now reaches Entryway's exit and intermission.
 Mario & Luigi wins the first Bowser battle, saves at Toadtown Square and cold-loads
 that progress through File 1. Its real save attempt exposed an EEPROM readback
-failure, now corrected with host/export/actual-CLDC regressions. The next host
-deliverable is measured playback in these four active scenes; native BBOS
-behavior remains a separate target dependency.
+failure, now corrected with host/export/actual-CLDC regressions. M9 now adds
+isolated profiles for all four active scenes, with exact RGB/PCM and complete
+cold endpoint states. Doom's exit route is rechecked after the EEPROM change.
+Native BBOS behavior remains the next target dependency.
 
 The previous queue put hardware-model disagreements ahead of those deliverables.
 Those disagreements remain recorded below; they no longer automatically block
@@ -40,42 +41,46 @@ matrices support a milestone; they do not complete it by themselves.
 
 | Priority / milestone | User-visible result | Acceptance and evidence | Dependency / status |
 | --- | --- | --- | --- |
-| **1. M9 — Demanding-game playback baseline** | Show the frame-budget headroom and output continuity during the four accepted M7 games. | Select one active 900-frame window per game from its recorded route. At 1×, full sound and no skips, run two paced warmups and three measured repetitions per scene in isolation. Match the retained per-frame RGB/PCM and complete future state; measure guest work, allocations/GC, bounded queues and produced/consumed PCM. Keep physical presentation/MMAPI measurements in M8. | **3/4 accepted, 2026-11-30.** [F-Zero, Tony Hawk 2 and current-core Doom II baselines](../benchmarks/demanding-playback-baseline-2026-11-30.json) retain exact RGB/PCM and independent cold endpoint states. Next: Mario & Luigi. Retain a focused optimization only if a measured bottleneck and the same workload establish a repeatable benefit; an accepted baseline need not include a code change. |
-| **Parallel. M8 — Native BBOS session and device playback** | Install the package, open a supplied game and use the implemented controls, audio and saves on the target. | Install → open → choose local BIOS/ROM → boot → play → pause/save/load → close/reopen. Verify native input/focus, file permissions and MMAPI. Separately on a Bold 9900, run the sustained suite: 30-second warmup, three 10-minute runs, full sound, no frame skips, native refresh, bounded memory/queues and measured transport losses/latency/A/V drift. | **Blocked on a working BBOS target; physical performance also needs a Bold.** The existing simulator attempt did not confirm app execution. Retry environment work only with new evidence; this gate does not block M9 host work. |
+| **1. M8 — Native BBOS session and device playback** | Install the package, open a supplied game and use the implemented controls, audio and saves on the target. | Install → open → choose local BIOS/ROM → boot → play → pause/save/load → close/reopen. Verify native input/focus, file permissions and MMAPI. Separately on a Bold 9900, run the sustained suite: 30-second warmup, three 10-minute runs, full sound, no frame skips, native refresh, bounded memory/queues and measured transport losses/latency/A/V drift. | **Blocked on a working BBOS target; physical performance also needs a Bold.** The existing simulator attempt did not confirm app execution. Retry environment work only with new runtime evidence; the completed host milestones retain their stated scope. |
 
-### Next executable slice
+### Next gated steps
 
-1. Finish **Mario & Luigi, frames 14403–15303**, during the first Bowser battle.
-   Both current-core cold endpoints are prepared. Cold-replay
-   the start and endpoint; require profile output to match the retained M7
-   RGB/PCM and complete cold endpoint state.
-2. Run two paced warmups, three measured 900-frame repetitions and a separate
-   diagnostic JFR pass sequentially, without overlapping builds/tests/replays.
-   Reuse [M4's procedure](../benchmarks/playback-baseline-2026-11-19.json) and
-   [the reproduction commands](SCENARIOS.md#paced-playback-profiles).
-3. Close the four-scene acceptance matrix. Keep
-   independent-reference mismatches visible and optimize
-   only a demonstrated bottleneck with repeatable same-workload evidence.
+1. The current host milestone pack is complete. The **0.9.2 preview awaits
+   release approval**. After approval, freeze the numeric version, verify the
+   clean release snapshot and publish the reviewed phone package.
+2. With new native runtime evidence, make one bounded M8 attempt:
+   install → open → choose external BIOS/ROM → play → pause/save/load → reopen.
+   Keep actual input/focus, file permissions and MMAPI results alongside the
+   source/package identity. A working BBOS target is currently unavailable.
+3. On an available Bold 9900, perform M8's 30-second warmup and three 10-minute
+   runs, retaining physical frame/audio timing and loss/latency/drift evidence.
+   Further host optimization needs a named repeatable bottleneck or a new user
+   priority; do not expand speculative CPU/DMA/VRAM sweeps.
 
-[M9's first isolated baseline](../benchmarks/demanding-playback-baseline-2026-11-30.json)
-uses **F-Zero frames 5744–6644**, during the active first lap. Guest-work p95 is
-**13.21–14.48 ms** against the native **16.743 ms** frame budget. The three runs
-retain every RGB/PCM frame and the complete independently cold-replayed endpoint;
-queue maximum is **1/2**, with no blocked submissions or capture-buffer losses.
-There are **13–30 producer deadline misses per 900 frames**, with raw lateness
-and GC/allocation data preserved. These scheduling misses remain visible; the
-baseline does not establish physical audio continuity or phone speed. The JFR
-pass is diagnostic and excluded from the three measured repetitions.
+### M9 completed host playback baseline
 
-Tony Hawk 2's **1800–2700** window covers movement, the boardslide and its landing.
-Guest-work p95 is **13.01–14.22 ms**, with **6–41 producer deadline misses per
-900 frames**. All RGB/PCM and complete independent cold endpoint states match;
-queue maximum remains **1/2**, without blocked submissions or capture losses.
+[Four-scene evidence](../benchmarks/demanding-playback-baseline-2026-11-30.json)
+retains two paced warmups, three measured **900-frame** repetitions and one
+separate JFR diagnostic run per scene. All measured and diagnostic RGB/PCM,
+frame/sample counts and full states match the accepted captures and independently
+cold-replayed endpoints. The current-core Doom capture is explicitly refreshed
+below; the old unmatched reference remains preserved.
 
-Doom II's refreshed **6198–7098** window has guest-work p95 **14.98–16.44 ms**,
-with **30–86 producer deadline misses per 900 frames**. All RGB/PCM and complete
-cold endpoint states match; queue maximum remains **1/2**, without blocked
-submissions or capture losses. Its tighter frame-budget margin remains explicit.
+| Active scene | Guest-frame window | Guest-work p95, ms (three-run range) | Producer deadline misses / 900 frames |
+| --- | --- | --- | --- |
+| F-Zero active race | 5744–6644 | 13.21–14.48 | 13–30 |
+| Tony Hawk 2 trick/landing | 1800–2700 | 13.01–14.22 | 6–41 |
+| Doom II current-core Entryway | 6198–7098 | 14.98–16.44 | 30–86 |
+| Mario & Luigi Bowser battle | 14403–15303 | 8.25–9.48 | 5–11 |
+
+The native frame budget is **16.743 ms** (**59.7275 Hz**). Every measured p95
+fits within it; Doom has the tightest margin. Raw p99/max work, lateness, GC and
+allocation counters remain in the JSON. Deadline misses describe owner scheduling
+and catch-up, separate from output loss. All runs retain queue maximum **1/2**,
+zero blocked submissions and zero capture-buffer losses. This headless baseline
+includes production scaling/mixing and exact owned output; physical presentation,
+MMAPI continuity and sustained phone speed remain M8. No production optimization
+was retained for M9. The JFR pass is excluded from measured summaries.
 
 [Mario & Luigi M7 evidence](../benchmarks/mario-luigi-save-continue-2026-11-20.json)
 records **30429 cold-started frames**, the first Bowser victory with Mario at
@@ -160,14 +165,13 @@ are included; these measurements do not establish a device heap budget. This
 field route reaches no new in-game save, so battery-progress cold reload is not
 claimed for this slice. LeafGreen supplies M6's new-save cold-Continue coverage.
 
-M9 proceeds one game at a time so a concrete failure is actionable before
-expanding coverage. A failing slice produces a named reproducer and a focused correction;
-finish that correction before extending the pack. Avoid unmeasured optimizations
-and broad package refactors. New scenarios belong in their feature's host tooling;
-production fixes stay with the feature that owns the behavior.
+Further performance work needs a named reproducer and a measured bottleneck.
+Finish a focused correction before extending coverage; avoid unmeasured
+optimizations and broad package refactors. New scenarios belong in their
+feature's host tooling; production fixes stay with the behavior owner.
 
-M6/M7 are accepted and the EEPROM save fix is verified. This is the next release
-decision checkpoint. Present the tested change and remaining M8 limits, then ask
+M6/M7/M9 are accepted and the EEPROM save fix is verified, including the
+current-core Doom exit refresh. The release decision checkpoint remains open. Present the tested change and remaining M8 limits, then ask
 for a new release decision. Approval for 0.9.1 does not authorize another tag.
 Rewind, link play, encrypted cheats and new sensor work remain deferred.
 
@@ -181,9 +185,10 @@ Rewind, link play, encrypted cheats and new sensor work remain deferred.
 | **M4 — Playback baseline and measured optimization** | Establish where time and audio continuity are lost in playable scenes. | Reproducible profiles for the three M2 scenes at 1×, full sound and frame skip off: guest work, allocations/GC, queue bounds and produced/consumed PCM. Measure presentation/audio where the environment supports them. Fix one demonstrated bottleneck if needed and compare the same workload/output before and after. | **Host baseline accepted, 2026-11-19.** [Three-scene results, raw repetitions and rejected experiments](../benchmarks/playback-baseline-2026-11-19.json); [reproduction commands](SCENARIOS.md#paced-playback-profiles). RGB/PCM/full states remain exact, queue maximum 1/2, no capture-buffer losses. Two read-path experiments establish no consistent useful gain and are reverted. Sustained target qualification remains open. |
 | **M5 — Reviewed phone preview** | A reviewed, installable phone preview with explicit limits. | M1–M4 accepted in their stated scope; host/export/SDK/actual-CLDC checks pass; the approved numeric version is tagged and the phone ZIP contains raw COD siblings, JAD/ALX, instructions, provenance and checksums. | **Published, 2026-11-19.** [0.9.1 preview](https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.1), tag `v0.9.1`, commit `3ae037c`. [Release verification](../benchmarks/release-0.9.1-2026-11-19.json) retains the public checksum and manifest. [Candidate evidence](../benchmarks/phone-preview-candidate-2026-11-19.json) remains the pre-release checkpoint. Native runtime/performance acceptance is M8. |
 | **M6 — Long-session durability** | Play and repeatedly save/resume without losing progress or accumulating stuck input/output work. | Two active 36000-frame routes per game at 1×, full sound and no skips; all five slots, at least 20 writes and 10 restores, focus/controller recreation, exact checkpoints and 120-frame RGB/PCM/full-state host/actual-CLDC continuations. Preserve a committed battery through cold reload where the route reaches a new in-game save. Record bounded output, sampled retained heap and capture counts. | **Host accepted, 2026-11-20.** [Golden Sun field/slots](../benchmarks/golden-sun-reliability-2026-11-20.json), [Sonic hub/autosave/slots](../benchmarks/sonic-reliability-2026-11-20.json) and [LeafGreen new-save/cold Continue plus the complete acceptance matrix](../benchmarks/leafgreen-reliability-2026-11-20.json). All six runs pass. Golden Sun/Sonic reach no new in-game save command in these windows; their new-save cold Continue is not claimed. Physical transport and phone speed remain M8. |
-| **M7 — Demanding-game progression pack** | Progress beyond intro/control checkpoints in four supplied demanding games. | Finish one F-Zero race; complete a Tony Hawk 2 timed run with trick/score; reach Doom II's first-level exit/result; win Mario & Luigi's first battle, save in-game and cold-load that progress. Retain controls, named captures, complete frames, capture accounting and exact host/CLDC continuations. | **Host accepted, 2026-11-20.** [F-Zero first place](../benchmarks/fzero-tradition-park-2026-11-20.json), [Tony Hawk 2 timed run](../benchmarks/tony-hawk-timed-run-2026-11-20.json), [Doom II current-core Entryway exit](../benchmarks/doom-eeprom-route-refresh-2026-11-30.json), [Mario & Luigi battle/save/cold Continue and acceptance matrix](../benchmarks/mario-luigi-save-continue-2026-11-20.json). Independent-reference disagreements remain explicit. Native runtime/performance acceptance is M8. |
+| **M7 — Demanding-game progression pack** | Progress beyond intro/control checkpoints in four supplied demanding games. | Finish one F-Zero race; complete a Tony Hawk 2 timed run with trick/score; reach Doom II's first-level exit/result; win Mario & Luigi's first battle, save in-game and cold-load that progress. Retain controls, named captures, complete frames, capture accounting and exact host/CLDC continuations. | **Host accepted, 2026-11-20; Doom refreshed 2026-11-30.** [F-Zero first place](../benchmarks/fzero-tradition-park-2026-11-20.json), [Tony Hawk 2 timed run](../benchmarks/tony-hawk-timed-run-2026-11-20.json), [Doom II current-core Entryway exit](../benchmarks/doom-eeprom-route-refresh-2026-11-30.json), [Mario & Luigi battle/save/cold Continue and acceptance matrix](../benchmarks/mario-luigi-save-continue-2026-11-20.json). Independent-reference disagreements remain explicit. Native runtime/performance acceptance is M8. |
+| **M9 — Demanding-game playback baseline** | Measure active-scene frame-budget headroom and output continuity in all four M7 games. | Two paced warmups, three measured 900-frame repetitions and a separate JFR pass per scene at 1×, full sound and no skips. Retain exact accepted RGB/PCM and independent cold endpoint state, allocations/GC, queue bounds and capture accounting. | **Host accepted, 2026-11-30.** [Four-scene raw results and provenance](../benchmarks/demanding-playback-baseline-2026-11-30.json), with [explicit current-core Doom progression refresh](../benchmarks/doom-eeprom-route-refresh-2026-11-30.json). All four scenes pass; scheduling tails remain recorded. Native/physical acceptance stays in M8. |
 
-M1–M4, M6 and M7 are host milestones, with separate isolated CLDC portability checks.
+M1–M4, M6, M7 and M9 are host milestones, with separate isolated CLDC portability checks.
 M5 is the approved preview publication, not a claim of full game accuracy or
 physical phone qualification. Their detailed evidence stays linked above.
 
@@ -210,7 +215,8 @@ No physical Bold is available.
 When new runtime evidence becomes available, make one bounded attempt tied to
 **install → open app → browse ROM
 → play → pause/load**. If the same environment limitation prevents this, record
-the exact blocker and continue M9 on the available host/frontend harness.
+the exact blocker. M9 host work is complete; further host work needs a named
+failure or a new user priority.
 Do not spend successive delivery batches changing Wine/QEMU settings without
 new evidence. Native key input, file permissions, MMAPI behavior and device
 performance remain explicit target checks; host doubles do not pass them.
