@@ -12,6 +12,7 @@
     "origin": "target/m7-mario-luigi-2026-11-20/progress-host; all classes byte-identical to current target/classes"
   },
   "scope": "Isolated Linux host core with bounded headless scaling, mixing and checksum sink. No physical display/audio transport, native BBOS execution or Bold 9900 performance claim.",
+  "independent_reference_qualification": "The linked M7 records retain their strict independent RGB/PCM disagreements. Matching accepted route captures and complete cold-replayed states is a deterministic profiling gate, not full-game accuracy acceptance.",
   "hardware": {
     "cpu": "AMD EPYC 9V74 80-Core Processor",
     "visible_cpus": 5,
@@ -22,6 +23,7 @@
   },
   "procedure": {
     "preparation": "Existing prepare-playback-profile.py verifies accepted M7 ROM/BIOS/input identities, cold-replays the prefix and writes an owned drained state. A separate cold StateRoundTrip replay prepares the window endpoint with all controls through that frame.",
+    "endpoint_preparation": "Copy the accepted scenario properties; retain frame-input events strictly before start+900, update that input SHA-256, then run berryboy.desktop.StateRoundTrip <config> <start+900> 120 <fresh-endpoint>. Do not load a prior machine state or introduce a battery seed absent from the accepted route.",
     "oracle": "RGB hash chain and exact stereo PCM bytes extracted from the previously accepted M7 cold capture. Every measured and diagnostic final state must also equal the independent cold endpoint byte-for-byte.",
     "repetitions": "Two paced warmups, three measured 900-frame repetitions and one separate diagnostic JFR repetition per scene. Diagnostic metrics are excluded from measured summaries.",
     "isolation": "Measured scene JVMs run sequentially from the same immutable classes. All preparations finish before measurement; no build, test, other profile or gameplay replay overlaps measured runs.",
@@ -549,6 +551,505 @@
         }
       },
       "jfr_sha256": "8742f175f545c6804b9400eb4b650e62ea68acba1659a81ad37ebba2ee893e98"
+    },
+    {
+      "id": "tony-hawk",
+      "name": "Tony Hawk Pro Skater 2, The Hangar movement, boardslide and landing",
+      "accepted_m7_evidence": "benchmarks/tony-hawk-timed-run-2026-11-20.json",
+      "accepted_evidence_sha256": "246633aeca3fc3b0e7f0b18d67fc27bcbdd7e4c3d8fa8a50abf14e88b274b11f",
+      "source_scenario": "target/m7-tony-hawk-2026-11-20/timed-run.properties",
+      "local_directory": "target/m9-playback-2026-11-30/tony-hawk",
+      "window": {
+        "start_frame": 1800,
+        "frames": 900,
+        "endpoint_frame": 2700,
+        "stereo_pcm_frames": 493762,
+        "rgb_chain_sha256": "faec0fdced2ad3077804799f69e7d20fb9d0d2b4a3079f880d1f94ec8a037b00",
+        "pcm_sha256": "7d2f23ce9a86df31b28ba45af9456af2c39b27b064ec22e24d022bf82f5aecfd",
+        "prepared_state_sha256": "bf496d196084bd4b10fc22ecf2582d76aceef9af8b4c1960e06f14f5993dae2e",
+        "full_end_state_sha256": "071cfa160e00e89fa89c96561e5244768d248b20f0118801e0b6fb9c709beddf"
+      },
+      "prefix_sha256": "d290cfc0c178e6672e99ada66b29084f200d9661c01d0ee1cfc566d4d348bcb9",
+      "window_input_sha256": "bee7ea1182f606a0dc013ea407afa497e711cc2636ec0af9db9b2c85e929a844",
+      "full_cycle_input_sha256": "4e2d3d059ccc070232beb41e0e782ed20f664b1398173c67f70a3724b6b3b057",
+      "full_frame_input_sha256": "9040a694d412fc79617e9ceb8cb1040a5ce47233d2789e8039997f7d3380db10",
+      "full_frame_input": "landed-boardslide.tsv",
+      "cold_prefix_state_report": {
+        "title": "TONY HAWK 2!",
+        "rom_sha256": "2b499d56f17ffe895ce9fb56154a2c5274048400462790b383212a69fa184b16",
+        "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+        "input_sha256": "4e2d3d059ccc070232beb41e0e782ed20f664b1398173c67f70a3724b6b3b057",
+        "initial_save_sha256": null,
+        "frame_input_sha256": "d290cfc0c178e6672e99ada66b29084f200d9661c01d0ee1cfc566d4d348bcb9",
+        "snapshot_frame": 1800,
+        "snapshot_cycles": 505612800,
+        "resumed_frames": 120,
+        "resumed_audio_frames": 65835,
+        "state_bytes": 773743,
+        "state_sha256": "bf496d196084bd4b10fc22ecf2582d76aceef9af8b4c1960e06f14f5993dae2e",
+        "final_state_sha256": "9bfc776026f35e11a14e8d05f4ad3d90a5a98eaa24c68ab17d343b9f208f133a",
+        "immediate_and_future_full_state_exact": true,
+        "all_resumed_rgb_pcm_exact": true,
+        "original_save_unchanged": true,
+        "scope": "Host core save/load replay, not independent game accuracy or physical phone validation"
+      },
+      "cold_endpoint_state_report": {
+        "title": "TONY HAWK 2!",
+        "rom_sha256": "2b499d56f17ffe895ce9fb56154a2c5274048400462790b383212a69fa184b16",
+        "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+        "input_sha256": "4e2d3d059ccc070232beb41e0e782ed20f664b1398173c67f70a3724b6b3b057",
+        "initial_save_sha256": null,
+        "frame_input_sha256": "bee7ea1182f606a0dc013ea407afa497e711cc2636ec0af9db9b2c85e929a844",
+        "snapshot_frame": 2700,
+        "snapshot_cycles": 758419201,
+        "resumed_frames": 120,
+        "resumed_audio_frames": 65835,
+        "state_bytes": 773743,
+        "state_sha256": "071cfa160e00e89fa89c96561e5244768d248b20f0118801e0b6fb9c709beddf",
+        "final_state_sha256": "c3de1803a31cc6a3e79a85c0c654641bf3514b954ff7e351d219bf4e932237fe",
+        "immediate_and_future_full_state_exact": true,
+        "all_resumed_rgb_pcm_exact": true,
+        "original_save_unchanged": true,
+        "scope": "Host core save/load replay, not independent game accuracy or physical phone validation"
+      },
+      "complete_profile_end_state_matches_independent_cold_replay": true,
+      "all_rgb_pcm_matches_accepted_m7_capture": true,
+      "summary": {
+        "guest_p50_ms_each": [
+          9.886627,
+          9.994889,
+          10.705919
+        ],
+        "guest_p95_ms_each": [
+          13.388342,
+          13.013788,
+          14.222426
+        ],
+        "guest_p99_ms_each": [
+          16.201295,
+          15.4133,
+          20.148829
+        ],
+        "owner_work_p95_ms_each": [
+          13.546622,
+          13.273729,
+          14.358222
+        ],
+        "owner_cpu_ms_per_frame_each": [
+          10.486486873333334,
+          10.457776145555556,
+          11.333522657777777
+        ],
+        "owner_allocated_bytes_each": [
+          140270520,
+          140270360,
+          140270360
+        ],
+        "producer_deadline_misses_each": [
+          15,
+          6,
+          41
+        ],
+        "producer_deadline_late_max_ms_each": [
+          27.276772,
+          4.439681,
+          28.721135
+        ],
+        "pacing_wait_ms_each": [
+          5650.351802,
+          5672.951658,
+          4891.567556
+        ],
+        "wall_ms_each": [
+          15068.754048,
+          15068.898126,
+          15068.749367
+        ],
+        "queue_maximum_each": [
+          1,
+          1,
+          1
+        ],
+        "blocked_submissions_each": [
+          0,
+          0,
+          0
+        ],
+        "gc_count_each": [
+          1,
+          1,
+          1
+        ],
+        "gc_collection_ms_each": [
+          2,
+          6,
+          1
+        ]
+      },
+      "raw_profile_report": {
+        "scope": "Paced Linux host core plus bounded headless scaling/PCM/checksum sink; no physical display/audio or BBOS claim",
+        "source_commit": "b6acb1d868c883630cef10b4fd176457eab33d91",
+        "source_dirty": "false",
+        "hardware": "Linux x86_64; AMD EPYC 9V74; 5 visible CPUs, cgroup quota 4 cores; memory limit 32 GiB; headless scaling/PCM sink",
+        "java": "21.0.8+9-LTS",
+        "os": "Linux amd64 6.18.57",
+        "available_processors": 5,
+        "jvm_arguments": "[-Xms256m, -Xmx512m, -XX:+UseG1GC, -Djava.awt.headless=true]",
+        "rom_sha256": "2b499d56f17ffe895ce9fb56154a2c5274048400462790b383212a69fa184b16",
+        "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+        "state_sha256": "bf496d196084bd4b10fc22ecf2582d76aceef9af8b4c1960e06f14f5993dae2e",
+        "frame_input_sha256": "bee7ea1182f606a0dc013ea407afa497e711cc2636ec0af9db9b2c85e929a844",
+        "start_frame": 1800,
+        "frames": 900,
+        "speed": 1,
+        "frame_skip": 0,
+        "sound": "100 percent stereo, unmuted; synthesis/drain/mix/checksum, physical transport absent",
+        "warmups": 2,
+        "repetitions": 3,
+        "runs": {
+          "run_1": {
+            "wall_ns": 15068754048,
+            "guest_ns": {
+              "total": 9333378733,
+              "p50": 9886627,
+              "p95": 13388342,
+              "p99": 16201295,
+              "max": 30442366
+            },
+            "guest_allocated_bytes": {
+              "total": 160,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 160
+            },
+            "drain_ns": {
+              "total": 5729260,
+              "p50": 3054,
+              "p95": 4437,
+              "p99": 20401,
+              "max": 2246482
+            },
+            "snapshot_submit_ns": {
+              "total": 66724037,
+              "p50": 55504,
+              "p95": 150657,
+              "p99": 286392,
+              "max": 2892817
+            },
+            "owner_work_ns": {
+              "total": 9414927855,
+              "p50": 9965254,
+              "p95": 13546622,
+              "p99": 16300044,
+              "max": 36263954
+            },
+            "owner_cpu_ns": 9437838186,
+            "owner_allocated_bytes": 140270520,
+            "pacing_wait_ns": 5650351802,
+            "producer_deadline_late_ns": {
+              "total": 155028569,
+              "p50": 0,
+              "p95": 0,
+              "p99": 4864658,
+              "max": 27276772
+            },
+            "producer_deadline_misses": 15,
+            "gc_count": 1,
+            "gc_collection_ms": 2,
+            "produced_audio_frames": 493762,
+            "consumed_audio_frames": 493762,
+            "audio_frames": 493762,
+            "audio_overruns": 0,
+            "audio_underruns": 0,
+            "output": {
+              "processed": 900,
+              "audio_frames": 493762,
+              "verification_hash_ns": 143793149,
+              "queue_maximum": 1,
+              "blocked_submissions": 0,
+              "rendered_sample": 4373900,
+              "rgb_chain_sha256": "faec0fdced2ad3077804799f69e7d20fb9d0d2b4a3079f880d1f94ec8a037b00",
+              "blocked_ns": 0,
+              "submitted": 900,
+              "scaling_ns": 153368735,
+              "frames": 900,
+              "processing_allocated_bytes": 43568,
+              "mix_ns": 1730045,
+              "processing_cpu_ns": 300314049,
+              "queue_capacity": 2,
+              "pcm_sha256": "7d2f23ce9a86df31b28ba45af9456af2c39b27b064ec22e24d022bf82f5aecfd"
+            },
+            "final_state_sha256": "071cfa160e00e89fa89c96561e5244768d248b20f0118801e0b6fb9c709beddf"
+          },
+          "run_2": {
+            "wall_ns": 15068898126,
+            "guest_ns": {
+              "total": 9326689914,
+              "p50": 9994889,
+              "p95": 13013788,
+              "p99": 15413300,
+              "max": 20988157
+            },
+            "guest_allocated_bytes": {
+              "total": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "drain_ns": {
+              "total": 2960050,
+              "p50": 2594,
+              "p95": 3926,
+              "p99": 5007,
+              "max": 218300
+            },
+            "snapshot_submit_ns": {
+              "total": 57055386,
+              "p50": 43195,
+              "p95": 103847,
+              "p99": 312331,
+              "max": 5596884
+            },
+            "owner_work_ns": {
+              "total": 9392912940,
+              "p50": 10058045,
+              "p95": 13273729,
+              "p99": 15685801,
+              "max": 21067667
+            },
+            "owner_cpu_ns": 9411998531,
+            "owner_allocated_bytes": 140270360,
+            "pacing_wait_ns": 5672951658,
+            "producer_deadline_late_ns": {
+              "total": 9514368,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 4439681
+            },
+            "producer_deadline_misses": 6,
+            "gc_count": 1,
+            "gc_collection_ms": 6,
+            "produced_audio_frames": 493762,
+            "consumed_audio_frames": 493762,
+            "audio_frames": 493762,
+            "audio_overruns": 0,
+            "audio_underruns": 0,
+            "output": {
+              "processed": 900,
+              "audio_frames": 493762,
+              "verification_hash_ns": 134661999,
+              "queue_maximum": 1,
+              "blocked_submissions": 0,
+              "rendered_sample": 4373900,
+              "rgb_chain_sha256": "faec0fdced2ad3077804799f69e7d20fb9d0d2b4a3079f880d1f94ec8a037b00",
+              "blocked_ns": 0,
+              "submitted": 900,
+              "scaling_ns": 141278219,
+              "frames": 900,
+              "processing_allocated_bytes": 43472,
+              "mix_ns": 1603985,
+              "processing_cpu_ns": 278723522,
+              "queue_capacity": 2,
+              "pcm_sha256": "7d2f23ce9a86df31b28ba45af9456af2c39b27b064ec22e24d022bf82f5aecfd"
+            },
+            "final_state_sha256": "071cfa160e00e89fa89c96561e5244768d248b20f0118801e0b6fb9c709beddf"
+          },
+          "run_3": {
+            "wall_ns": 15068749367,
+            "guest_ns": {
+              "total": 10108606113,
+              "p50": 10705919,
+              "p95": 14222426,
+              "p99": 20148829,
+              "max": 28817572
+            },
+            "guest_allocated_bytes": {
+              "total": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "drain_ns": {
+              "total": 3462411,
+              "p50": 3024,
+              "p95": 4197,
+              "p99": 37797,
+              "max": 156647
+            },
+            "snapshot_submit_ns": {
+              "total": 55259512,
+              "p50": 48583,
+              "p95": 105039,
+              "p99": 268195,
+              "max": 2071508
+            },
+            "owner_work_ns": {
+              "total": 10173962750,
+              "p50": 10776349,
+              "p95": 14358222,
+              "p99": 20219776,
+              "max": 28890001
+            },
+            "owner_cpu_ns": 10200170392,
+            "owner_allocated_bytes": 140270360,
+            "pacing_wait_ns": 4891567556,
+            "producer_deadline_late_ns": {
+              "total": 366631437,
+              "p50": 0,
+              "p95": 0,
+              "p99": 13901784,
+              "max": 28721135
+            },
+            "producer_deadline_misses": 41,
+            "gc_count": 1,
+            "gc_collection_ms": 1,
+            "produced_audio_frames": 493762,
+            "consumed_audio_frames": 493762,
+            "audio_frames": 493762,
+            "audio_overruns": 0,
+            "audio_underruns": 0,
+            "output": {
+              "processed": 900,
+              "audio_frames": 493762,
+              "verification_hash_ns": 143869854,
+              "queue_maximum": 1,
+              "blocked_submissions": 0,
+              "rendered_sample": 4373900,
+              "rgb_chain_sha256": "faec0fdced2ad3077804799f69e7d20fb9d0d2b4a3079f880d1f94ec8a037b00",
+              "blocked_ns": 0,
+              "submitted": 900,
+              "scaling_ns": 151575887,
+              "frames": 900,
+              "processing_allocated_bytes": 43472,
+              "mix_ns": 4587119,
+              "processing_cpu_ns": 301509334,
+              "queue_capacity": 2,
+              "pcm_sha256": "7d2f23ce9a86df31b28ba45af9456af2c39b27b064ec22e24d022bf82f5aecfd"
+            },
+            "final_state_sha256": "071cfa160e00e89fa89c96561e5244768d248b20f0118801e0b6fb9c709beddf"
+          },
+          "jfr_diagnostic_run": {
+            "wall_ns": 15068903814,
+            "guest_ns": {
+              "total": 10026297688,
+              "p50": 10484381,
+              "p95": 13234518,
+              "p99": 19651309,
+              "max": 197897182
+            },
+            "guest_allocated_bytes": {
+              "total": 128,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 128
+            },
+            "drain_ns": {
+              "total": 3231527,
+              "p50": 2804,
+              "p95": 4287,
+              "p99": 18778,
+              "max": 152840
+            },
+            "snapshot_submit_ns": {
+              "total": 47645162,
+              "p50": 46039,
+              "p95": 81914,
+              "p99": 146712,
+              "max": 2633223
+            },
+            "owner_work_ns": {
+              "total": 10083821382,
+              "p50": 10546502,
+              "p95": 13387962,
+              "p99": 19738651,
+              "max": 198045575
+            },
+            "owner_cpu_ns": 10038569709,
+            "owner_allocated_bytes": 140270216,
+            "pacing_wait_ns": 4982390636,
+            "producer_deadline_late_ns": {
+              "total": 9788180071,
+              "p50": 0,
+              "p95": 80937977,
+              "p99": 265765017,
+              "max": 277033382
+            },
+            "producer_deadline_misses": 74,
+            "gc_count": 1,
+            "gc_collection_ms": 2,
+            "produced_audio_frames": 493762,
+            "consumed_audio_frames": 493762,
+            "audio_frames": 493762,
+            "audio_overruns": 0,
+            "audio_underruns": 0,
+            "output": {
+              "processed": 900,
+              "audio_frames": 493762,
+              "verification_hash_ns": 164121703,
+              "queue_maximum": 2,
+              "blocked_submissions": 0,
+              "rendered_sample": 4373900,
+              "rgb_chain_sha256": "faec0fdced2ad3077804799f69e7d20fb9d0d2b4a3079f880d1f94ec8a037b00",
+              "blocked_ns": 0,
+              "submitted": 900,
+              "scaling_ns": 161889309,
+              "frames": 900,
+              "processing_allocated_bytes": 45248,
+              "mix_ns": 1858321,
+              "processing_cpu_ns": 327553677,
+              "queue_capacity": 2,
+              "pcm_sha256": "7d2f23ce9a86df31b28ba45af9456af2c39b27b064ec22e24d022bf82f5aecfd"
+            },
+            "final_state_sha256": "071cfa160e00e89fa89c96561e5244768d248b20f0118801e0b6fb9c709beddf"
+          }
+        }
+      },
+      "raw_profile_report_sha256": "cb637481ca4fc5e4e865d0343373b3c5402acc5c731f27f9730f4ed74483e288",
+      "jfr_diagnostic_summary": {
+        "scope": "JFR sampled stacks/weighted allocation estimates; exact per-thread allocation totals are in the profile report",
+        "cpu_samples": {
+          "main:berryboy.bus.Memory.halfword:251": 121,
+          "main:berryboy.cpu.Cpu.resumeInstructionTiming:148": 78,
+          "main:berryboy.bus.Memory.rawRead8:223": 67,
+          "main:berryboy.timing.CycleScheduler.schedule:55": 61,
+          "main:berryboy.bus.DmaController.runPending:85": 58,
+          "main:berryboy.video.SoftwarePpu.renderRange:86": 56,
+          "main:berryboy.cpu.Cpu.step:112": 37,
+          "main:berryboy.cpu.BarrelShifter.shift:40": 30,
+          "main:berryboy.bus.DmaController.runPending:96": 30,
+          "main:berryboy.timing.CycleScheduler.advanceTo:90": 25,
+          "main:berryboy.cpu.InstructionPipeline.fetch:31": 24,
+          "main:berryboy.cpu.ArmInterpreter.execute:42": 23,
+          "main:berryboy.cpu.Cpu.resumeInstructionTiming:138": 21,
+          "berryboy-profile-output:berryboy.mobile.video.FrameScaler.scale:20": 17,
+          "main:berryboy.bus.Memory.rawRead16:248": 16,
+          "main:berryboy.cpu.Cpu.step:121": 16,
+          "main:berryboy.bus.Memory.fetch:200": 14,
+          "main:berryboy.video.SoftwarePpu.background:137": 13,
+          "main:berryboy.cpu.CpuDataTransfers.append:119": 12,
+          "main:berryboy.bus.Memory.rawRead8:224": 10,
+          "main:berryboy.timing.CycleScheduler.cancel:63": 9,
+          "main:berryboy.timing.CycleScheduler.remove:140": 9,
+          "main:berryboy.cpu.InstructionPipeline.fetch:19": 8,
+          "main:berryboy.cpu.ArithmeticLogicUnit.execute:30": 8,
+          "main:berryboy.bus.DmaController$Channel.transfer:178": 8,
+          "main:berryboy.cpu.Cpu.resumeRefill:168": 5,
+          "main:berryboy.cpu.CpuState.register:27": 4,
+          "main:berryboy.cpu.Cpu.serviceDma:197": 4,
+          "main:berryboy.bus.BusTiming.fillPrefetch:190": 4,
+          "main:berryboy.cpu.ThumbInterpreter.processImmediate:96": 4
+        },
+        "allocation_sample_weight_bytes": {
+          "main:[I:berryboy.desktop.profile.ProfileOutput$Frame.<init>:20": 956486040,
+          "berryboy-profile-output:[B:berryboy.desktop.profile.ProfileOutput.process:55": 6048
+        }
+      },
+      "jfr_sha256": "6742e447381f39dcd13a81b90f3a642166d2be7545f198d756c19fce604b4b3d"
     }
   ],
   "optimization": {
@@ -557,9 +1058,8 @@
   },
   "portability_baseline": "benchmarks/mario-luigi-save-continue-2026-11-20.json: runtime source unchanged since the 5310 host / 4975 export / 4975 actual-CLDC checks and SDK build; no new code or assertion change in this measurement-only step.",
   "remaining_target_gate": "M8 needs a working BBOS target; sustained physical playback additionally needs a Bold 9900. Existing unavailable-target evidence is unchanged. Pending 0.9.2 release approval does not authorize a tag or phone ZIP.",
-  "status": "1/4 demanding-game scene baselines accepted on the isolated host.",
+  "status": "2/4 demanding-game scene baselines accepted on the isolated host.",
   "remaining_scenes": [
-    "tony-hawk",
     "doom",
     "mario-luigi"
   ],

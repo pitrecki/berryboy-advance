@@ -40,21 +40,21 @@ matrices support a milestone; they do not complete it by themselves.
 
 | Priority / milestone | User-visible result | Acceptance and evidence | Dependency / status |
 | --- | --- | --- | --- |
-| **1. M9 — Demanding-game playback baseline** | Show the frame-budget headroom and output continuity during the four accepted M7 games. | Select one active 900-frame window per game from its recorded route. At 1×, full sound and no skips, run two paced warmups and three measured repetitions per scene in isolation. Match the retained per-frame RGB/PCM and complete future state; measure guest work, allocations/GC, bounded queues and produced/consumed PCM. Keep physical presentation/MMAPI measurements in M8. | **1/4 accepted, 2026-11-30.** [F-Zero active-race baseline](../benchmarks/demanding-playback-baseline-2026-11-30.json) has exact RGB/PCM and independent cold endpoint state. Next: Tony Hawk 2, then Doom II and Mario & Luigi. Retain a focused optimization only if a measured bottleneck and the same workload establish a repeatable benefit; an accepted baseline need not include a code change. |
+| **1. M9 — Demanding-game playback baseline** | Show the frame-budget headroom and output continuity during the four accepted M7 games. | Select one active 900-frame window per game from its recorded route. At 1×, full sound and no skips, run two paced warmups and three measured repetitions per scene in isolation. Match the retained per-frame RGB/PCM and complete future state; measure guest work, allocations/GC, bounded queues and produced/consumed PCM. Keep physical presentation/MMAPI measurements in M8. | **2/4 accepted, 2026-11-30.** [F-Zero and Tony Hawk 2 baselines](../benchmarks/demanding-playback-baseline-2026-11-30.json) retain exact RGB/PCM and independent cold endpoint states. Next: Doom II, then Mario & Luigi. Retain a focused optimization only if a measured bottleneck and the same workload establish a repeatable benefit; an accepted baseline need not include a code change. |
 | **Parallel. M8 — Native BBOS session and device playback** | Install the package, open a supplied game and use the implemented controls, audio and saves on the target. | Install → open → choose local BIOS/ROM → boot → play → pause/save/load → close/reopen. Verify native input/focus, file permissions and MMAPI. Separately on a Bold 9900, run the sustained suite: 30-second warmup, three 10-minute runs, full sound, no frame skips, native refresh, bounded memory/queues and measured transport losses/latency/A/V drift. | **Blocked on a working BBOS target; physical performance also needs a Bold.** The existing simulator attempt did not confirm app execution. Retry environment work only with new evidence; this gate does not block M9 host work. |
 
 ### Next executable slice
 
-1. Prepare **Tony Hawk 2, frames 1800–2700** from the accepted timed-run
-   recording, covering movement, the boardslide and its landing. Cold-replay
+1. Prepare **Doom II, frames 6198–7098** from the accepted Entryway route,
+   covering corridor movement and the central-room approach. Cold-replay
    the start and endpoint; require profile output to match the retained M7
    RGB/PCM and complete cold endpoint state.
 2. Run two paced warmups, three measured 900-frame repetitions and a separate
    diagnostic JFR pass sequentially, without overlapping builds/tests/replays.
    Reuse [M4's procedure](../benchmarks/playback-baseline-2026-11-19.json) and
    [the reproduction commands](SCENARIOS.md#paced-playback-profiles).
-3. Repeat for Doom II during first-level play and Mario & Luigi during the
-   Bowser battle. Keep independent-reference mismatches visible and optimize
+3. Repeat for Mario & Luigi during the Bowser battle. Keep
+   independent-reference mismatches visible and optimize
    only a demonstrated bottleneck with repeatable same-workload evidence.
 
 [M9's first isolated baseline](../benchmarks/demanding-playback-baseline-2026-11-30.json)
@@ -66,6 +66,11 @@ There are **13–30 producer deadline misses per 900 frames**, with raw lateness
 and GC/allocation data preserved. These scheduling misses remain visible; the
 baseline does not establish physical audio continuity or phone speed. The JFR
 pass is diagnostic and excluded from the three measured repetitions.
+
+Tony Hawk 2's **1800–2700** window covers movement, the boardslide and its landing.
+Guest-work p95 is **13.01–14.22 ms**, with **6–41 producer deadline misses per
+900 frames**. All RGB/PCM and complete independent cold endpoint states match;
+queue maximum remains **1/2**, without blocked submissions or capture losses.
 
 [Mario & Luigi M7 evidence](../benchmarks/mario-luigi-save-continue-2026-11-20.json)
 records **30429 cold-started frames**, the first Bowser victory with Mario at
