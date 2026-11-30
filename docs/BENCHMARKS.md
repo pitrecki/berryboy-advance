@@ -1,6 +1,6 @@
 # Current status and roadmap
 
-Updated **2026-11-20**, for **0.9.2-SNAPSHOT**. Latest published phone preview:
+Updated **2026-11-30**, for **0.9.2-SNAPSHOT**. Latest published phone preview:
 [**0.9.1**](https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.1).
 
 **M1–M7 complete within their recorded host/preview scope. Next: M9 demanding-game playback profiles; M8 needs a usable BBOS target.**
@@ -40,25 +40,32 @@ matrices support a milestone; they do not complete it by themselves.
 
 | Priority / milestone | User-visible result | Acceptance and evidence | Dependency / status |
 | --- | --- | --- | --- |
-| **1. M9 — Demanding-game playback baseline** | Show the frame-budget headroom and output continuity during the four accepted M7 games. | Select one active 900-frame window per game from its recorded route. At 1×, full sound and no skips, run two paced warmups and three measured repetitions per scene in isolation. Match the retained per-frame RGB/PCM and complete future state; measure guest work, allocations/GC, bounded queues and produced/consumed PCM. Keep physical presentation/MMAPI measurements in M8. | **Ready.** Reuse M4's profiler and the four M7 recordings. Start with F-Zero racing. Retain a focused optimization only if a measured bottleneck and the same workload establish a repeatable benefit; an accepted baseline need not include a code change. |
+| **1. M9 — Demanding-game playback baseline** | Show the frame-budget headroom and output continuity during the four accepted M7 games. | Select one active 900-frame window per game from its recorded route. At 1×, full sound and no skips, run two paced warmups and three measured repetitions per scene in isolation. Match the retained per-frame RGB/PCM and complete future state; measure guest work, allocations/GC, bounded queues and produced/consumed PCM. Keep physical presentation/MMAPI measurements in M8. | **1/4 accepted, 2026-11-30.** [F-Zero active-race baseline](../benchmarks/demanding-playback-baseline-2026-11-30.json) has exact RGB/PCM and independent cold endpoint state. Next: Tony Hawk 2, then Doom II and Mario & Luigi. Retain a focused optimization only if a measured bottleneck and the same workload establish a repeatable benefit; an accepted baseline need not include a code change. |
 | **Parallel. M8 — Native BBOS session and device playback** | Install the package, open a supplied game and use the implemented controls, audio and saves on the target. | Install → open → choose local BIOS/ROM → boot → play → pause/save/load → close/reopen. Verify native input/focus, file permissions and MMAPI. Separately on a Bold 9900, run the sustained suite: 30-second warmup, three 10-minute runs, full sound, no frame skips, native refresh, bounded memory/queues and measured transport losses/latency/A/V drift. | **Blocked on a working BBOS target; physical performance also needs a Bold.** The existing simulator attempt did not confirm app execution. Retry environment work only with new evidence; this gate does not block M9 host work. |
 
 ### Next executable slice
 
-1. Select a 900-frame active racing window from the
-   [accepted F-Zero route](../benchmarks/fzero-tradition-park-2026-11-20.json).
-   Prepare an exact owned start state, trim the recorded controls and derive
-   expected RGB/PCM from the accepted cold capture. Record the ROM/BIOS hashes
-   and actual source/class provenance for the current EEPROM-corrected build.
-2. Run the existing paced profiler sequentially with no build, test or other
-   gameplay replay in parallel. Report the three raw repetitions, native GBA
-   refresh budget, queue/accounting limits and a separate diagnostic JFR pass.
-   Use [M4's procedure](../benchmarks/playback-baseline-2026-11-19.json) and
+1. Prepare **Tony Hawk 2, frames 1800–2700** from the accepted timed-run
+   recording, covering movement, the boardslide and its landing. Cold-replay
+   the start and endpoint; require profile output to match the retained M7
+   RGB/PCM and complete cold endpoint state.
+2. Run two paced warmups, three measured 900-frame repetitions and a separate
+   diagnostic JFR pass sequentially, without overlapping builds/tests/replays.
+   Reuse [M4's procedure](../benchmarks/playback-baseline-2026-11-19.json) and
    [the reproduction commands](SCENARIOS.md#paced-playback-profiles).
-3. Repeat for Tony Hawk 2 during the timed run, Doom II during first-level play
-   and Mario & Luigi during the Bowser battle. Keep strict independent-reference
-   mismatches visible. Address only a demonstrated bottleneck; do not restart
-   speculative CPU/DMA/VRAM sweeps.
+3. Repeat for Doom II during first-level play and Mario & Luigi during the
+   Bowser battle. Keep independent-reference mismatches visible and optimize
+   only a demonstrated bottleneck with repeatable same-workload evidence.
+
+[M9's first isolated baseline](../benchmarks/demanding-playback-baseline-2026-11-30.json)
+uses **F-Zero frames 5744–6644**, during the active first lap. Guest-work p95 is
+**13.21–14.48 ms** against the native **16.743 ms** frame budget. The three runs
+retain every RGB/PCM frame and the complete independently cold-replayed endpoint;
+queue maximum is **1/2**, with no blocked submissions or capture-buffer losses.
+There are **13–30 producer deadline misses per 900 frames**, with raw lateness
+and GC/allocation data preserved. These scheduling misses remain visible; the
+baseline does not establish physical audio continuity or phone speed. The JFR
+pass is diagnostic and excluded from the three measured repetitions.
 
 [Mario & Luigi M7 evidence](../benchmarks/mario-luigi-save-continue-2026-11-20.json)
 records **30429 cold-started frames**, the first Bowser victory with Mario at
