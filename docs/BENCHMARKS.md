@@ -40,20 +40,20 @@ matrices support a milestone; they do not complete it by themselves.
 
 | Priority / milestone | User-visible result | Acceptance and evidence | Dependency / status |
 | --- | --- | --- | --- |
-| **1. M9 — Demanding-game playback baseline** | Show the frame-budget headroom and output continuity during the four accepted M7 games. | Select one active 900-frame window per game from its recorded route. At 1×, full sound and no skips, run two paced warmups and three measured repetitions per scene in isolation. Match the retained per-frame RGB/PCM and complete future state; measure guest work, allocations/GC, bounded queues and produced/consumed PCM. Keep physical presentation/MMAPI measurements in M8. | **2/4 accepted, 2026-11-30.** [F-Zero and Tony Hawk 2 baselines](../benchmarks/demanding-playback-baseline-2026-11-30.json) retain exact RGB/PCM and independent cold endpoint states. Next: Doom II, then Mario & Luigi. Retain a focused optimization only if a measured bottleneck and the same workload establish a repeatable benefit; an accepted baseline need not include a code change. |
+| **1. M9 — Demanding-game playback baseline** | Show the frame-budget headroom and output continuity during the four accepted M7 games. | Select one active 900-frame window per game from its recorded route. At 1×, full sound and no skips, run two paced warmups and three measured repetitions per scene in isolation. Match the retained per-frame RGB/PCM and complete future state; measure guest work, allocations/GC, bounded queues and produced/consumed PCM. Keep physical presentation/MMAPI measurements in M8. | **3/4 accepted, 2026-11-30.** [F-Zero, Tony Hawk 2 and current-core Doom II baselines](../benchmarks/demanding-playback-baseline-2026-11-30.json) retain exact RGB/PCM and independent cold endpoint states. Next: Mario & Luigi. Retain a focused optimization only if a measured bottleneck and the same workload establish a repeatable benefit; an accepted baseline need not include a code change. |
 | **Parallel. M8 — Native BBOS session and device playback** | Install the package, open a supplied game and use the implemented controls, audio and saves on the target. | Install → open → choose local BIOS/ROM → boot → play → pause/save/load → close/reopen. Verify native input/focus, file permissions and MMAPI. Separately on a Bold 9900, run the sustained suite: 30-second warmup, three 10-minute runs, full sound, no frame skips, native refresh, bounded memory/queues and measured transport losses/latency/A/V drift. | **Blocked on a working BBOS target; physical performance also needs a Bold.** The existing simulator attempt did not confirm app execution. Retry environment work only with new evidence; this gate does not block M9 host work. |
 
 ### Next executable slice
 
-1. Prepare **Doom II, frames 6198–7098** from the accepted Entryway route,
-   covering corridor movement and the central-room approach. Cold-replay
+1. Finish **Mario & Luigi, frames 14403–15303**, during the first Bowser battle.
+   Both current-core cold endpoints are prepared. Cold-replay
    the start and endpoint; require profile output to match the retained M7
    RGB/PCM and complete cold endpoint state.
 2. Run two paced warmups, three measured 900-frame repetitions and a separate
    diagnostic JFR pass sequentially, without overlapping builds/tests/replays.
    Reuse [M4's procedure](../benchmarks/playback-baseline-2026-11-19.json) and
    [the reproduction commands](SCENARIOS.md#paced-playback-profiles).
-3. Repeat for Mario & Luigi during the Bowser battle. Keep
+3. Close the four-scene acceptance matrix. Keep
    independent-reference mismatches visible and optimize
    only a demonstrated bottleneck with repeatable same-workload evidence.
 
@@ -72,6 +72,11 @@ Guest-work p95 is **13.01–14.22 ms**, with **6–41 producer deadline misses p
 900 frames**. All RGB/PCM and complete independent cold endpoint states match;
 queue maximum remains **1/2**, without blocked submissions or capture losses.
 
+Doom II's refreshed **6198–7098** window has guest-work p95 **14.98–16.44 ms**,
+with **30–86 producer deadline misses per 900 frames**. All RGB/PCM and complete
+cold endpoint states match; queue maximum remains **1/2**, without blocked
+submissions or capture losses. Its tighter frame-budget margin remains explicit.
+
 [Mario & Luigi M7 evidence](../benchmarks/mario-luigi-save-continue-2026-11-20.json)
 records **30429 cold-started frames**, the first Bowser victory with Mario at
 **9/10 HP**, and a genuine **Save and Continue** at **Toadtown Square**. All
@@ -85,7 +90,17 @@ a high trailing EEPROM bit discarded the readback response. The focused protocol
 fix passes regressions for both EEPROM sizes. The strict 1800-frame reference
 prefix disagreement remains recorded; this is first-save progression acceptance.
 
-[Doom II M7 evidence](../benchmarks/doom-first-exit-2026-11-20.json) records
+[Current-core Doom II refresh](../benchmarks/doom-eeprom-route-refresh-2026-11-30.json)
+rechecks progression after the EEPROM fix. Doom uses the 512-byte device and
+issues high-trailing-bit reads during startup. With only `CartridgeBackup.class`
+changed, the old controls diverge from frame **526** and stop before the exit.
+An ordinary-control extension now reaches **ENTRYWAY FINISHED: 1:49**, 32% kills,
+40% items and 0% secrets. All twelve named captures, the entire final state and
+120-frame RGB/PCM/full-state host/actual-CLDC continuations pass. The new **9204**
+frame capture is explicitly versioned as M9's current-core oracle; the old record,
+capture and strict reference disagreements are preserved.
+
+[Historical Doom II M7 evidence](../benchmarks/doom-first-exit-2026-11-20.json) records
 7809 cold-started frames through the marked EXIT door and its switch to
 **ENTRYWAY FINISHED**. The completed counters show **1:27** (par **1:30**),
 11% kills, 52% items and 0% secrets. All eleven named captures and the entire
@@ -166,7 +181,7 @@ Rewind, link play, encrypted cheats and new sensor work remain deferred.
 | **M4 — Playback baseline and measured optimization** | Establish where time and audio continuity are lost in playable scenes. | Reproducible profiles for the three M2 scenes at 1×, full sound and frame skip off: guest work, allocations/GC, queue bounds and produced/consumed PCM. Measure presentation/audio where the environment supports them. Fix one demonstrated bottleneck if needed and compare the same workload/output before and after. | **Host baseline accepted, 2026-11-19.** [Three-scene results, raw repetitions and rejected experiments](../benchmarks/playback-baseline-2026-11-19.json); [reproduction commands](SCENARIOS.md#paced-playback-profiles). RGB/PCM/full states remain exact, queue maximum 1/2, no capture-buffer losses. Two read-path experiments establish no consistent useful gain and are reverted. Sustained target qualification remains open. |
 | **M5 — Reviewed phone preview** | A reviewed, installable phone preview with explicit limits. | M1–M4 accepted in their stated scope; host/export/SDK/actual-CLDC checks pass; the approved numeric version is tagged and the phone ZIP contains raw COD siblings, JAD/ALX, instructions, provenance and checksums. | **Published, 2026-11-19.** [0.9.1 preview](https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.1), tag `v0.9.1`, commit `3ae037c`. [Release verification](../benchmarks/release-0.9.1-2026-11-19.json) retains the public checksum and manifest. [Candidate evidence](../benchmarks/phone-preview-candidate-2026-11-19.json) remains the pre-release checkpoint. Native runtime/performance acceptance is M8. |
 | **M6 — Long-session durability** | Play and repeatedly save/resume without losing progress or accumulating stuck input/output work. | Two active 36000-frame routes per game at 1×, full sound and no skips; all five slots, at least 20 writes and 10 restores, focus/controller recreation, exact checkpoints and 120-frame RGB/PCM/full-state host/actual-CLDC continuations. Preserve a committed battery through cold reload where the route reaches a new in-game save. Record bounded output, sampled retained heap and capture counts. | **Host accepted, 2026-11-20.** [Golden Sun field/slots](../benchmarks/golden-sun-reliability-2026-11-20.json), [Sonic hub/autosave/slots](../benchmarks/sonic-reliability-2026-11-20.json) and [LeafGreen new-save/cold Continue plus the complete acceptance matrix](../benchmarks/leafgreen-reliability-2026-11-20.json). All six runs pass. Golden Sun/Sonic reach no new in-game save command in these windows; their new-save cold Continue is not claimed. Physical transport and phone speed remain M8. |
-| **M7 — Demanding-game progression pack** | Progress beyond intro/control checkpoints in four supplied demanding games. | Finish one F-Zero race; complete a Tony Hawk 2 timed run with trick/score; reach Doom II's first-level exit/result; win Mario & Luigi's first battle, save in-game and cold-load that progress. Retain controls, named captures, complete frames, capture accounting and exact host/CLDC continuations. | **Host accepted, 2026-11-20.** [F-Zero first place](../benchmarks/fzero-tradition-park-2026-11-20.json), [Tony Hawk 2 timed run](../benchmarks/tony-hawk-timed-run-2026-11-20.json), [Doom II Entryway exit](../benchmarks/doom-first-exit-2026-11-20.json), [Mario & Luigi battle/save/cold Continue and acceptance matrix](../benchmarks/mario-luigi-save-continue-2026-11-20.json). Independent-reference disagreements remain explicit. Native runtime/performance acceptance is M8. |
+| **M7 — Demanding-game progression pack** | Progress beyond intro/control checkpoints in four supplied demanding games. | Finish one F-Zero race; complete a Tony Hawk 2 timed run with trick/score; reach Doom II's first-level exit/result; win Mario & Luigi's first battle, save in-game and cold-load that progress. Retain controls, named captures, complete frames, capture accounting and exact host/CLDC continuations. | **Host accepted, 2026-11-20.** [F-Zero first place](../benchmarks/fzero-tradition-park-2026-11-20.json), [Tony Hawk 2 timed run](../benchmarks/tony-hawk-timed-run-2026-11-20.json), [Doom II current-core Entryway exit](../benchmarks/doom-eeprom-route-refresh-2026-11-30.json), [Mario & Luigi battle/save/cold Continue and acceptance matrix](../benchmarks/mario-luigi-save-continue-2026-11-20.json). Independent-reference disagreements remain explicit. Native runtime/performance acceptance is M8. |
 
 M1–M4, M6 and M7 are host milestones, with separate isolated CLDC portability checks.
 M5 is the approved preview publication, not a claim of full game accuracy or

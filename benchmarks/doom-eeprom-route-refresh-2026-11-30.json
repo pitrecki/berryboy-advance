@@ -1,0 +1,264 @@
+{
+  "date": "2026-11-30",
+  "version": "0.9.2-SNAPSHOT",
+  "milestone": "M7 Doom II current-core progression refresh supporting M9",
+  "status": "Accepted on the EEPROM-corrected host core: recorded controls reach Entryway Finished again.",
+  "source_commit": "28cde9fe75fd681fbaccb0d93e1839da5bb179a2",
+  "source_dirty": false,
+  "runtime_code_commit": "88305f31abadfd4db52da24edcbb8f585f5ed6d6",
+  "scope": "Headless host progression and exact host/actual-CLDC continuation; physical BBOS behavior and full-game independent accuracy remain separate.",
+  "historical_evidence": "benchmarks/doom-first-exit-2026-11-20.json",
+  "historical_evidence_sha256": "4bd7d09eb1a14e9076b6d59e0c675ff3ea66ab70e20c639a11ce4095d86d354d",
+  "source_change": {
+    "production_fix": "88305f31abadfd4db52da24edcbb8f585f5ed6d6",
+    "changed_runtime_classes": [
+      "berryboy/cartridge/CartridgeBackup.class"
+    ],
+    "explanation": "Doom II uses EEPROM_512 and issues read commands with a high trailing bit during startup. Accepting that bit changes execution and the later gameplay state under identical controls. Only CartridgeBackup bytecode differs from the historical M7 runtime.",
+    "diagnostic_traces": {
+      "old": {
+        "frames": 900,
+        "all_rgb_matches_uninstrumented_runtime": true,
+        "source": "582abe1 CartridgeBackup",
+        "diagnostic_class_override": true,
+        "metadata_note": "Trace reports inherit the current scenario metadata; only this explicitly identified diagnostic CartridgeBackup override differs. Traces are not acceptance or performance captures.",
+        "observed_high_stop_read_examples": [
+          "HIGH_TRAILING_BIT type=3 read=true bits=[1, 1, 0, 0, 0, 0, 0, 1, 1]",
+          "HIGH_TRAILING_BIT type=3 read=true bits=[1, 1, 0, 0, 0, 0, 1, 0, 1]",
+          "HIGH_TRAILING_BIT type=3 read=true bits=[1, 1, 0, 0, 0, 0, 1, 1, 1]"
+        ],
+        "raw_report_sha256": "f33712cdeb4ba51bb1a91bf0d0246200511913cdc20688c0a064e33917476e1f"
+      },
+      "new": {
+        "frames": 900,
+        "all_rgb_matches_uninstrumented_runtime": true,
+        "source": "88305f3 CartridgeBackup",
+        "diagnostic_class_override": true,
+        "metadata_note": "Trace reports inherit the current scenario metadata; only this explicitly identified diagnostic CartridgeBackup override differs. Traces are not acceptance or performance captures.",
+        "observed_high_stop_read_examples": [
+          "HIGH_TRAILING_BIT type=3 read=true bits=[1, 1, 0, 0, 0, 0, 0, 1, 1]",
+          "HIGH_TRAILING_BIT type=3 read=true bits=[1, 1, 0, 0, 0, 0, 1, 0, 1]",
+          "HIGH_TRAILING_BIT type=3 read=true bits=[1, 1, 0, 0, 0, 0, 1, 1, 1]"
+        ],
+        "raw_report_sha256": "a39d1af1f88b8a4cf5b4538c336e15d0e2f277278323768988a70105f56b65a0"
+      }
+    },
+    "first_old_new_rgb_difference": 526,
+    "historical_prefix_frames": 7809,
+    "historical_prefix_same_index_rgb_matches": 2130,
+    "historical_input_sha256": "67968dbc7d71fdbd18253b67b4bdb84b93d57451a2d2a216f0bb1c1cb9c766be",
+    "old_final_state": "b901943493c4b2846918aadd1974edda79823285ed43151e4cce7a4672cc0b42",
+    "old_controls_on_current_core_state_sha256": "4f7ab1c491ae89e0d8f61d3853a6433d72464e5cf453955257ce9d68e7a18dde",
+    "observed_difference_at_6198": {
+      "historical": "83% health, 19 ammunition",
+      "current": "82% health, 39 ammunition"
+    },
+    "historical_controls_result": "At frame 7809 the current core is against a wall near the main room; the historical exit objective is not reproduced by the old controls alone.",
+    "reference_policy": "The historical record and capture remain unchanged. This explicitly versioned current-core recording becomes the M9 scene oracle only after the new exit route and full state are verified."
+  },
+  "inputs": {
+    "input": {
+      "file": "benchmarks/inputs/doom-entry-2026-11-06.tsv",
+      "sha256": "62ae23d5fefa6ac388138b0ebe6e84293cb3d0c48df772db4d7f77561957b5e1"
+    },
+    "frame_input": {
+      "file": "benchmarks/inputs/doom-entryway-2026-11-30.tsv",
+      "sha256": "315f5c36170fef7b93129b631da163c6a6d413049b257851fde673f6679e0e76",
+      "events": 168
+    }
+  },
+  "procedure": {
+    "cold_frames": 9204,
+    "initial_state": null,
+    "initial_battery": null,
+    "speed": 1,
+    "frame_skip": 0,
+    "sound": "Unmuted 32768 Hz stereo PCM16",
+    "route": "Retain the original input prefix through frame 7809, then use ordinary menu/backward/strafe/forward/turn/use controls to leave the blocked position, cross the main room, open the exit door and activate its switch.",
+    "navigation_aid": "Read-only coordinates and already inspected level geometry from owned snapshots; no RAM/ROM/battery edits, cheats or teleportation.",
+    "ownership": "One guest owner per JVM; capacity-two worker consumes owned RGB/PCM snapshots. Concurrent correctness preparations are not performance measurements."
+  },
+  "outcome": {
+    "level": "Entryway",
+    "exit_activated": true,
+    "displayed_result": "ENTRYWAY FINISHED",
+    "displayed_time": "1:49",
+    "displayed_par": "1:30",
+    "kills_percent": 32,
+    "items_percent": 40,
+    "secrets_percent": 0
+  },
+  "checkpoints": {
+    "2400": {
+      "name": "First-level gameplay after current-core startup",
+      "png_sha256": "c61f963731b0b2e2265a8932adef878ef7a0b97d492973555ef4439be197d492",
+      "rgb_sha256": "8ab16aa7c966e0d7c721179f4d0ca751afc1ad4e6ba11d7938c42a05fbee4986",
+      "matches_exploration": true
+    },
+    "4909": {
+      "name": "Recorded northern-corridor route",
+      "png_sha256": "687d1303d87e10f4c5070f03910900262be4aaf763da1ec51512fedb91e98c83",
+      "rgb_sha256": "bf2f0bfac56afb73e75c277cfce9f79a9d9a4fa6a8e65ed2d3074bb2ded04778",
+      "matches_exploration": true
+    },
+    "6198": {
+      "name": "Changed health/ammunition at the selected profile start",
+      "png_sha256": "8a7aed2cf9c8f2fdd7fd0f8c33ee5a26bf9227f25a965c17b1e199390892fd4c",
+      "rgb_sha256": "fa814dde451dc6f36ed789f815c92d3a050f0ddf63aa791671caba9d52f7ccc2",
+      "matches_exploration": true
+    },
+    "6672": {
+      "name": "Current route toward the central room",
+      "png_sha256": "0c18ea5c400ac851a3a5157c5c7ecf6ef4e3d3e936c9b508265c8adde97567a4",
+      "rgb_sha256": "f39f93ddca082f135b554bad9e6a9cf6e7a5af47ad38dc5686e96589e62fab20",
+      "matches_exploration": true
+    },
+    "7098": {
+      "name": "Selected profile endpoint",
+      "png_sha256": "27e618dd629693b04d7458463851585684b1b45b04196f4fc9d2ade32693662f",
+      "rgb_sha256": "21e619d44178294150b15b72adb1fd849f95d118e9b5d33823732f55e9650743",
+      "matches_exploration": true
+    },
+    "7809": {
+      "name": "Historical controls end against a wall, before the extension",
+      "png_sha256": "ff82532084d25f866c62fb08f3d520dca163563607803fce26c8d1ed02b08011",
+      "rgb_sha256": "abec2afa3a02e69aadcdd6bde450a450a42c8d4ad5bef167b5d6fa8847d89f64",
+      "matches_exploration": true
+    },
+    "8319": {
+      "name": "Ordinary controls leave the blocked position",
+      "png_sha256": "a7bdd10fabcbc8f87e2fa53050eef4e9cceeedd06220fb76ba62c893990614a2",
+      "rgb_sha256": "02c9df193aa4effc3aed693566ae54abdfd8e224cf4ae69201a4122eb6adffcb",
+      "matches_exploration": true
+    },
+    "8497": {
+      "name": "Main room reached",
+      "png_sha256": "34c782d10d703c2f131f4456db2e66a75f385a661b945cbc5f0cbed39192814f",
+      "rgb_sha256": "53f63e2888a8195a8b099b16f9b8edb0f2354d7c777ec12022b6c0c3d5de3ec1",
+      "matches_exploration": true
+    },
+    "8708": {
+      "name": "Approach aligned with the exit corridor",
+      "png_sha256": "e663a9507d14e1e68eafddaa742244154cd3833e98114727f43fe9d48f733661",
+      "rgb_sha256": "a5dd7d4c8e21e7e47ad63a22867a1f018c6b38084bc055dbc16e347f5a1b80cf",
+      "matches_exploration": true
+    },
+    "8762": {
+      "name": "Closed exit door approached",
+      "png_sha256": "5de1007ef73603ef22b78990d4a72ee6df3f8e80ef7f6912df1d1ef4fd1b8a10",
+      "rgb_sha256": "31666eec2fc977784898aeaeca0deaa6fd6e2272dafbd3ba69eb7a745b0435ca",
+      "matches_exploration": true
+    },
+    "8884": {
+      "name": "Exit door opened and final room entered",
+      "png_sha256": "0d93344e3d330aff8e2ea3f09c983dd3841ae65f5559bfb6ec71511cacc7b592",
+      "rgb_sha256": "8a2e832ec3449b664e753194ae42a393ac9713850081c194b36cb2605822b146",
+      "matches_exploration": true
+    },
+    "9204": {
+      "name": "Entryway Finished with completed counters",
+      "png_sha256": "afad4c687a38e8ab8caebb51ccaef1b6e62537ec0aee235e23df215257e0b667",
+      "rgb_sha256": "3ed0d5f57d7630e8c07564d52cc1bc7e05f1c2218d85b08f7c9670ba31dfd0c5",
+      "matches_exploration": true
+    }
+  },
+  "capture": {
+    "raw_report_sha256": "cc73f1c3e47a092225a1cde379ab011715036c868e5eec56bef32b2e0067f77e",
+    "frames_jsonl_sha256": "573164ae81409438ce564c1dfd996db32a931d4962cc335c041e37a4ac5b6733",
+    "report": {
+      "status": "captured",
+      "correctness": "unverified",
+      "qualification": "headless-only; physical presentation and playback unverified",
+      "rom_sha256": "2a4c00510638659b6b207a7d2aa51cbd17bbad9a63f42bc2dc01c121eb83cf95",
+      "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+      "input_sha256": "62ae23d5fefa6ac388138b0ebe6e84293cb3d0c48df772db4d7f77561957b5e1",
+      "rtc_seed": "2000-01-01T00:00:00",
+      "frame_input_sha256": "315f5c36170fef7b93129b631da163c6a6d413049b257851fde673f6679e0e76",
+      "initial_save_sha256": null,
+      "backup_sha256": "915a1d1cc00302de8ccea811f6f018b8565dcb750ee0229cea287adaa129ed90",
+      "backup_type": 3,
+      "backup_bytes": 512,
+      "save_written": false,
+      "devices": 0,
+      "rumble_active": false,
+      "commit": "28cde9fe75fd681fbaccb0d93e1839da5bb179a2",
+      "source_dirty": "false",
+      "frames": 9204,
+      "warmup_frames": 0,
+      "guest_cycles": 2585366784,
+      "audio_frames": 5049544,
+      "audio_overruns": 0,
+      "audio_underruns": 0,
+      "produced_audio_frames": 5049544,
+      "consumed_audio_frames": 5049544,
+      "dropped_guest_frames": 0,
+      "video_sha256": "3c510eacbdc9b310a665eca9b7d86c35b5368d1f565e6b7e01f52b2ee4b3e607",
+      "audio_sha256": "8215700e6e2a0e61e8b28a3833bf039fd9e8b22b86f45b84d13501b05b3b8ff5",
+      "work_p50_ns": 15946579,
+      "work_p95_ns": 37424364,
+      "work_p99_ns": 51130384,
+      "work_max_ns": 190253782,
+      "work_deadline_misses": 4293,
+      "physically_presented_frames": null,
+      "physical_audio_underruns": null,
+      "java": "21.0.8+9-LTS",
+      "os": "Linux",
+      "architecture": "amd64",
+      "hardware": "Linux x86_64; current EEPROM-corrected core; Doom II progression refresh before isolated M9 profiling",
+      "os_version": "6.18.57"
+    }
+  },
+  "host_state_replay": {
+    "raw_report_sha256": "9d39546e8b49a6d5b512451aeec004d2427a8edbd7506cc2012deefc09a70a4a",
+    "report": {
+      "title": "DOOM II",
+      "rom_sha256": "2a4c00510638659b6b207a7d2aa51cbd17bbad9a63f42bc2dc01c121eb83cf95",
+      "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+      "input_sha256": "62ae23d5fefa6ac388138b0ebe6e84293cb3d0c48df772db4d7f77561957b5e1",
+      "initial_save_sha256": null,
+      "frame_input_sha256": "315f5c36170fef7b93129b631da163c6a6d413049b257851fde673f6679e0e76",
+      "snapshot_frame": 9204,
+      "snapshot_cycles": 2585366784,
+      "resumed_frames": 120,
+      "resumed_audio_frames": 65835,
+      "state_bytes": 773767,
+      "state_sha256": "2e54fd3bc3b7d161e20defb75a9897f4b3bdbb6a2e06c8b827cfc0740d46e6f6",
+      "final_state_sha256": "31414bb7c2659fcb4d00dbbe32607aa2fab16ce6d12ead906755dd13dafdd0d0",
+      "immediate_and_future_full_state_exact": true,
+      "all_resumed_rgb_pcm_exact": true,
+      "original_save_unchanged": true,
+      "scope": "Host core save/load replay, not independent game accuracy or physical phone validation"
+    },
+    "complete_state_matches_exploration": true
+  },
+  "actual_cldc_continuation": {
+    "frames": 120,
+    "rgb_pcm_and_complete_future_state_exact": true,
+    "stereo_audio_frames": 65835,
+    "rgb_chain_sha256": "88a57eef123d75476d22cd1e21eee595c7e051f36576458181c043d4c8f4aff9",
+    "pcm_sha256": "4b627dbe095051a6514d6cccac7fb63e280769a575faafa5e1a4edace78d6eeb",
+    "final_state_sha256": "31414bb7c2659fcb4d00dbbe32607aa2fab16ce6d12ead906755dd13dafdd0d0",
+    "raw_report_sha256": "d1b12ae27d775e4a78c0cc797a399e05b2cd80d4987a2a3e892d60d9051ccbc2",
+    "classpath": "target/blackberry/classes:target/m6-leafgreen-2026-11-20/native-helpers",
+    "host_core_fallback": false,
+    "sdk_classes_sha256": "2182f40c65c24dd175daa5efd01c9e807d6c903ac1f39cc1c14d86a505d6500e",
+    "helper_manifest": {
+      "berryboy/desktop/profile/ProfileMetrics.class": "2b0d6697024c7a2d670aa247775f64e5169f7fd3470d365fcf4772851d809c66",
+      "berryboy/desktop/profile/ProfileOutput.class": "ab6111ca35ddea8dc0af44c87d5dab5c892d82c83b9dd4a355a760b001905778",
+      "berryboy/desktop/profile/ProfileRecordingSummary.class": "4b0a34c2b9a97f4277ee30fc5d71b03f8bc841eb3ddc124d639893e89aafb083",
+      "berryboy/desktop/profile/PlaybackProfiler.class": "b1170d5b39059885d240df433fd95e07d5d7791ee2489a3aaa4262b9b9233f3c",
+      "berryboy/desktop/profile/ProfileOutput$Frame.class": "1d5ee079bede9700c797aba887142f9adb060702144270c1ede7a025f1ab9c1c",
+      "berryboy/desktop/concurrent/BoundedWorker$Statistics.class": "fe5b9f8978244d4d7756769f4f969e83d9e52852ea89b10248922bd155623c9c",
+      "berryboy/desktop/concurrent/BoundedWorker$Processor.class": "34aac560b9ddffd800177298f509ccc33a287ecc39b7c64e1455989b25d2548c",
+      "berryboy/desktop/concurrent/BoundedWorker.class": "9ff1ae2feb3b5904f82bfa56035ad42ee21be49a6875c54ded09b1b05cd8eaa5",
+      "berryboy/desktop/scenario/FrameInputs$Input.class": "cc8be4458f5219e255967174371668e6ff0f930c55e148c537ac4f2e3bc42707",
+      "berryboy/desktop/scenario/FrameInputs$Playback.class": "f7bb157ead074d3e4ed0582ee610acbe58319117ff43b054291e06e905686eda",
+      "berryboy/desktop/scenario/FrameInputs.class": "f4d83d4f34cec3d856e60cde5eaedec664f8cf2bb84a13409903b081fd55c7a6",
+      "berryboy/desktop/capture/JsonReport.class": "d3fe5c1f2eaabf1abc7f86eead49e4806ebd114a3c391019eff50eda5d90c593"
+    },
+    "portability_baseline": "benchmarks/mario-luigi-save-continue-2026-11-20.json"
+  },
+  "independent_reference": "Historical strict mGBA RGB/PCM disagreements remain in the linked M7 record; no new full-route independent reference run or accuracy acceptance.",
+  "local_artifacts": "target/m9-playback-2026-11-30/doom-refresh",
+  "next": "M9 profiles current-core frames 6198\u20137098 using this new accepted capture, with the old unmatched oracle retained separately."
+}

@@ -9,7 +9,8 @@
     "runtime_code_commit": "88305f31abadfd4db52da24edcbb8f585f5ed6d6",
     "class_count": 123,
     "class_manifest_sha256": "28e81b21ebdfbbe2abb8836c704ba4cabdbf42c4e25443db172bce879cfc9076",
-    "origin": "target/m7-mario-luigi-2026-11-20/progress-host; all classes byte-identical to current target/classes"
+    "origin": "target/m7-mario-luigi-2026-11-20/progress-host; all classes byte-identical to current target/classes",
+    "metadata_note": "Classes were frozen from a clean baseline. Per-scene source_dirty flags preserve preparation-time worktree metadata, which may include pending benchmark records. Production/tool sources remain identical to the baseline and the immutable classes are rehashed before acceptance."
   },
   "scope": "Isolated Linux host core with bounded headless scaling, mixing and checksum sink. No physical display/audio transport, native BBOS execution or Bold 9900 performance claim.",
   "independent_reference_qualification": "The linked M7 records retain their strict independent RGB/PCM disagreements. Matching accepted route captures and complete cold-replayed states is a deterministic profiling gate, not full-game accuracy acceptance.",
@@ -73,7 +74,7 @@
       "window_input_sha256": "0bc2c1aa48bd5c856d02b46140dfbdcb0de4afdce8ca07cb81ec0784b49daf9a",
       "full_cycle_input_sha256": "419e6e6c570764456fe84b1b79b878f733d1c444969968d674556342e4dc5928",
       "full_frame_input_sha256": "c468a6a71afd8f1e12792666ce492cb6fd773058c8e247d71ef50518863574eb",
-      "full_frame_input": "gp-race-finish.tsv",
+      "full_frame_input": "benchmarks/inputs/fzero-tradition-park.tsv",
       "cold_prefix_state_report": {
         "title": "F-ZERO2",
         "rom_sha256": "f499a88fae072452a1b157b266ff516f033eb792b6a442d28e273bb2eeee4391",
@@ -573,7 +574,7 @@
       "window_input_sha256": "bee7ea1182f606a0dc013ea407afa497e711cc2636ec0af9db9b2c85e929a844",
       "full_cycle_input_sha256": "4e2d3d059ccc070232beb41e0e782ed20f664b1398173c67f70a3724b6b3b057",
       "full_frame_input_sha256": "9040a694d412fc79617e9ceb8cb1040a5ce47233d2789e8039997f7d3380db10",
-      "full_frame_input": "landed-boardslide.tsv",
+      "full_frame_input": "benchmarks/inputs/tony-hawk-timed-run.tsv",
       "cold_prefix_state_report": {
         "title": "TONY HAWK 2!",
         "rom_sha256": "2b499d56f17ffe895ce9fb56154a2c5274048400462790b383212a69fa184b16",
@@ -1050,6 +1051,505 @@
         }
       },
       "jfr_sha256": "6742e447381f39dcd13a81b90f3a642166d2be7545f198d756c19fce604b4b3d"
+    },
+    {
+      "id": "doom",
+      "name": "Doom II, Entryway corridor and central-room approach",
+      "accepted_m7_evidence": "benchmarks/doom-eeprom-route-refresh-2026-11-30.json",
+      "accepted_evidence_sha256": "1c9c54df8febe42977434f867c1ff2362b1b2c837ec7d09562377a38842e3d88",
+      "source_scenario": "target/m9-playback-2026-11-30/doom-refresh/finish.properties",
+      "local_directory": "target/m9-playback-2026-11-30/doom",
+      "window": {
+        "start_frame": 6198,
+        "frames": 900,
+        "endpoint_frame": 7098,
+        "stereo_pcm_frames": 493763,
+        "rgb_chain_sha256": "1f78b9fb70f19ef2ba6190bebcb937dc738a68852bf58c2f368eaedefdf538e5",
+        "pcm_sha256": "cd331482b11f153fcf34e1346f3a8d73b26851916517982d2ab51697ac037a8b",
+        "prepared_state_sha256": "5250ce285f65ee1a8a37067ff16553a9aae57f5f038735b9f7a47c8795bf4e4c",
+        "full_end_state_sha256": "dd67d7fa9a8d02738016c0cd9b413e1e9e5bb081e1facdf440d32063d1e7eb61"
+      },
+      "prefix_sha256": "c186328729795d18e9fb56a46fe0bf8806d6f389e78102d793fa593b012efe73",
+      "window_input_sha256": "ee9d4bdb6acaa34179b94cccee69f10331425035f2d13e9d36a940aab5929192",
+      "full_cycle_input_sha256": "62ae23d5fefa6ac388138b0ebe6e84293cb3d0c48df772db4d7f77561957b5e1",
+      "full_frame_input_sha256": "315f5c36170fef7b93129b631da163c6a6d413049b257851fde673f6679e0e76",
+      "full_frame_input": "benchmarks/inputs/doom-entryway-2026-11-30.tsv",
+      "cold_prefix_state_report": {
+        "title": "DOOM II",
+        "rom_sha256": "2a4c00510638659b6b207a7d2aa51cbd17bbad9a63f42bc2dc01c121eb83cf95",
+        "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+        "input_sha256": "62ae23d5fefa6ac388138b0ebe6e84293cb3d0c48df772db4d7f77561957b5e1",
+        "initial_save_sha256": null,
+        "frame_input_sha256": "c186328729795d18e9fb56a46fe0bf8806d6f389e78102d793fa593b012efe73",
+        "snapshot_frame": 6198,
+        "snapshot_cycles": 1740993408,
+        "resumed_frames": 120,
+        "resumed_audio_frames": 65835,
+        "state_bytes": 773755,
+        "state_sha256": "5250ce285f65ee1a8a37067ff16553a9aae57f5f038735b9f7a47c8795bf4e4c",
+        "final_state_sha256": "2c2df08094425355c9bcf5354cbbae26a6dd6ddd505f3eaa5d18e118ad627ee5",
+        "immediate_and_future_full_state_exact": true,
+        "all_resumed_rgb_pcm_exact": true,
+        "original_save_unchanged": true,
+        "scope": "Host core save/load replay, not independent game accuracy or physical phone validation"
+      },
+      "cold_endpoint_state_report": {
+        "title": "DOOM II",
+        "rom_sha256": "2a4c00510638659b6b207a7d2aa51cbd17bbad9a63f42bc2dc01c121eb83cf95",
+        "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+        "input_sha256": "62ae23d5fefa6ac388138b0ebe6e84293cb3d0c48df772db4d7f77561957b5e1",
+        "initial_save_sha256": null,
+        "frame_input_sha256": "f6383f80cd9c585cc5837fc93f00e6070bbde2e7b87313df22828daecaa8d024",
+        "snapshot_frame": 7098,
+        "snapshot_cycles": 1993799813,
+        "resumed_frames": 120,
+        "resumed_audio_frames": 65835,
+        "state_bytes": 773755,
+        "state_sha256": "dd67d7fa9a8d02738016c0cd9b413e1e9e5bb081e1facdf440d32063d1e7eb61",
+        "final_state_sha256": "06d000d0cdb40c530b3eb4b991f8dd1b84251726a115b006be801c69cd243019",
+        "immediate_and_future_full_state_exact": true,
+        "all_resumed_rgb_pcm_exact": true,
+        "original_save_unchanged": true,
+        "scope": "Host core save/load replay, not independent game accuracy or physical phone validation"
+      },
+      "complete_profile_end_state_matches_independent_cold_replay": true,
+      "all_rgb_pcm_matches_accepted_m7_capture": true,
+      "summary": {
+        "guest_p50_ms_each": [
+          13.504451,
+          11.813567,
+          12.176656
+        ],
+        "guest_p95_ms_each": [
+          16.442666,
+          14.978202,
+          16.173098
+        ],
+        "guest_p99_ms_each": [
+          18.784993,
+          18.773345,
+          23.544043
+        ],
+        "owner_work_p95_ms_each": [
+          16.610832,
+          15.0368,
+          16.256243
+        ],
+        "owner_cpu_ms_per_frame_each": [
+          13.509404253333333,
+          11.829405886666667,
+          12.477817123333333
+        ],
+        "owner_allocated_bytes_each": [
+          140270528,
+          140270368,
+          140270368
+        ],
+        "producer_deadline_misses_each": [
+          67,
+          30,
+          86
+        ],
+        "producer_deadline_late_max_ms_each": [
+          29.148348,
+          25.200088,
+          35.090408
+        ],
+        "pacing_wait_ms_each": [
+          2934.123097,
+          4442.240426,
+          3859.102602
+        ],
+        "wall_ms_each": [
+          15080.912943,
+          15071.386216,
+          15069.134777
+        ],
+        "queue_maximum_each": [
+          1,
+          1,
+          1
+        ],
+        "blocked_submissions_each": [
+          0,
+          0,
+          0
+        ],
+        "gc_count_each": [
+          1,
+          1,
+          1
+        ],
+        "gc_collection_ms_each": [
+          1,
+          1,
+          2
+        ]
+      },
+      "raw_profile_report": {
+        "scope": "Paced Linux host core plus bounded headless scaling/PCM/checksum sink; no physical display/audio or BBOS claim",
+        "source_commit": "28cde9fe75fd681fbaccb0d93e1839da5bb179a2",
+        "source_dirty": "false",
+        "hardware": "Linux x86_64; AMD EPYC 9V74; 5 visible CPUs, cgroup quota 4 cores; memory limit 32 GiB; headless scaling/PCM sink",
+        "java": "21.0.8+9-LTS",
+        "os": "Linux amd64 6.18.57",
+        "available_processors": 5,
+        "jvm_arguments": "[-Xms256m, -Xmx512m, -XX:+UseG1GC, -Djava.awt.headless=true]",
+        "rom_sha256": "2a4c00510638659b6b207a7d2aa51cbd17bbad9a63f42bc2dc01c121eb83cf95",
+        "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+        "state_sha256": "5250ce285f65ee1a8a37067ff16553a9aae57f5f038735b9f7a47c8795bf4e4c",
+        "frame_input_sha256": "ee9d4bdb6acaa34179b94cccee69f10331425035f2d13e9d36a940aab5929192",
+        "start_frame": 6198,
+        "frames": 900,
+        "speed": 1,
+        "frame_skip": 0,
+        "sound": "100 percent stereo, unmuted; synthesis/drain/mix/checksum, physical transport absent",
+        "warmups": 2,
+        "repetitions": 3,
+        "runs": {
+          "run_1": {
+            "wall_ns": 15080912943,
+            "guest_ns": {
+              "total": 12084224023,
+              "p50": 13504451,
+              "p95": 16442666,
+              "p99": 18784993,
+              "max": 45713834
+            },
+            "guest_allocated_bytes": {
+              "total": 160,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 160
+            },
+            "drain_ns": {
+              "total": 2553968,
+              "p50": 2614,
+              "p95": 3926,
+              "p99": 5258,
+              "max": 31538
+            },
+            "snapshot_submit_ns": {
+              "total": 50245546,
+              "p50": 44978,
+              "p95": 98759,
+              "p99": 188344,
+              "max": 1525073
+            },
+            "owner_work_ns": {
+              "total": 12142220688,
+              "p50": 13554576,
+              "p95": 16610832,
+              "p99": 18835709,
+              "max": 45802397
+            },
+            "owner_cpu_ns": 12158463828,
+            "owner_allocated_bytes": 140270528,
+            "pacing_wait_ns": 2934123097,
+            "producer_deadline_late_ns": {
+              "total": 392109423,
+              "p50": 0,
+              "p95": 678916,
+              "p99": 15725209,
+              "max": 29148348
+            },
+            "producer_deadline_misses": 67,
+            "gc_count": 1,
+            "gc_collection_ms": 1,
+            "produced_audio_frames": 493763,
+            "consumed_audio_frames": 493763,
+            "audio_frames": 493763,
+            "audio_overruns": 0,
+            "audio_underruns": 0,
+            "output": {
+              "pcm_sha256": "cd331482b11f153fcf34e1346f3a8d73b26851916517982d2ab51697ac037a8b",
+              "processed": 900,
+              "audio_frames": 493763,
+              "verification_hash_ns": 129216471,
+              "queue_maximum": 1,
+              "blocked_submissions": 0,
+              "rendered_sample": 14037371,
+              "rgb_chain_sha256": "1f78b9fb70f19ef2ba6190bebcb937dc738a68852bf58c2f368eaedefdf538e5",
+              "blocked_ns": 0,
+              "submitted": 900,
+              "scaling_ns": 169756978,
+              "frames": 900,
+              "processing_allocated_bytes": 43568,
+              "mix_ns": 1645300,
+              "processing_cpu_ns": 301838438,
+              "queue_capacity": 2
+            },
+            "final_state_sha256": "dd67d7fa9a8d02738016c0cd9b413e1e9e5bb081e1facdf440d32063d1e7eb61"
+          },
+          "run_2": {
+            "wall_ns": 15071386216,
+            "guest_ns": {
+              "total": 10567949830,
+              "p50": 11813567,
+              "p95": 14978202,
+              "p99": 18773345,
+              "max": 26989146
+            },
+            "guest_allocated_bytes": {
+              "total": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "drain_ns": {
+              "total": 2758848,
+              "p50": 2824,
+              "p95": 4186,
+              "p99": 5048,
+              "max": 36766
+            },
+            "snapshot_submit_ns": {
+              "total": 49828996,
+              "p50": 47091,
+              "p95": 96766,
+              "p99": 151478,
+              "max": 1404841
+            },
+            "owner_work_ns": {
+              "total": 10626273416,
+              "p50": 11872957,
+              "p95": 15036800,
+              "p99": 19036482,
+              "max": 27048236
+            },
+            "owner_cpu_ns": 10646465298,
+            "owner_allocated_bytes": 140270368,
+            "pacing_wait_ns": 4442240426,
+            "producer_deadline_late_ns": {
+              "total": 199318823,
+              "p50": 0,
+              "p95": 0,
+              "p99": 9280491,
+              "max": 25200088
+            },
+            "producer_deadline_misses": 30,
+            "gc_count": 1,
+            "gc_collection_ms": 1,
+            "produced_audio_frames": 493763,
+            "consumed_audio_frames": 493763,
+            "audio_frames": 493763,
+            "audio_overruns": 0,
+            "audio_underruns": 0,
+            "output": {
+              "pcm_sha256": "cd331482b11f153fcf34e1346f3a8d73b26851916517982d2ab51697ac037a8b",
+              "processed": 900,
+              "audio_frames": 493763,
+              "verification_hash_ns": 130691373,
+              "queue_maximum": 1,
+              "blocked_submissions": 0,
+              "rendered_sample": 14037371,
+              "rgb_chain_sha256": "1f78b9fb70f19ef2ba6190bebcb937dc738a68852bf58c2f368eaedefdf538e5",
+              "blocked_ns": 0,
+              "submitted": 900,
+              "scaling_ns": 170068856,
+              "frames": 900,
+              "processing_allocated_bytes": 43472,
+              "mix_ns": 1588544,
+              "processing_cpu_ns": 302886485,
+              "queue_capacity": 2
+            },
+            "final_state_sha256": "dd67d7fa9a8d02738016c0cd9b413e1e9e5bb081e1facdf440d32063d1e7eb61"
+          },
+          "run_3": {
+            "wall_ns": 15069134777,
+            "guest_ns": {
+              "total": 11139326158,
+              "p50": 12176656,
+              "p95": 16173098,
+              "p99": 23544043,
+              "max": 51305216
+            },
+            "guest_allocated_bytes": {
+              "total": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "drain_ns": {
+              "total": 4389086,
+              "p50": 3094,
+              "p95": 4517,
+              "p99": 6380,
+              "max": 623902
+            },
+            "snapshot_submit_ns": {
+              "total": 56419940,
+              "p50": 51668,
+              "p95": 94733,
+              "p99": 162696,
+              "max": 2122003
+            },
+            "owner_work_ns": {
+              "total": 11206815608,
+              "p50": 12244658,
+              "p95": 16256243,
+              "p99": 24354977,
+              "max": 51395272
+            },
+            "owner_cpu_ns": 11230035411,
+            "owner_allocated_bytes": 140270368,
+            "pacing_wait_ns": 3859102602,
+            "producer_deadline_late_ns": {
+              "total": 938812710,
+              "p50": 0,
+              "p95": 8000851,
+              "p99": 25734239,
+              "max": 35090408
+            },
+            "producer_deadline_misses": 86,
+            "gc_count": 1,
+            "gc_collection_ms": 2,
+            "produced_audio_frames": 493763,
+            "consumed_audio_frames": 493763,
+            "audio_frames": 493763,
+            "audio_overruns": 0,
+            "audio_underruns": 0,
+            "output": {
+              "pcm_sha256": "cd331482b11f153fcf34e1346f3a8d73b26851916517982d2ab51697ac037a8b",
+              "processed": 900,
+              "audio_frames": 493763,
+              "verification_hash_ns": 143906755,
+              "queue_maximum": 1,
+              "blocked_submissions": 0,
+              "rendered_sample": 14037371,
+              "rgb_chain_sha256": "1f78b9fb70f19ef2ba6190bebcb937dc738a68852bf58c2f368eaedefdf538e5",
+              "blocked_ns": 0,
+              "submitted": 900,
+              "scaling_ns": 179928648,
+              "frames": 900,
+              "processing_allocated_bytes": 43472,
+              "mix_ns": 3332391,
+              "processing_cpu_ns": 328791562,
+              "queue_capacity": 2
+            },
+            "final_state_sha256": "dd67d7fa9a8d02738016c0cd9b413e1e9e5bb081e1facdf440d32063d1e7eb61"
+          },
+          "jfr_diagnostic_run": {
+            "wall_ns": 15069494639,
+            "guest_ns": {
+              "total": 11296901872,
+              "p50": 11991425,
+              "p95": 16201520,
+              "p99": 21708535,
+              "max": 228105953
+            },
+            "guest_allocated_bytes": {
+              "total": 0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "drain_ns": {
+              "total": 3348953,
+              "p50": 2824,
+              "p95": 4306,
+              "p99": 30246,
+              "max": 110607
+            },
+            "snapshot_submit_ns": {
+              "total": 65045679,
+              "p50": 56275,
+              "p95": 142415,
+              "p99": 271740,
+              "max": 3127962
+            },
+            "owner_work_ns": {
+              "total": 11374935599,
+              "p50": 12064917,
+              "p95": 16327762,
+              "p99": 21847804,
+              "max": 228227007
+            },
+            "owner_cpu_ns": 11333501121,
+            "owner_allocated_bytes": 140269896,
+            "pacing_wait_ns": 3691162959,
+            "producer_deadline_late_ns": {
+              "total": 29284299786,
+              "p50": 0,
+              "p95": 316717588,
+              "p99": 397092154,
+              "max": 405688890
+            },
+            "producer_deadline_misses": 150,
+            "gc_count": 1,
+            "gc_collection_ms": 2,
+            "produced_audio_frames": 493763,
+            "consumed_audio_frames": 493763,
+            "audio_frames": 493763,
+            "audio_overruns": 0,
+            "audio_underruns": 0,
+            "output": {
+              "pcm_sha256": "cd331482b11f153fcf34e1346f3a8d73b26851916517982d2ab51697ac037a8b",
+              "processed": 900,
+              "audio_frames": 493763,
+              "verification_hash_ns": 171463793,
+              "queue_maximum": 1,
+              "blocked_submissions": 0,
+              "rendered_sample": 14037371,
+              "rgb_chain_sha256": "1f78b9fb70f19ef2ba6190bebcb937dc738a68852bf58c2f368eaedefdf538e5",
+              "blocked_ns": 0,
+              "submitted": 900,
+              "scaling_ns": 186646513,
+              "frames": 900,
+              "processing_allocated_bytes": 45248,
+              "mix_ns": 2182776,
+              "processing_cpu_ns": 360722278,
+              "queue_capacity": 2
+            },
+            "final_state_sha256": "dd67d7fa9a8d02738016c0cd9b413e1e9e5bb081e1facdf440d32063d1e7eb61"
+          }
+        }
+      },
+      "raw_profile_report_sha256": "bcb6eb65eb246ab3ddb6f67371917a00ba13ebe2d2c35c72f47296339f4936dd",
+      "jfr_diagnostic_summary": {
+        "scope": "JFR sampled stacks/weighted allocation estimates; exact per-thread allocation totals are in the profile report",
+        "cpu_samples": {
+          "main:berryboy.bus.Memory.halfword:251": 328,
+          "main:berryboy.cpu.Cpu.step:104": 82,
+          "main:berryboy.bus.BusTiming.internal:111": 73,
+          "main:berryboy.timing.CycleScheduler.schedule:55": 63,
+          "main:berryboy.timing.CycleScheduler.advanceTo:90": 43,
+          "main:berryboy.video.SoftwarePpu.renderRange:86": 39,
+          "main:berryboy.cpu.Cpu.step:112": 38,
+          "main:berryboy.cpu.BarrelShifter.shift:38": 27,
+          "main:berryboy.cpu.CpuDataTransfers.transferNext:79": 22,
+          "main:berryboy.bus.Memory.rawRead8:215": 21,
+          "main:berryboy.cpu.BarrelShifter.shift:40": 19,
+          "main:berryboy.cpu.Cpu.step:114": 17,
+          "main:berryboy.timing.CycleScheduler.cancel:63": 16,
+          "main:berryboy.cpu.ArmInterpreter.execute:23": 15,
+          "main:berryboy.timing.CycleScheduler.remove:140": 14,
+          "main:berryboy.bus.Memory.writeByteLane:478": 14,
+          "main:berryboy.cpu.Cpu.resumeInstructionTiming:138": 13,
+          "berryboy-profile-output:berryboy.mobile.video.FrameScaler.scale:20": 12,
+          "main:berryboy.cpu.InstructionPipeline.writableCode:58": 10,
+          "main:berryboy.video.RasterPpu.fire:35": 7,
+          "main:berryboy.bus.BusTiming.fetch:93": 7,
+          "main:berryboy.Machine.runCycles:59": 7,
+          "main:berryboy.cpu.CpuDataTransfers.read:105": 7,
+          "main:berryboy.timing.CycleScheduler.advanceTo:93": 6,
+          "main:berryboy.cpu.ArithmeticLogicUnit.execute:31": 6,
+          "main:berryboy.cpu.CpuDataTransfers.append:119": 6,
+          "main:berryboy.cpu.CpuState.register:27": 5,
+          "main:berryboy.cpu.ArithmeticLogicUnit.execute:30": 5,
+          "main:berryboy.bus.BusTiming.fillPrefetch:190": 5,
+          "main:berryboy.cpu.ThumbInterpreter.execute:34": 5
+        },
+        "allocation_sample_weight_bytes": {
+          "main:[I:berryboy.desktop.profile.ProfileOutput$Frame.<init>:20": 1015535136,
+          "berryboy-profile-output:[B:berryboy.desktop.profile.ProfileOutput.process:55": 6000
+        }
+      },
+      "jfr_sha256": "24eeec8d36192e48202c01c28d1757038eabf01b26e74abb5c3cbef0d84d4791"
     }
   ],
   "optimization": {
@@ -1058,9 +1558,8 @@
   },
   "portability_baseline": "benchmarks/mario-luigi-save-continue-2026-11-20.json: runtime source unchanged since the 5310 host / 4975 export / 4975 actual-CLDC checks and SDK build; no new code or assertion change in this measurement-only step.",
   "remaining_target_gate": "M8 needs a working BBOS target; sustained physical playback additionally needs a Bold 9900. Existing unavailable-target evidence is unchanged. Pending 0.9.2 release approval does not authorize a tag or phone ZIP.",
-  "status": "2/4 demanding-game scene baselines accepted on the isolated host.",
+  "status": "3/4 demanding-game scene baselines accepted on the isolated host.",
   "remaining_scenes": [
-    "doom",
     "mario-luigi"
   ],
   "conclusion": "Measured scene baselines retain exact RGB/PCM and complete cold-replayed endpoint state with no capture-buffer losses. Raw deadline misses and queue/GC metrics remain visible; these measurements do not establish sustained physical playback."
