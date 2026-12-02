@@ -1,9 +1,9 @@
 # Current status and roadmap
 
-Updated **2026-12-02**, for **0.9.2-SNAPSHOT**. Latest published phone preview:
-[**0.9.1**](https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.1).
+Updated **2026-12-02**, for the
+[**0.9.2 phone preview**](https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.2).
 
-**M1–M7 and M9 complete within their recorded host/preview scope. Next acceptance: M8 on a usable BBOS target. The 0.9.2 preview awaits the release decision.**
+**M1–M7 and M9 complete within their recorded host/preview scope. M8 requires a usable BBOS target.**
 Use the supplied games and existing frontend. New CPU/DMA/VRAM investigations
 need a demonstrated milestone blocker or an explicit user priority.
 
@@ -45,11 +45,9 @@ matrices support a milestone; they do not complete it by themselves.
 
 ### Next gated steps
 
-1. The **0.9.2 preview awaits release approval**. The clean candidate passes the
-   SDK build and all four M9 replays from the generated MIDlet JAR.
+1. Verify the public **0.9.2 preview** package against the tagged source and
+   published checksums after the release workflow completes.
    [Candidate evidence](../benchmarks/phone-preview-candidate-0.9.2-2026-12-02.json).
-   After approval, freeze the numeric version, verify the release snapshot and
-   publish the reviewed phone package.
 2. With new native runtime evidence, make one bounded M8 attempt:
    install → open → choose external BIOS/ROM → play → pause/save/load → reopen.
    Keep actual input/focus, file permissions and MMAPI results alongside the
@@ -172,9 +170,8 @@ Finish a focused correction before extending coverage; avoid unmeasured
 optimizations and broad package refactors. New scenarios belong in their
 feature's host tooling; production fixes stay with the behavior owner.
 
-M6/M7/M9 are accepted and the EEPROM save fix is verified, including the
-current-core Doom exit refresh. The release decision checkpoint remains open. Present the tested change and remaining M8 limits, then ask
-for a new release decision. Approval for 0.9.1 does not authorize another tag.
+The approved 0.9.2 preview includes the EEPROM save fix, the current-core Doom
+exit refresh and the completed M6, M7 and M9 host validation.
 Rewind, link play, encrypted cheats and new sensor work remain deferred.
 
 ## Completed delivery milestones

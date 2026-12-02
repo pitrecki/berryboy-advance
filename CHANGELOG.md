@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.2-SNAPSHOT — unreleased
+## 0.9.2 — 2026-12-02 (preview)
 
 - Fix false EEPROM save-verification failures when a read command's trailing bit
   is high. Mario & Luigi now completes its first Save Album write and cold-loads
@@ -17,6 +17,9 @@
 - Verify fresh phone-controller startup from committed battery sidecars without
   loading an emulator slot; retain older legacy inputs and compare every cold
   boot/game frame, PCM packet and complete endpoint state.
+- Verify progression in F-Zero GP Legend, Tony Hawk 2, Doom II and Mario & Luigi.
+  Record paced Linux playback and match all four scene replays from the SDK JAR.
+  Native BBOS execution and physical playback remain open.
 
 ## 0.9.1 — 2026-11-19 (preview)
 
