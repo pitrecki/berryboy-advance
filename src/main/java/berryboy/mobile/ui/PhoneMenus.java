@@ -20,9 +20,10 @@ public final class PhoneMenus {
         pause(screen, game, speed, true);
     }
     public static void pause(PhoneScreen screen, String game, int speed, boolean persistent) {
-        show(screen, "Paused", game, new String[]{"Resume game", "Speed", "Save state", "Load state", "Cheats", "Display & audio", "Controls", "Restart game", "Home", "Playback report", "Export battery save"},
-                new String[]{">", speed + "x", "5 slots", "5 slots", ">", ">", ">", ">", ">", ">", persistent ? ">" : "Open a local game"},
-                new boolean[]{true, true, true, true, true, true, true, true, true, true, persistent});
+        var storage = persistent ? ">" : "Open a local game";
+        show(screen, "Paused", game, new String[]{"Resume game", "Speed", "Save state", "Load state", "Cheats", "Display & audio", "Controls", "Restart game", "Home", "Playback report", "Export battery save", "Import battery save"},
+                new String[]{">", speed + "x", "5 slots", "5 slots", ">", ">", ">", ">", ">", ">", storage, storage},
+                new boolean[]{true, true, true, true, true, true, true, true, true, true, persistent, persistent});
     }
     public static void settings(PhoneScreen screen, PhoneOptions options) {
         settings(screen, options, "Not set");

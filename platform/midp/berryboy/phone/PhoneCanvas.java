@@ -11,6 +11,7 @@ import berryboy.phone.library.FilePicker;
 import berryboy.phone.library.FileUrls;
 import berryboy.phone.settings.BiosSettings;
 import berryboy.phone.storage.SaveExportForm;
+import berryboy.phone.storage.SaveImportForm;
 import berryboy.mobile.settings.PhoneOptions;
 import berryboy.mobile.playback.PlaybackSpeed;
 import berryboy.mobile.ui.PhoneRenderer;
@@ -256,7 +257,8 @@ public final class PhoneCanvas extends Canvas implements CommandListener {
             else if (selected == 9) {
                 if (!session.requestForGame(PhoneSession.REPORT, 0, gameGeneration))
                     message("An operation is already in progress");
-            } else openSaveExport();
+            } else if (selected == 10) openSaveExport();
+            else openSaveImport();
         } else if (page == SETTINGS) changeSetting(1);
         else if (page == CONTROLS) {
             if (selected == 0) {
@@ -422,6 +424,32 @@ public final class PhoneCanvas extends Canvas implements CommandListener {
             public void back() {
                 synchronized (PhoneCanvas.this) {
                     if (active && !exiting) display.setCurrent(PhoneCanvas.this);
+                }
+            }
+        });
+    }
+    private void openSaveImport() {
+        final int generation = gameGeneration;
+        new SaveImportForm(display, FileUrls.parent(library.rom()), game, new SaveImportForm.Selection() {
+            public void replace(String url) {
+                synchronized (PhoneCanvas.this) {
+                    if (!active || exiting || page != PAUSE) return;
+                    display.setCurrent(PhoneCanvas.this);
+                    if (session.requestForGame(PhoneSession.IMPORT, 0, generation, url, null)) message("Importing...");
+                    else message("Game changed or an operation is in progress");
+                }
+            }
+            public void back() {
+                synchronized (PhoneCanvas.this) {
+                    if (active && !exiting) display.setCurrent(PhoneCanvas.this);
+                }
+            }
+            public void failed(String error) {
+                synchronized (PhoneCanvas.this) {
+                    if (active && !exiting && page == PAUSE && generation == gameGeneration) {
+                        display.setCurrent(PhoneCanvas.this);
+                        message(error);
+                    }
                 }
             }
         });

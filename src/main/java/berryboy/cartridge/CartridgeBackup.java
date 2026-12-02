@@ -31,6 +31,7 @@ public final class CartridgeBackup {
     }
 
     public int type() { return type; }
+    public int size() { return data.length; }
     public boolean isEeprom() { return type == EEPROM_512 || type == EEPROM_8K; }
     public boolean dirty() { return dirty; }
     public void markSaved() { dirty = false; }

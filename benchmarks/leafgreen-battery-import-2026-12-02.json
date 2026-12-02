@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-02",
+  "version": "0.9.3-SNAPSHOT",
+  "milestone": "M12 / confirmed battery import",
+  "source_base_commit": "7241ae96da1c3cd1d903e2d4076de5316715b61e",
+  "source_dirty": true,
+  "source_sha256": {
+    "platform/midp/berryboy/phone/PhoneCanvas.java": "9a940f5a0e0921a8287e7d4fa9e0b10f7a27bdca5b74625f3e8b01de02de93f0",
+    "platform/midp/berryboy/phone/PhoneSession.java": "70c34392d0c69c6fd61c4464728d90a6ae9d6b255f84fe47a6879ea63270eed5",
+    "platform/midp/berryboy/phone/PhoneStorage.java": "bc04c5ca75f501fadf24fe4b37d540557e125003befb68976fa56934d9ff794c",
+    "platform/midp/berryboy/phone/PhoneFiles.java": "ab6dda16946d34ed960924a5ed2421c54bce5245608aa7e579cbbd67af131bc1",
+    "platform/midp/berryboy/phone/storage/SaveImportForm.java": "bc16fcce5a6d4527194e03b850558a09d351bef75d152863a903a74e3e4c798f",
+    "src/main/java/berryboy/mobile/ui/PhoneMenus.java": "7ab62e7e1a94a86b2419973ffd62b345b0ad094a0147d53b317f6def93f44008",
+    "src/main/java/berryboy/cartridge/CartridgeBackup.java": "fbd16e0e1f5d73b63efb6a32d6bf56d52671064709960bd003a29ab1068d8d55"
+  },
+  "scope": "Production MIDP controller, picker, session, storage and renderer on Linux with host LCDUI, JSR-75, RMS and PCM adapters. Native BBOS file behavior remains M8.",
+  "game": "Pokemon LeafGreen (USA) Rev A",
+  "rom_sha256": "2f978f635b9593f6ca26ec42481c53a6b39f6cddd894ad5c062c1419fac58825",
+  "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+  "checkpoint": "Continue to the recorded post-rival save with Bulbasaur L6 / 204 XP / 22 HP",
+  "prior_evidence": [
+    "benchmarks/leafgreen-battery-export-2026-12-02.json",
+    "benchmarks/leafgreen-reliability-2026-11-20.json"
+  ],
+  "import": {
+    "command": "Pause > Import battery save > transfer.sav > Replace save",
+    "initial_committed_battery": null,
+    "initial_legacy_battery": null,
+    "bytes": 131072,
+    "format": "Raw Flash128 cartridge data",
+    "source_sha256": "74d8f2a4926f3ea42df7b13c02dc542448837ccb787fb21bbbc7c5ec429606bf",
+    "output_sha256": "74d8f2a4926f3ea42df7b13c02dc542448837ccb787fb21bbbc7c5ec429606bf",
+    "source_file_unchanged": true
+  },
+  "cold_replay": {
+    "initial_battery": "Committed import only",
+    "input": "benchmarks/inputs/leafgreen-reliability-cold.tsv",
+    "frontend_settings": "GBA logo shown, 1x, full stereo, frame skip off",
+    "report": {
+      "frames": 2500,
+      "state_loads": 0,
+      "state_writes": 1,
+      "audio_frames": 1371562,
+      "rgb_chain_sha256": "df0d3637735ac8c2310723e8056416fb9bf5eaa4af2817c18b52b98a2d4b356c",
+      "pcm_sha256": "a3cb234cc48643edd0e074615717a1d911e9535189382042affb363949cf825e",
+      "committed_battery_sha256": "74d8f2a4926f3ea42df7b13c02dc542448837ccb787fb21bbbc7c5ec429606bf",
+      "cold_state_sha256": "583d38f50d67e9650c799ee6cbc3950b6e43343b3f975a496b4e87838f25f981",
+      "controls_sha256": "61eb2734dd4942de5115708d65ad7839349dfeabb606e76452e48bc56def0aae",
+      "all_rgb_pcm_and_complete_state_exact": true,
+      "committed_battery_unchanged": true,
+      "audio_overruns": 0,
+      "audio_underruns": 0,
+      "scope": "Fresh production-controller boot from its own committed sidecar; no slot load. Every boot/game RGB/PCM frame and final owned state matches an independent battery-only machine. Game-level checkpoint acceptance belongs to the scenario evidence.",
+      "prior_continue_state_exact": true,
+      "source_save_unmodified": true
+    },
+    "screenshot_sha256": "3edce0f6b57842ebfd292d27fdf0e56d668fdc286b0cd07a2b31a0a7a2676e01",
+    "screenshot_matches_prior": true,
+    "method": "Production UI confirmation followed by ColdBatteryReplay with the previous LeafGreen cold controls. Close the controller and reopen the same moved ROM from its own battery sidecar, then compare to independent replay and the stored M6 Continue endpoint."
+  },
+  "validation": {
+    "regression": "PhoneSaveImportTest checks cancellation, wrong length, partial file writes, failed RMS publication, successful retry, full paused state, untouched slot and source files, and cold reopen.",
+    "host_tests": 5317,
+    "exported_tests": 4976,
+    "cldc_tests": 4976,
+    "sdk_rapc_build": "pass"
+  },
+  "local_output": "target/m12-sav-import-2026-12-02"
+}

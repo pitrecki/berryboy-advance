@@ -68,6 +68,9 @@ public final class PhoneUiDriver implements AutoCloseable {
     public void failWriteAfter(int bytes) throws Exception {
         loader.loadClass("javax.microedition.io.Connector").getField("failAfterBytes").setInt(null, bytes);
     }
+    public void failRecordCommit() throws Exception {
+        loader.loadClass("javax.microedition.rms.RecordStore").getField("failCommit").setBoolean(null, true);
+    }
     public void captureAudio(Consumer<short[]> sink) throws Exception {
         loader.loadClass("berryboy.phone.PhoneAudio").getField("packetHook").set(null, sink);
     }
@@ -104,6 +107,9 @@ public final class PhoneUiDriver implements AutoCloseable {
     }
     public byte[] slot(int slot) throws Exception {
         return slot(rom, checksum, slot);
+    }
+    public byte[] backup() throws Exception {
+        return (byte[]) call("readBackup", new Class<?>[]{String.class, int.class}, rom.toUri().toASCIIString(), checksum);
     }
     public byte[] slot(Path game, int identity, int slot) throws Exception {
         return (byte[]) call("readSlot", new Class<?>[]{String.class, int.class, int.class}, game.toUri().toASCIIString(), identity, slot);

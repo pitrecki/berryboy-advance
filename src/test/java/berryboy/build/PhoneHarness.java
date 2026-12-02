@@ -42,6 +42,7 @@ public final class PhoneHarness {
             for (var name : new String[]{"PhoneCanvas", "MidpGraphics"}) args.add(root.resolve("platform/midp/berryboy/phone/" + name + ".java").toString());
             args.add(root.resolve("platform/midp/berryboy/phone/settings/BiosSettings.java").toString());
             args.add(root.resolve("platform/midp/berryboy/phone/storage/SaveExportForm.java").toString());
+            args.add(root.resolve("platform/midp/berryboy/phone/storage/SaveImportForm.java").toString());
             args.add(root.resolve("platform/midp/berryboy/BlackBerryMidlet.java").toString());
             Files.copy(root.resolve("platform/midp/resources/berryboy-mark.png"), output.resolve("berryboy-mark.png"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         }

@@ -10,6 +10,8 @@
   in the playback report. Retain the last audio error through pause.
 - Export the current game's raw battery save to a user-selected folder.
   Complete the new file before publishing it and refuse existing destinations.
+- Import a raw battery save for the open game after checking its size and
+  asking for confirmation. Resume to boot with the imported progress.
 
 ## 0.9.2 — 2026-12-02 (preview)
 

@@ -19,6 +19,12 @@ final class PhoneFiles {
     static String childUrl(String directory, String name) throws IOException {
         return FileUrls.child(directory, name);
     }
+    static byte[] readSave(String url, int size) throws IOException {
+        if (url == null || !FileUrls.matches(url, ".sav")) throw new IOException("Choose a .sav file");
+        byte[] data = read(url, size);
+        if (data.length != size) throw new IOException("Battery save must be " + size + " bytes for this game");
+        return data;
+    }
     static byte[] read(String url, int maximum) throws IOException {
         checkUrl(url);
         FileConnection file = (FileConnection) Connector.open(url, Connector.READ);

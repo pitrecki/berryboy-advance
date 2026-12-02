@@ -17,7 +17,8 @@ import berryboy.video.LcdTiming;
 
 /** One persistent guest owner. UI commands and owned settings/cheat snapshots form a bounded mailbox. */
 final class PhoneSession implements Runnable {
-    static final int DEMO = 1, OPEN = 2, SAVE = 3, LOAD = 4, RESTART = 5, CHECKS = 6, SLOTS = 7, BIOS = 8, REPORT = 9, EXPORT = 10;
+    static final int DEMO = 1, OPEN = 2, SAVE = 3, LOAD = 4, RESTART = 5, CHECKS = 6, SLOTS = 7, BIOS = 8,
+            REPORT = 9, EXPORT = 10, IMPORT = 11;
     private final PhoneCanvas view;
     private final FramePresentation presentation = new FramePresentation();
     private final PlaybackStats playbackStats = new PlaybackStats();
@@ -106,7 +107,8 @@ final class PhoneSession implements Runnable {
                     if (resetPacing && audio != null) audio.reset();
                     if (operation != 0 && operation != REPORT) {
                         if (audio != null) audio.reset();
-                        flushBackup();
+                        // Import validates a replacement before changing the committed or running game.
+                        if (operation != IMPORT) flushBackup();
                         perform(operation, slot, path, biosPath);
                         wasPaused = true;
                         synchronized (this) { busy = false; stopped = paused; }
@@ -208,7 +210,7 @@ final class PhoneSession implements Runnable {
             PhoneStorage nextStorage = operation == DEMO ? null : new PhoneStorage(path, candidate.cartridge.checksum());
             CheatList nextCheats = new CheatList();
             if (nextStorage != null) {
-                byte[] backup = nextStorage.initialBackup(candidate.memory.backup().snapshot().length);
+                byte[] backup = nextStorage.initialBackup(candidate.memory.backup().size());
                 if (backup != null) {
                     if (candidate.memory.backup().isEeprom() && (backup.length == 512 || backup.length == 8192)) {
                         candidate.memory.setBackup(new CartridgeBackup(backup.length == 512 ? CartridgeBackup.EEPROM_512 : CartridgeBackup.EEPROM_8K));
@@ -238,16 +240,18 @@ final class PhoneSession implements Runnable {
             if (storage == null) throw new IllegalStateException("Open a local game to export its battery save");
             PhoneFiles.exportSave(path, biosPath, machine.memory.backup().snapshot());
             view.message("Exported " + biosPath);
+        } else if (operation == IMPORT) {
+            if (storage == null) throw new IllegalStateException("Open a local game to import a battery save");
+            CartridgeBackup backup = machine.memory.backup();
+            byte[] data = PhoneFiles.readSave(path, backup.size());
+            Machine replacement = freshGame(backup.type(), data);
+            storage.write("sav", data);
+            restoreFreshGame(replacement, "Battery save imported. Resume to boot.");
         } else {
             if (machine == null) throw new IllegalStateException("Open a game first");
             if (operation == RESTART) {
-                flushBackup();
-                Machine replacement = new Machine(rom, bios);
-                replacement.memory.setBackup(new CartridgeBackup(machine.memory.backup().type()));
-                replacement.memory.backup().restore(machine.memory.backup().snapshot());
-                machine = replacement; machine.memory.clockedAudio().setCapture(true);
-                startup = bios != null && !options.showBoot() ? new BiosStartup(machine) : null;
-                showRestored("Game restarted");
+                CartridgeBackup backup = machine.memory.backup();
+                restoreFreshGame(freshGame(backup.type(), backup.snapshot()), "Game restarted");
             } else {
                 if (storage == null) throw new IllegalStateException("State files require a game opened from storage");
                 if (slot < 0 || slot >= 5) throw new IllegalArgumentException("Invalid slot");
@@ -266,6 +270,18 @@ final class PhoneSession implements Runnable {
             }
             presentation.reset();
         }
+    }
+    private Machine freshGame(int backupType, byte[] data) {
+        Machine replacement = new Machine(rom, bios);
+        replacement.memory.setBackup(new CartridgeBackup(backupType));
+        replacement.memory.backup().restore(data);
+        replacement.memory.clockedAudio().setCapture(true);
+        return replacement;
+    }
+    private void restoreFreshGame(Machine replacement, String message) {
+        machine = replacement;
+        startup = bios != null && !options.showBoot() ? new BiosStartup(machine) : null;
+        showRestored(message);
     }
     private void flushBackup() throws Exception {
         if (machine != null && storage != null && machine.memory.backup().dirty()) {

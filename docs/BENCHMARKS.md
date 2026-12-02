@@ -3,7 +3,7 @@
 Updated **2026-12-02**, for **0.9.3-SNAPSHOT**. Latest phone preview
 [**0.9.2**](https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.2).
 
-**M1–M7 and M9–M11 complete within their recorded host/preview scope. Next are portable saves and measured presentation improvements.**
+**M1–M7 and M9–M12 complete within their recorded host/preview scope. Next are measured presentation improvements.**
 Use the supplied games and existing frontend. New CPU/DMA/VRAM investigations
 need a demonstrated milestone blocker or an explicit user priority.
 
@@ -41,31 +41,37 @@ matrices support a milestone; they do not complete it by themselves.
 
 | Priority / milestone | User-visible result | Acceptance and evidence | Dependency / status |
 | --- | --- | --- | --- |
-| **1. M12 — Portable battery saves** | Keep in-game progress when changing the ROM folder or reinstalling the app. | Export a standard `.sav` to a user-selected folder. Validate backup size and confirm the target game before importing raw saves. Prove a battery-only cold Continue after migration and retain committed progress across failed writes or cancelled imports. | Export passes the host UI and LeafGreen cold replay. The confirmed import through the existing sidecar commit path is next. [Export evidence](../benchmarks/leafgreen-battery-export-2026-12-02.json). |
-| **2. M13 — Presentation allocations** | Reduce allocation pressure when presenting the game at full refresh. | Measure the phone controller on the host using one recorded scene at 1× and no frame skip. Evaluate reuse of owned RGB buffers only when the measurement confirms a material cost. Require the same RGB, PCM and full end state across pause, load, and focus changes. | Every submitted 240×160 snapshot currently allocates a 150 KiB pixel array. Keep capture ownership and queue bounds intact. |
+| **1. M13 — Presentation allocations** | Reduce allocation pressure when presenting the game at full refresh. | Measure the phone controller on the host using one recorded scene at 1× and no frame skip. Evaluate reuse of owned RGB buffers only when the measurement confirms a material cost. Require the same RGB, PCM and full end state across pause, load, and focus changes. | Every submitted 240×160 snapshot currently allocates a 150 KiB pixel array. Keep capture ownership and queue bounds intact. |
 | **Parallel. M8 — Native BBOS session and device playback** | Install the package, open a supplied game and use the implemented controls, audio and saves on the target. | Install → open → choose local BIOS/ROM → boot → play → pause/save/load → close/reopen. Verify native input/focus, file permissions and MMAPI. Separately on a Bold 9900, run the sustained suite: 30-second warmup, three 10-minute runs, full sound, no frame skips, native refresh, bounded memory/queues and measured transport losses/latency/A/V drift. | **Requires a working BBOS target.** The existing simulator attempt did not confirm app execution. Physical performance requires a Bold. |
 
 ### Next implementation steps
 
-1. Add confirmed battery import through the existing save transaction. Verify
-   a fresh game launch after import and preserve the previous committed payload
-   on refusal or write interruption.
-2. Measure allocations from frame snapshots and the renderer through the phone
+1. Measure allocations from frame snapshots and the renderer through the phone
    harness. Try a focused presentation change only when the same scene shows
    a repeatable reduction with exact output and state.
-3. Use a working BBOS target for the M8 smoke run. Retain the build identity
+2. Use a working BBOS target for the M8 smoke run. Retain the build identity
    and playback report alongside input, file access and audio observations.
    On a Bold 9900, run the sustained playback checks with physical timing.
 
-### M12 battery export
+### M12 portable battery saves
 
 After an in-game save, use **Pause → Export battery save** to choose a
 destination folder and a `.sav` name. The owner writes and closes a staging
 file before renaming it to the final name. Existing destinations are refused.
 The host UI regression covers an interrupted export and a successful retry.
-Exporting LeafGreen's 128 KiB Flash payload into a second folder produced the
-same bytes and the same recorded Continue state as the M6 source. In-app
-import and native BBOS file behavior remain open.
+
+Open the destination game and choose **Pause → Import battery save**. Select
+a `.sav` and check the game shown before choosing **Replace save**. Raw saves
+carry no game ID. The file must have the active game's backup size. The
+session commits the complete replacement and then prepares a fresh boot for
+**Resume game**. Cancellation and failed file or metadata writes preserve
+the current game and its committed battery data. Existing slots and source
+files remain available.
+
+The host run imported the 128 KiB LeafGreen export into a moved copy of the
+ROM. After closing and reopening the app, the battery-only boot and Continue
+matched every RGB and PCM frame and the complete 2500-frame checkpoint from
+M6. Native BBOS file behavior remains part of M8.
 
 ### Additional game routes
 
@@ -243,8 +249,9 @@ Rewind, link play, encrypted cheats and new sensor work remain deferred.
 | **M9 — Demanding-game playback baseline** | Measure active-scene frame-budget headroom and output continuity in all four M7 games. | Two paced warmups, three measured 900-frame repetitions and a separate JFR pass per scene at 1×, full sound and no skips. Retain exact accepted RGB/PCM and independent cold endpoint state, allocations/GC, queue bounds and capture accounting. | **Host accepted, 2026-11-30.** [Four-scene raw results and provenance](../benchmarks/demanding-playback-baseline-2026-11-30.json), with [explicit current-core Doom progression refresh](../benchmarks/doom-eeprom-route-refresh-2026-11-30.json). All four scenes pass; scheduling tails remain recorded. Native/physical acceptance stays in M8. |
 | **M10 — Playback report** | Inspect the last play interval from Pause. | Reconcile guest frames, display requests, paints and drained PCM with the host capture. Preserve the paused game and clear the interval after a load. | **Host accepted, 2026-12-02.** [Report behavior and acceptance](#m10-playback-report). Native viewing remains M8. |
 | **M11 — Audio pipeline diagnostics** | Inspect queue pressure and playback failures. | Reconcile packet outcomes and time spent waiting with the real audio adapter and controlled player. Preserve the two-packet queue and reset isolation. | **Host accepted, 2026-12-02.** [MMAPI checks](#m11-audio-report). Physical audio measurements remain M8. |
+| **M12 — Portable battery saves** | Keep in-game progress through a ROM move or app reinstall. | Export and confirm import, with a matching cold Continue after migration and preservation on cancellation and failed commits. | **Host accepted, 2026-12-02.** [Export replay](../benchmarks/leafgreen-battery-export-2026-12-02.json) and [confirmed import and cold Continue](../benchmarks/leafgreen-battery-import-2026-12-02.json). |
 
-M1–M4, M6, M7 and M9–M11 are host milestones with separate CLDC portability checks.
+M1–M4, M6, M7 and M9–M12 are host milestones with separate CLDC portability checks.
 M5 is the approved preview publication, not a claim of full game accuracy or
 physical phone qualification. Their detailed evidence stays linked above.
 
