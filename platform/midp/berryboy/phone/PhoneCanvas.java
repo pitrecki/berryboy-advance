@@ -10,6 +10,7 @@ import berryboy.mobile.library.LibraryProfile;
 import berryboy.phone.library.FilePicker;
 import berryboy.phone.library.FileUrls;
 import berryboy.phone.settings.BiosSettings;
+import berryboy.phone.storage.SaveExportForm;
 import berryboy.mobile.settings.PhoneOptions;
 import berryboy.mobile.playback.PlaybackSpeed;
 import berryboy.mobile.ui.PhoneRenderer;
@@ -155,7 +156,7 @@ public final class PhoneCanvas extends Canvas implements CommandListener {
             screen.setFps(options.showFps() ? "GBA -- / Draw -- fps" : "");
             screen.setNotice("");
         }
-        else if (target == PAUSE) PhoneMenus.pause(screen, game, options.speed());
+        else if (target == PAUSE) PhoneMenus.pause(screen, game, options.speed(), persistent);
         else if (target == SETTINGS) PhoneMenus.settings(screen, options, library.bios().length() == 0 ? "Not set" : "Selected");
         else if (target == CONTROLS) PhoneMenus.controls(screen, options);
         else if (target == SAVE || target == LOAD) PhoneMenus.slots(screen, target == LOAD, slotSummaries, persistent);
@@ -252,8 +253,10 @@ public final class PhoneCanvas extends Canvas implements CommandListener {
             else if (selected == 6) show(CONTROLS);
             else if (selected == 7) confirmRestart();
             else if (selected == 8) show(HOME);
-            else if (!session.requestForGame(PhoneSession.REPORT, 0, gameGeneration))
-                message("An operation is already in progress");
+            else if (selected == 9) {
+                if (!session.requestForGame(PhoneSession.REPORT, 0, gameGeneration))
+                    message("An operation is already in progress");
+            } else openSaveExport();
         } else if (page == SETTINGS) changeSetting(1);
         else if (page == CONTROLS) {
             if (selected == 0) {
@@ -404,6 +407,24 @@ public final class PhoneCanvas extends Canvas implements CommandListener {
             public void cancelled() { display.setCurrent(target); }
             public void failed(String error) { target.setTitle(error); display.setCurrent(target); }
         }, false, bios ? ".bin" : ".gba", bios ? FileUrls.parent(biosPath.getString()) : library.directory());
+    }
+    private void openSaveExport() {
+        final int generation = gameGeneration;
+        new SaveExportForm(display, FileUrls.parent(library.rom()), game, new SaveExportForm.Selection() {
+            public void export(String directory, String name) {
+                synchronized (PhoneCanvas.this) {
+                    if (!active || exiting || page != PAUSE) return;
+                    display.setCurrent(PhoneCanvas.this);
+                    if (session.requestForGame(PhoneSession.EXPORT, 0, generation, directory, name)) message("Exporting...");
+                    else message("Game changed or an operation is in progress");
+                }
+            }
+            public void back() {
+                synchronized (PhoneCanvas.this) {
+                    if (active && !exiting) display.setCurrent(PhoneCanvas.this);
+                }
+            }
+        });
     }
     synchronized void playbackReport(String summary) {
         if (!active || exiting || page != PAUSE || display.getCurrent() != this) return;

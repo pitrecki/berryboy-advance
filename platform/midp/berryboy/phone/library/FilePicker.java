@@ -24,6 +24,7 @@ public final class FilePicker implements CommandListener, Runnable {
     private final Selection selection;
     private final boolean directories;
     private final String extension;
+    private final String title;
     private final Vector entries = new Vector();
     private String directory;
     private List list;
@@ -31,7 +32,12 @@ public final class FilePicker implements CommandListener, Runnable {
     private boolean closed;
 
     public FilePicker(Display display, Selection selection, boolean directories, String extension, String initialDirectory) {
+        this(display, selection, directories, extension, initialDirectory,
+                directories ? "Choose ROM folder" : extension.equals(".bin") ? "Choose GBA BIOS" : "Choose GBA ROM");
+    }
+    public FilePicker(Display display, Selection selection, boolean directories, String extension, String initialDirectory, String title) {
         this.display = display; this.selection = selection; this.directories = directories; this.extension = extension;
+        this.title = title;
         directory = FileUrls.directory(initialDirectory); refresh();
     }
     private synchronized void refresh() {
@@ -64,7 +70,7 @@ public final class FilePicker implements CommandListener, Runnable {
                 if (!directory.equals(FileUrls.ROOTS)) { entries.addElement(".."); list.append("..", null); }
                 for (int i = 0; i < found.size(); i++) { String name = (String) found.elementAt(i); entries.addElement(name); list.append(name, null); }
                 busy = false;
-                list.setTitle(directories ? "Choose ROM folder" : extension.equals(".bin") ? "Choose GBA BIOS" : "Choose GBA ROM");
+                list.setTitle(title);
             }
         } catch (Exception error) {
             synchronized (this) { if (!closed) { closed = true; selection.failed(error.toString()); } }

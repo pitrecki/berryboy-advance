@@ -45,9 +45,59 @@ final class PhoneFiles {
         try {
             if (!file.exists()) file.create();
             file.truncate(0);
-            OutputStream output = file.openOutputStream();
-            try { output.write(data); output.flush(); } finally { output.close(); }
+            write(file, data);
         } finally { file.close(); }
+    }
+    static void exportSave(String directory, String name, byte[] data) throws IOException {
+        String folder = FileUrls.directory(directory);
+        if (folder.equals(FileUrls.ROOTS)) throw new IOException("Choose a destination folder");
+        validateSaveName(name);
+        FileConnection target = (FileConnection) Connector.open(FileUrls.child(folder, name), Connector.READ);
+        try {
+            if (target.exists()) throw new IOException("A file with that name already exists");
+        } finally { target.close(); }
+
+        String stagingUrl = FileUrls.child(folder, name + ".berryboy-tmp");
+        boolean created = false;
+        try {
+            FileConnection staged = (FileConnection) Connector.open(stagingUrl, Connector.READ_WRITE);
+            try {
+                staged.create();
+                created = true;
+                write(staged, data);
+            } finally { staged.close(); }
+
+            staged = (FileConnection) Connector.open(stagingUrl, Connector.READ_WRITE);
+            try {
+                staged.rename(name); // JSR-75 rejects an existing destination, including a late arrival.
+                created = false;
+            } finally {
+                try { staged.close(); }
+                catch (IOException error) { if (created) throw error; } // Rename has already published the complete save.
+            }
+        } finally {
+            if (created) deleteIncompleteExport(stagingUrl);
+        }
+    }
+    private static void write(FileConnection file, byte[] data) throws IOException {
+        OutputStream output = file.openOutputStream();
+        try { output.write(data); output.flush(); } finally { output.close(); }
+    }
+    private static void validateSaveName(String name) throws IOException {
+        if (name.length() <= 4 || name.length() > 64 || name.charAt(0) == '.' || !FileUrls.matches(name, ".sav"))
+            throw new IOException("Enter a file name ending in .sav");
+        for (int i = 0; i < name.length(); i++) {
+            char c = name.charAt(i);
+            if (c < 32 || c == '/' || c == 92 || c == ':' || c == 127) throw new IOException("Use a file name without a path");
+        }
+    }
+    private static void deleteIncompleteExport(String url) {
+        try {
+            FileConnection file = (FileConnection) Connector.open(url, Connector.READ_WRITE);
+            try { if (file.exists()) file.delete(); } finally { file.close(); }
+        } catch (Exception ignored) {
+            // Keep the original write error. Any leftover file has the staging suffix.
+        }
     }
     private static void checkUrl(String url) {
         if (url == null || !url.startsWith("file:///")) throw new IllegalArgumentException("Use a file:/// URL or Browse");

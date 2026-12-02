@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-02",
+  "version": "0.9.3-SNAPSHOT",
+  "milestone": "M12 / battery export",
+  "source_base_commit": "ee2bc76c8676c72122db6402fcd764bdc2f0a62b",
+  "source_dirty": true,
+  "source_sha256": {
+    "platform/midp/berryboy/phone/PhoneFiles.java": "f9f279235635109e5bf92464d849295d5dfc4fcb2bf2310457ed2d78903c7b31",
+    "platform/midp/berryboy/phone/PhoneCanvas.java": "d15579480a0178f820d01ba0c992d8d993c44d9101caae757cdf58dccbc02509",
+    "platform/midp/berryboy/phone/PhoneSession.java": "a57f89bf1fc84ad5f35fd059c9e41d92248274f2aa6aa55ad88d96d464ca9d38",
+    "platform/midp/berryboy/phone/storage/SaveExportForm.java": "40063a65d25402ccd6a44568d764c0a2493748163eb2b42220c3fdcf68f739cf"
+  },
+  "scope": "Production phone UI on host LCDUI/JSR-75 doubles and independent core replay. Device file permissions and explicit in-app import remain unverified.",
+  "game": "Pokemon LeafGreen (USA) Rev A",
+  "checkpoint": "Continue to the recorded post-rival save with Bulbasaur L6 / 204 XP / 22 HP",
+  "prior_evidence": "benchmarks/leafgreen-reliability-2026-11-20.json",
+  "export": {
+    "command": "Pause > Export battery save",
+    "format": "Raw Flash128 cartridge data",
+    "bytes": 131072,
+    "sha256": "74d8f2a4926f3ea42df7b13c02dc542448837ccb787fb21bbbc7c5ec429606bf",
+    "original_save_unchanged": true,
+    "source_path": "original/leafgreen.gba",
+    "destination_path": "moved/leafgreen.sav"
+  },
+  "cold_replay": {
+    "initial_state": null,
+    "initial_battery": "Export only",
+    "input": "benchmarks/inputs/leafgreen-reliability-cold.tsv",
+    "report": {
+      "title": "POKEMON LEAF",
+      "rom_sha256": "2f978f635b9593f6ca26ec42481c53a6b39f6cddd894ad5c062c1419fac58825",
+      "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+      "input_sha256": null,
+      "initial_save_sha256": "74d8f2a4926f3ea42df7b13c02dc542448837ccb787fb21bbbc7c5ec429606bf",
+      "frame_input_sha256": "61eb2734dd4942de5115708d65ad7839349dfeabb606e76452e48bc56def0aae",
+      "snapshot_frame": 2500,
+      "snapshot_cycles": 702240001,
+      "resumed_frames": 120,
+      "resumed_audio_frames": 65835,
+      "state_bytes": 904303,
+      "state_sha256": "583d38f50d67e9650c799ee6cbc3950b6e43343b3f975a496b4e87838f25f981",
+      "final_state_sha256": "600c825cd15022bbfe83eb77235d025a49ae74485884b509a0c9bdfd788d0a44",
+      "immediate_and_future_full_state_exact": true,
+      "all_resumed_rgb_pcm_exact": true,
+      "original_save_unchanged": true,
+      "scope": "Host core save/load replay, not independent game accuracy or physical phone validation"
+    },
+    "complete_endpoint_matches_prior": true,
+    "screenshot_sha256": "7877e2a6c36fba8569b009283d9f1ea7a84da589ff56edf9010a02c4652e79e0",
+    "screenshot_matches_prior": true
+  },
+  "validation": "PhoneSaveExportTest uses the real menu and folder picker with a synthetic battery. It checks refusal to overwrite, an existing staging file, partial-write cleanup, retry and exact paused state.",
+  "local_output": "target/m12-sav-export-2026-12-02"
+}

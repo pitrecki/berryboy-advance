@@ -17,7 +17,7 @@ import berryboy.video.LcdTiming;
 
 /** One persistent guest owner. UI commands and owned settings/cheat snapshots form a bounded mailbox. */
 final class PhoneSession implements Runnable {
-    static final int DEMO = 1, OPEN = 2, SAVE = 3, LOAD = 4, RESTART = 5, CHECKS = 6, SLOTS = 7, BIOS = 8, REPORT = 9;
+    static final int DEMO = 1, OPEN = 2, SAVE = 3, LOAD = 4, RESTART = 5, CHECKS = 6, SLOTS = 7, BIOS = 8, REPORT = 9, EXPORT = 10;
     private final PhoneCanvas view;
     private final FramePresentation presentation = new FramePresentation();
     private final PlaybackStats playbackStats = new PlaybackStats();
@@ -66,7 +66,10 @@ final class PhoneSession implements Runnable {
         pendingCheats = value.copy(); pendingCheatGeneration = generation; notifyAll();
     }
     synchronized boolean requestForGame(int operation, int value, int generation) {
-        return generation == gameGeneration && request(operation, value, null, null);
+        return requestForGame(operation, value, generation, null, null);
+    }
+    synchronized boolean requestForGame(int operation, int value, int generation, String path, String name) {
+        return generation == gameGeneration && request(operation, value, path, name);
     }
     synchronized void close() { alive = false; paused = true; buttons = 0; notifyAll(); }
     synchronized boolean awaitClosed(long timeout) throws InterruptedException {
@@ -231,6 +234,10 @@ final class PhoneSession implements Runnable {
             int passed = RuntimeChecks.run(); view.message("PASS: " + passed + " portable runtime checks");
         } else if (operation == SLOTS) {
             view.slots(storage == null ? emptySlots() : storage.slots(), storage != null);
+        } else if (operation == EXPORT) {
+            if (storage == null) throw new IllegalStateException("Open a local game to export its battery save");
+            PhoneFiles.exportSave(path, biosPath, machine.memory.backup().snapshot());
+            view.message("Exported " + biosPath);
         } else {
             if (machine == null) throw new IllegalStateException("Open a game first");
             if (operation == RESTART) {

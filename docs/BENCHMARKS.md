@@ -41,20 +41,43 @@ matrices support a milestone; they do not complete it by themselves.
 
 | Priority / milestone | User-visible result | Acceptance and evidence | Dependency / status |
 | --- | --- | --- | --- |
-| **1. M12 — Portable battery saves** | Keep in-game progress when changing the ROM folder or reinstalling the app. | Export a standard `.sav` to a user-selected folder. Validate backup size and confirm the target game before importing raw saves. Prove a battery-only cold Continue after migration and retain committed progress across failed writes or cancelled imports. | Uses the existing cartridge backup and atomic sidecar commit path. |
+| **1. M12 — Portable battery saves** | Keep in-game progress when changing the ROM folder or reinstalling the app. | Export a standard `.sav` to a user-selected folder. Validate backup size and confirm the target game before importing raw saves. Prove a battery-only cold Continue after migration and retain committed progress across failed writes or cancelled imports. | Export passes the host UI and LeafGreen cold replay. The confirmed import through the existing sidecar commit path is next. [Export evidence](../benchmarks/leafgreen-battery-export-2026-12-02.json). |
 | **2. M13 — Presentation allocations** | Reduce allocation pressure when presenting the game at full refresh. | Measure the phone controller on the host using one recorded scene at 1× and no frame skip. Evaluate reuse of owned RGB buffers only when the measurement confirms a material cost. Require the same RGB, PCM and full end state across pause, load, and focus changes. | Every submitted 240×160 snapshot currently allocates a 150 KiB pixel array. Keep capture ownership and queue bounds intact. |
 | **Parallel. M8 — Native BBOS session and device playback** | Install the package, open a supplied game and use the implemented controls, audio and saves on the target. | Install → open → choose local BIOS/ROM → boot → play → pause/save/load → close/reopen. Verify native input/focus, file permissions and MMAPI. Separately on a Bold 9900, run the sustained suite: 30-second warmup, three 10-minute runs, full sound, no frame skips, native refresh, bounded memory/queues and measured transport losses/latency/A/V drift. | **Requires a working BBOS target.** The existing simulator attempt did not confirm app execution. Physical performance requires a Bold. |
 
 ### Next implementation steps
 
-1. Add battery export, then a confirmed import through the existing save
-   transaction. Verify a fresh game launch from the moved battery data.
+1. Add confirmed battery import through the existing save transaction. Verify
+   a fresh game launch after import and preserve the previous committed payload
+   on refusal or write interruption.
 2. Measure allocations from frame snapshots and the renderer through the phone
    harness. Try a focused presentation change only when the same scene shows
    a repeatable reduction with exact output and state.
 3. Use a working BBOS target for the M8 smoke run. Retain the build identity
    and playback report alongside input, file access and audio observations.
    On a Bold 9900, run the sustained playback checks with physical timing.
+
+### M12 battery export
+
+After an in-game save, use **Pause → Export battery save** to choose a
+destination folder and a `.sav` name. The owner writes and closes a staging
+file before renaming it to the final name. Existing destinations are refused.
+The host UI regression covers an interrupted export and a successful retry.
+Exporting LeafGreen's 128 KiB Flash payload into a second folder produced the
+same bytes and the same recorded Continue state as the M6 source. In-app
+import and native BBOS file behavior remain open.
+
+### Additional game routes
+
+The supplied ROM library already covers three useful next scenes. Use the
+[earlier captures](../benchmarks/validated-game-runs-2026-10-22.json) as
+startup and reference history.
+
+| Game | Next recorded objective |
+| --- | --- |
+| V-Rally 3 | Drive the first gravel stage from its start to the result screen. Capture steering, HUD and the stage timer. |
+| Wario Land 4 | Reach a timed escape and return to the portal. Use the active scene to localize the known PCM disagreement. |
+| Metroid: Zero Mission | Clear consecutive room transitions and reach an in-game save station. Compare room boundaries and cold-load the saved progress. |
 
 ### M10 playback report
 
@@ -251,7 +274,7 @@ performance remain explicit target checks; host doubles do not pass them.
 
 ## Current validation
 
-- **0.9.3-SNAPSHOT** passes **5315 host tests**, **4976 exported-core tests**
+- **0.9.3-SNAPSHOT** passes **5316 host tests**, **4976 exported-core tests**
   and **4976 tests against the SDK's ECJ/CLDC classes**, with no failures or
   skips. The SDK/RAPC build passes.
 - The **0.9.2** candidate produces two COD siblings. Its MIDlet JAR reproduces all 3600 M9 frames,

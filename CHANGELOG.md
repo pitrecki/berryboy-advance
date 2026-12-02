@@ -8,6 +8,8 @@
   recover on the next audio reset.
 - Show MMAPI packet outcomes, queue depth and time spent waiting for space
   in the playback report. Retain the last audio error through pause.
+- Export the current game's raw battery save to a user-selected folder.
+  Complete the new file before publishing it and refuse existing destinations.
 
 ## 0.9.2 — 2026-12-02 (preview)
 

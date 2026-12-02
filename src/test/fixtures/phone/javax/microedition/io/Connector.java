@@ -13,8 +13,9 @@ public final class Connector {
     public static volatile String unreadableUrl;
     public static volatile java.util.concurrent.CountDownLatch listingEntered, releaseListing;
     public static Object open(String url,int mode) throws IOException {
-        final Path path=Paths.get(URI.create(url));
+        final Path initialPath=Paths.get(URI.create(url));
         return new FileConnection() {
+            private Path path=initialPath;
             public boolean exists(){return Files.exists(path);}
             public boolean isDirectory(){return Files.isDirectory(path);}
             public long fileSize() throws IOException{return Files.size(path);}
@@ -43,6 +44,8 @@ public final class Connector {
                 };
             }
             public void create() throws IOException{Files.createFile(path);}
+            public void rename(String name) throws IOException{path=Files.move(path,path.resolveSibling(name));}
+            public void delete() throws IOException{Files.delete(path);}
             public void truncate(long size) throws IOException{
                 try(var f=new RandomAccessFile(path.toFile(),"rw")){f.setLength(size);}
                 if(failTruncate){failTruncate=false;throw new IOException("Injected truncate failure");}

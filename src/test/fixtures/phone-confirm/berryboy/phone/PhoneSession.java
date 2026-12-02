@@ -5,7 +5,7 @@ import berryboy.mobile.settings.PhoneOptions;
 
 /** Completes a command as soon as UI publication permits, making status races deterministic. */
 final class PhoneSession {
-    static final int DEMO=1,OPEN=2,SAVE=3,LOAD=4,RESTART=5,CHECKS=6,SLOTS=7,BIOS=8,REPORT=9;
+    static final int DEMO=1,OPEN=2,SAVE=3,LOAD=4,RESTART=5,CHECKS=6,SLOTS=7,BIOS=8,REPORT=9,EXPORT=10;
     private final PhoneCanvas view;
     private Thread worker;
     private boolean closed;
@@ -27,6 +27,9 @@ final class PhoneSession {
         long end=System.nanoTime()+2_000_000_000L;
         while(worker.getState()!=Thread.State.TERMINATED && worker.getState()!=Thread.State.BLOCKED && System.nanoTime()<end)Thread.yield();
         return true;
+    }
+    boolean requestForGame(int operation,int slot,int generation,String path,String name){
+        return requestForGame(operation,slot,generation);
     }
     void pause(){} void resume(){} void foreground(boolean active){} void buttons(int value){}
     void options(PhoneOptions value){} void cheats(CheatList value,int generation){}
