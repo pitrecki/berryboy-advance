@@ -75,9 +75,14 @@ startup and reference history.
 
 | Game | Next recorded objective |
 | --- | --- |
-| V-Rally 3 | Drive the first gravel stage from its start to the result screen. Capture steering, HUD and the stage timer. |
+| V-Rally 3 | Extend the [verified first gravel stage entry](../benchmarks/v-rally-gravel-start-2026-12-02.json) from 16.45 s to the result screen. Keep the steering, HUD and stage timer checkpoints. |
 | Wario Land 4 | Reach a timed escape and return to the portal. Use the active scene to localize the known PCM disagreement. |
 | Metroid: Zero Mission | Clear consecutive room transitions and reach an in-game save station. Compare room boundaries and cold-load the saved progress. |
+
+The V-Rally entry replays 11599 frames from BIOS startup, reproduces nine
+checkpoints and the complete driving endpoint, and matches all 120 continuation
+frames on host and CLDC classes. The older strict mGBA startup disagreement
+remains in the record. Stage completion remains the next gameplay objective.
 
 ### M10 playback report
 

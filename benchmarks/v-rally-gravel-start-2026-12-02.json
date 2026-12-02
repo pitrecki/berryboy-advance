@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-02",
+  "version": "0.9.3-SNAPSHOT",
+  "source_commit": "ef880bb573bc90d20029fca279c134471dd55338",
+  "status": "V-Rally 3 gravel stage entered and controlled driving checkpoint verified. Finish and result screen remain open.",
+  "hardware": "Linux x86_64; AMD EPYC 9V74, 4-core cgroup quota, Temurin 21.0.8",
+  "scope": "Host deterministic gameplay and actual CLDC-class continuation on Linux. No physical BBOS performance or independent full-stage accuracy claim.",
+  "game": "V-Rally 3 (USA), AVRE",
+  "rom_sha256": "5818fa74fdcacf39b53a1acea99432c4362979dd656c8153fd9861094aca51f7",
+  "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+  "route": {
+    "stage": 1,
+    "surface": "Dirt / Gravel",
+    "length_km": 4.08,
+    "initial_save": null,
+    "cold_frames": 11599,
+    "reported_stage_timer": "00:16.45",
+    "reported_speed_km_h": 81,
+    "stage_finished": false,
+    "controls": "Move right across Stage Information, Setup and Repairs. Select Start Stage. Hold throttle, test both directions and release the controls at the last checkpoint."
+  },
+  "inputs": {
+    "boot_prefix": [
+      {
+        "file": "benchmarks/inputs/eleven-game-start-a.tsv",
+        "sha256": "5eb77228f7bd82853cb38ee2dd7362574ee2f7779f00c9102cb4b63231dd3ac9"
+      },
+      {
+        "file": "benchmarks/inputs/phone-gallery-AVRE.tsv",
+        "sha256": "09f50f27c0eaa716fcc7b42ba1ba5552b4897151c3a9588342c056262b122d10"
+      }
+    ],
+    "combination": "Concatenate the two files in order with one extra LF between them.",
+    "combined_sha256": "dde03b75877a4641dadaebb008800a7e2f167e1a63dcb7825e1cb945e014ef7b",
+    "driving": {
+      "file": "benchmarks/inputs/v-rally-gravel-start.tsv",
+      "sha256": "d0330aad01aff903cde6e8a75ffaa5654b1e77e1433e60729843feb6b913aa40",
+      "events": 18
+    }
+  },
+  "checkpoints": {
+    "9000": {
+      "name": "Stage Information, first 4.08 km dirt/gravel stage",
+      "png_sha256": "2ce5859f3beaa7dd5f78be2f75c3315a727ed8a6fb728e360ecc257b0dd22751",
+      "rgb_sha256": "53a226b1c5dbe5d30b3de2ca3e066e8e0c3d8373136c4208bd4941efbd6e1d47"
+    },
+    "9944": {
+      "name": "Car setup tab",
+      "png_sha256": "56e3f90de590f3b4a8fea0676603459d746ecef58ea558589a32909c4e838f96",
+      "rgb_sha256": "e998d1e71d50d8f7aeb571de2a62bfb1cb479454407331dea6eb747c0ea422d8"
+    },
+    "10026": {
+      "name": "Repairs tab",
+      "png_sha256": "d526792714431c6c4705ec68f0ee36e4d86e3894a59a893f20bd9f385aae037f",
+      "rgb_sha256": "c11af14217e50b144337e969ca67f5e2be81b7e3f0e0b3df0ef40e21c4db86e0"
+    },
+    "10108": {
+      "name": "Start Stage tab",
+      "png_sha256": "5c830c8c04f1fe03191959fb92b59fe676ad49a683b2d970fa7472f28044d0b3",
+      "rgb_sha256": "d91ab6304c62dc2345e77393c20f0bf918e1791a42060a6fbd95e99ee3d58dc5"
+    },
+    "10438": {
+      "name": "At the start line in chase view",
+      "png_sha256": "1246442c447992ef91f8f24739b01ae31062956616cf67c7f1c2215c204cf02d",
+      "rgb_sha256": "b3969f2a18ba649c769fb935524362611670a200287ee91dc59b4e85e912a5d7"
+    },
+    "10688": {
+      "name": "Under throttle at 76 km/h, stage timer 1.30 s",
+      "png_sha256": "75c03a42596d5c4e23165667d58c28e88532bab2e5739a2ccb87e2650b9b2aaf",
+      "rgb_sha256": "a6eb8fcf6dd149da12c064539b7627e31ccf5912a48597aaab1635750094fcd1"
+    },
+    "10956": {
+      "name": "Right steering under throttle",
+      "png_sha256": "1da6b8fcf1c92fb6b9afff6a8f60cc4d2e8e0b9bdce215010344613a9fe53d60",
+      "rgb_sha256": "e09b0ca37240d153b20dfa1368a369411f48386c1cef0aa3b256539075da251a"
+    },
+    "11224": {
+      "name": "Left steering under throttle",
+      "png_sha256": "ca5a4f9ad17c14915a7cd12acd8547016ad54d23cf46a43dc8f7276792797547",
+      "rgb_sha256": "e65dc775633a66a927307c447774cd13a81a3befb22014402ad5be02311eb086"
+    },
+    "11599": {
+      "name": "Active gravel stage, 16.45 s and 81 km/h with controls released",
+      "png_sha256": "48ef38199677c883b2f57cab780e4609530bdc28a26d789f6d58301b142afedb",
+      "rgb_sha256": "b8d1c86b46fb5b5c19f5336d12b4d7edc61b79c7fda79e0d093906061b2fcdfc"
+    }
+  },
+  "capture": {
+    "frames": 11599,
+    "audio_frames": 6363501,
+    "dropped_guest_frames": 0,
+    "audio_overruns": 0,
+    "audio_underruns": 0,
+    "raw_report_sha256": "793ed8739d0088464d225baae4d5f66de5c38eb61c97384a04ba79506633f0a9",
+    "frame_index_sha256": "7b248ae97e951b8a0239e046545d45ab4467e645f0c51fcdff22bf3cc8c44c4f"
+  },
+  "host_state": {
+    "report": {
+      "title": "VRALLY 3",
+      "rom_sha256": "5818fa74fdcacf39b53a1acea99432c4362979dd656c8153fd9861094aca51f7",
+      "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+      "input_sha256": "dde03b75877a4641dadaebb008800a7e2f167e1a63dcb7825e1cb945e014ef7b",
+      "initial_save_sha256": null,
+      "frame_input_sha256": "d0330aad01aff903cde6e8a75ffaa5654b1e77e1433e60729843feb6b913aa40",
+      "snapshot_frame": 11599,
+      "snapshot_cycles": 3258112711,
+      "resumed_frames": 120,
+      "resumed_audio_frames": 65835,
+      "state_bytes": 773755,
+      "state_sha256": "4bb4e081dcd8699273bfd3724427d004db8d67892369d5b0944c5d261382376e",
+      "final_state_sha256": "963b01dd7200d3924bebb9becaa9321b1e6f62c4da98522eb1f610934f7b6756",
+      "immediate_and_future_full_state_exact": true,
+      "all_resumed_rgb_pcm_exact": true,
+      "original_save_unchanged": true,
+      "scope": "Host core save/load replay, not independent game accuracy or physical phone validation"
+    },
+    "endpoint_matches_exploration": true
+  },
+  "actual_cldc": {
+    "frames": 120,
+    "stereo_audio_frames": 65835,
+    "full_future_state_matches": true,
+    "rgb_chain_sha256": "bbbcecf30531f14644ce2811861eadb54ff9a10619bb062cd58f11ce53fd2f15",
+    "pcm_sha256": "22ae23fd33dd2d79d31496e8fb862c6c0671e17d6bc3d642206044dd0badc68d",
+    "final_state_sha256": "963b01dd7200d3924bebb9becaa9321b1e6f62c4da98522eb1f610934f7b6756",
+    "raw_report_sha256": "5565ec02c8aab9320c5a84a3d4554534286c70322d76caa65b8d7da32a6a355a",
+    "sdk_build_record_sha256": "bc5f519eced121313e612141cf53bcb9dd3e81607f81e66110307acee907e82f"
+  },
+  "independent_prefix": {
+    "emulator": "mGBA 0.10.5",
+    "frames": 3599,
+    "same_index_rgb_matches": 3230,
+    "first_rgb_mismatch_frame": 10,
+    "strict_pcm_match": false,
+    "scope": "Shared pre-extension input. No frame alignment adjustments and no independent full-stage reference."
+  },
+  "resume": {
+    "state_frame": 11599,
+    "local_state": "target/avre-play-prep-2026-12-02/cold-state/state.bbs",
+    "next": "Extend with ordinary throttle and steering until the 4.08 km stage ends and retain the result screen."
+  }
+}
