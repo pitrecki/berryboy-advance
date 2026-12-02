@@ -12,6 +12,8 @@
   Complete the new file before publishing it and refuse existing destinations.
 - Import a raw battery save for the open game after checking its size and
   asking for confirmation. Resume to boot with the imported progress.
+- Reuse the phone canvas's RGB snapshot buffer during play and state restores
+  to avoid allocating a new pixel array for each presented frame.
 
 ## 0.9.2 — 2026-12-02 (preview)
 

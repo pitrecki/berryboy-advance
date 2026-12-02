@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-02",
+  "version": "0.9.3-SNAPSHOT",
+  "milestone": "M13 / presentation allocations",
+  "baseline_source_commit": "08caa6e61b6a5d702be7846d51b9b081c0598649",
+  "candidate_source_sha256": {
+    "platform/midp/berryboy/phone/PhoneCanvas.java": "06c0e997a0aee5fa52c8ae2e59190d9fb6a3edf0922ca2fd2cfff20cd7ffd887",
+    "platform/midp/berryboy/phone/PhoneSession.java": "73e47588fdfcf5c9331a33f6b365af5aa1ea48fed352a9545dcf77fa1688e443"
+  },
+  "host": "Linux x86_64, AMD EPYC 9V74, 4-core cgroup quota, 32 GiB, Temurin 21.0.8+9, G1, 256\u2013512 MiB Java heap",
+  "scope": "Production MIDP controller and renderer with host LCDUI/JSR-75/RMS/PCM adapters. Allocation is measured on the host. Timing includes instrumentation, host pacing and scheduler effects.",
+  "scene": {
+    "game": "Pokemon LeafGreen (USA) Rev A",
+    "rom_sha256": "2f978f635b9593f6ca26ec42481c53a6b39f6cddd894ad5c062c1419fac58825",
+    "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+    "start_state_frame": 24410,
+    "start_state_sha256": "84471061a7dc4412be60eee25fabe2b0deb0c1c264525b53bbba346a0719ba60",
+    "input": "benchmarks/inputs/leafgreen-reliability.tsv",
+    "input_selection": "Use the unchanged header and input rows before guest frame 26210.",
+    "frame_input_sha256": "9d9c81e37ab930009f62d36f044bb9960e60ce0812cf07473e5d72fd1b6f8e97",
+    "settings": "1x, frame skip 0, stereo volume 100%, 640x480 host surface",
+    "baseline_evidence": "benchmarks/leafgreen-reliability-2026-11-20.json"
+  },
+  "allocation": {
+    "method": "Three repeats per revision. Load the verified starting state, run 270 warmup frames, then sample ThreadMXBean allocation byte deltas at the frame-gate boundaries for 900 presented frames. Paint bytes count only the host renderInto call. Enable JFR allocation samples on the first repetition per revision for attribution.",
+    "first_measured_guest_frame": 24681,
+    "last_measured_guest_frame": 25580,
+    "baselines": [
+      {
+        "owner_allocated_bytes": 280614728,
+        "headless_paint_allocated_bytes": 983002752,
+        "wall_ns": 15037410463,
+        "frames": 900,
+        "audio_frames": 493762,
+        "rgb_chain_sha256": "d4102f27692c343de0338983eb15072c171ec932eba5a71400a5630443b9752a",
+        "pcm_sha256": "1dc13cc87d2de6b37dfcebf23fab60b94bcde2e333326a9bf9c56a6e2478fc34",
+        "end_state_sha256": "52dc60a832b5c0b6be9b0b309a603d202472a27444558be34dda4ca1efb3438e"
+      },
+      {
+        "owner_allocated_bytes": 280614656,
+        "headless_paint_allocated_bytes": 983002568,
+        "wall_ns": 15069585625,
+        "frames": 900,
+        "audio_frames": 493762,
+        "rgb_chain_sha256": "d4102f27692c343de0338983eb15072c171ec932eba5a71400a5630443b9752a",
+        "pcm_sha256": "1dc13cc87d2de6b37dfcebf23fab60b94bcde2e333326a9bf9c56a6e2478fc34",
+        "end_state_sha256": "52dc60a832b5c0b6be9b0b309a603d202472a27444558be34dda4ca1efb3438e"
+      },
+      {
+        "owner_allocated_bytes": 280614496,
+        "headless_paint_allocated_bytes": 983002512,
+        "wall_ns": 15067340033,
+        "frames": 900,
+        "audio_frames": 493762,
+        "rgb_chain_sha256": "d4102f27692c343de0338983eb15072c171ec932eba5a71400a5630443b9752a",
+        "pcm_sha256": "1dc13cc87d2de6b37dfcebf23fab60b94bcde2e333326a9bf9c56a6e2478fc34",
+        "end_state_sha256": "52dc60a832b5c0b6be9b0b309a603d202472a27444558be34dda4ca1efb3438e"
+      }
+    ],
+    "candidates": [
+      {
+        "owner_allocated_bytes": 142358088,
+        "headless_paint_allocated_bytes": 983002656,
+        "wall_ns": 14948069807,
+        "frames": 900,
+        "audio_frames": 493762,
+        "rgb_chain_sha256": "d4102f27692c343de0338983eb15072c171ec932eba5a71400a5630443b9752a",
+        "pcm_sha256": "1dc13cc87d2de6b37dfcebf23fab60b94bcde2e333326a9bf9c56a6e2478fc34",
+        "end_state_sha256": "52dc60a832b5c0b6be9b0b309a603d202472a27444558be34dda4ca1efb3438e"
+      },
+      {
+        "owner_allocated_bytes": 142355776,
+        "headless_paint_allocated_bytes": 983002568,
+        "wall_ns": 15136301474,
+        "frames": 900,
+        "audio_frames": 493762,
+        "rgb_chain_sha256": "d4102f27692c343de0338983eb15072c171ec932eba5a71400a5630443b9752a",
+        "pcm_sha256": "1dc13cc87d2de6b37dfcebf23fab60b94bcde2e333326a9bf9c56a6e2478fc34",
+        "end_state_sha256": "52dc60a832b5c0b6be9b0b309a603d202472a27444558be34dda4ca1efb3438e"
+      },
+      {
+        "owner_allocated_bytes": 142356864,
+        "headless_paint_allocated_bytes": 983002512,
+        "wall_ns": 15064440783,
+        "frames": 900,
+        "audio_frames": 493762,
+        "rgb_chain_sha256": "d4102f27692c343de0338983eb15072c171ec932eba5a71400a5630443b9752a",
+        "pcm_sha256": "1dc13cc87d2de6b37dfcebf23fab60b94bcde2e333326a9bf9c56a6e2478fc34",
+        "end_state_sha256": "52dc60a832b5c0b6be9b0b309a603d202472a27444558be34dda4ca1efb3438e"
+      }
+    ],
+    "median_owner_bytes_before": 280614656,
+    "median_owner_bytes_after": 142356864,
+    "owner_bytes_removed": 138257792,
+    "owner_reduction_percent": 49.27,
+    "median_host_paint_bytes_before": 983002568,
+    "median_host_paint_bytes_after": 983002568,
+    "comparison_scope": "The owner total includes the FrameGate capture copy and PCM adapter. The canvas copy remains and its buffer is reused. The AWT drawRGB adapter still allocates its own image.",
+    "jfr_sample_counts": {
+      "baseline": {
+        "berryboy.phone.PhoneSession.run": 248,
+        "berryboy.desktop.reliability.FrameGate.present": 107,
+        "javax.microedition.lcdui.Graphics.drawRGB": 900
+      },
+      "candidate": {
+        "berryboy.phone.PhoneSession.run": 0,
+        "berryboy.desktop.reliability.FrameGate.present": 158,
+        "javax.microedition.lcdui.Graphics.drawRGB": 900
+      }
+    },
+    "end_state_matches_m6_oracle": true
+  },
+  "lifecycle_replay": {
+    "tool": "tools/phone-reliability.sh run scene.properties freshOutput",
+    "frames": 1800,
+    "audio_frames": 987525,
+    "rgb_chain_sha256": "5177402bac91b992b86b02e405cb7f3f500e6cd7b0417fc4cce6e1cdc050dbce",
+    "pcm_sha256": "35cd25c961356ef58bd29ae9a36ca0159d099857f2ce3c219abd043578edb769",
+    "full_checkpoints_exact": 20,
+    "rendered_checkpoints_exact": true,
+    "checkpoint_interval_frames": 90,
+    "slot_writes": 21,
+    "slot_loads": 12,
+    "focus_cycles": 5,
+    "controller_recreations": 1,
+    "frame_gate_capacity": 1,
+    "pcm_gate_capacity": 1,
+    "no_pending_output_at_paused_checkpoints": true,
+    "committed_battery_sha256": "74d8f2a4926f3ea42df7b13c02dc542448837ccb787fb21bbbc7c5ec429606bf",
+    "continuation": {
+      "frames": 120,
+      "start_frame": 26210,
+      "state_sha256": "f27eb65dc5819d68506a153d91c744dcb4631c7397dab5b1a8c78aa023034ed9",
+      "final_state_sha256": "db71d440742c5602e6ad437667274428fd444db15dbfdb4dc89ff5aa73071e9c",
+      "rgb_chain_sha256": "fab92feae13ed13ff0ce85739a2bfc10875b43d0502f40999965f72bd96a61e7",
+      "pcm_sha256": "ab1e2583c0e0a68e4652cfde9e8805cb6f9d1cf2304b1e3843db4c00516c8ba8",
+      "audio_frames": 65835,
+      "all_rgb_pcm_and_full_state_exact": true
+    },
+    "compile_manifest_sha256": {
+      "baseline": "c87fca881ac3bf839a18f2f6a9b293b392aa0b8e915361826e28c8ec6d3f57f0",
+      "candidate": "0548ba1a88898e54bd431830e83675186086acfc2c81135f4857257b2c4ee1e1"
+    }
+  },
+  "validation": {
+    "host_tests": 5317,
+    "exported_tests": 4976,
+    "cldc_tests": 4976,
+    "sdk_rapc_build": "pass"
+  },
+  "local_output": "target/m13-presentation-2026-12-02"
+}

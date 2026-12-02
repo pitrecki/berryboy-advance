@@ -163,9 +163,8 @@ final class PhoneSession implements Runnable {
                     }
                     boolean offered = presentation.next(options.frameSkip(), options.speed(), now);
                     if (offered) {
-                        int[] pixels = new int[240 * 160];
-                        System.arraycopy(machine.memory.raster().completedFrame(), 0, pixels, 0, pixels.length);
-                        view.present(pixels, presentation.guestTenths(), drawTenths, audio == null ? null : audio.failure());
+                        view.present(machine.memory.raster().completedFrame(), presentation.guestTenths(), drawTenths,
+                                audio == null ? null : audio.failure());
                         view.awaitPresentation();
                     }
                     long deadline = wallOrigin + PlaybackSpeed.wallMillis(machine.clock.now() - cycleOrigin, options.speed());
@@ -290,9 +289,7 @@ final class PhoneSession implements Runnable {
     }
     private void showRestored(String message) {
         playbackStats.clear();
-        int[] pixels = new int[240 * 160];
-        System.arraycopy(machine.memory.raster().completedFrame(), 0, pixels, 0, pixels.length);
-        view.restored(pixels, message);
+        view.restored(machine.memory.raster().completedFrame(), message);
     }
     static String[] emptySlots() { return new String[]{"Empty", "Empty", "Empty", "Empty", "Empty"}; }
 }

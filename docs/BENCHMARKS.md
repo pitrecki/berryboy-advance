@@ -3,7 +3,7 @@
 Updated **2026-12-02**, for **0.9.3-SNAPSHOT**. Latest phone preview
 [**0.9.2**](https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.2).
 
-**M1–M7 and M9–M12 complete within their recorded host/preview scope. Next are measured presentation improvements.**
+**M1–M7 and M9–M13 complete within their recorded host/preview scope. Next are the additional game routes and the native BBOS smoke session.**
 Use the supplied games and existing frontend. New CPU/DMA/VRAM investigations
 need a demonstrated milestone blocker or an explicit user priority.
 
@@ -41,14 +41,13 @@ matrices support a milestone; they do not complete it by themselves.
 
 | Priority / milestone | User-visible result | Acceptance and evidence | Dependency / status |
 | --- | --- | --- | --- |
-| **1. M13 — Presentation allocations** | Reduce allocation pressure when presenting the game at full refresh. | Measure the phone controller on the host using one recorded scene at 1× and no frame skip. Evaluate reuse of owned RGB buffers only when the measurement confirms a material cost. Require the same RGB, PCM and full end state across pause, load, and focus changes. | Every submitted 240×160 snapshot currently allocates a 150 KiB pixel array. Keep capture ownership and queue bounds intact. |
+| **1. Additional game progression** | Extend coverage of driving, timed platforming and room transitions. | Finish the first V-Rally 3 gravel stage, return to the portal during a Wario Land 4 timed escape and reach a Metroid: Zero Mission save station. Keep recorded controls and exact progression checkpoints. | V-Rally 3's stage entry and the other startup routes are recorded below. |
 | **Parallel. M8 — Native BBOS session and device playback** | Install the package, open a supplied game and use the implemented controls, audio and saves on the target. | Install → open → choose local BIOS/ROM → boot → play → pause/save/load → close/reopen. Verify native input/focus, file permissions and MMAPI. Separately on a Bold 9900, run the sustained suite: 30-second warmup, three 10-minute runs, full sound, no frame skips, native refresh, bounded memory/queues and measured transport losses/latency/A/V drift. | **Requires a working BBOS target.** The existing simulator attempt did not confirm app execution. Physical performance requires a Bold. |
 
 ### Next implementation steps
 
-1. Measure allocations from frame snapshots and the renderer through the phone
-   harness. Try a focused presentation change only when the same scene shows
-   a repeatable reduction with exact output and state.
+1. Extend V-Rally 3 to the first result screen with recorded steering.
+   Then record the Wario Land 4 escape and the Metroid: Zero Mission save.
 2. Use a working BBOS target for the M8 smoke run. Retain the build identity
    and playback report alongside input, file access and audio observations.
    On a Bold 9900, run the sustained playback checks with physical timing.
@@ -72,6 +71,20 @@ The host run imported the 128 KiB LeafGreen export into a moved copy of the
 ROM. After closing and reopening the app, the battery-only boot and Continue
 matched every RGB and PCM frame and the complete 2500-frame checkpoint from
 M6. Native BBOS file behavior remains part of M8.
+
+### M13 presentation allocations
+
+The phone canvas now copies the complete guest frame into one reusable RGB
+buffer under the same lock used by painting. The guest keeps its own raster
+and host capture still copies snapshots before releasing the owner.
+
+Three paced LeafGreen runs at 1× with no frame skip reduced median session
+owner allocation from 280.6 MB to 142.4 MB per 900 frames. The host capture
+copy remains included in both numbers. Paint allocation in the desktop LCDUI
+adapter stayed flat. The 1800-frame before/after route matched RGB, PCM and
+all 20 full checkpoint states across slot loads, focus cycles and controller
+recreation. The 120-frame continuation also matched. Native timings remain
+part of M8.
 
 ### Additional game routes
 
@@ -250,8 +263,9 @@ Rewind, link play, encrypted cheats and new sensor work remain deferred.
 | **M10 — Playback report** | Inspect the last play interval from Pause. | Reconcile guest frames, display requests, paints and drained PCM with the host capture. Preserve the paused game and clear the interval after a load. | **Host accepted, 2026-12-02.** [Report behavior and acceptance](#m10-playback-report). Native viewing remains M8. |
 | **M11 — Audio pipeline diagnostics** | Inspect queue pressure and playback failures. | Reconcile packet outcomes and time spent waiting with the real audio adapter and controlled player. Preserve the two-packet queue and reset isolation. | **Host accepted, 2026-12-02.** [MMAPI checks](#m11-audio-report). Physical audio measurements remain M8. |
 | **M12 — Portable battery saves** | Keep in-game progress through a ROM move or app reinstall. | Export and confirm import, with a matching cold Continue after migration and preservation on cancellation and failed commits. | **Host accepted, 2026-12-02.** [Export replay](../benchmarks/leafgreen-battery-export-2026-12-02.json) and [confirmed import and cold Continue](../benchmarks/leafgreen-battery-import-2026-12-02.json). |
+| **M13 — Presentation allocations** | Reduce allocation pressure during full-refresh play. | Measure the same scene before and after the change. Preserve RGB, PCM, complete states and bounded capture across pause, load and focus. | **Host accepted, 2026-12-02.** [Paired LeafGreen measurements and lifecycle replay](../benchmarks/phone-presentation-allocations-2026-12-02.json). |
 
-M1–M4, M6, M7 and M9–M12 are host milestones with separate CLDC portability checks.
+M1–M4, M6, M7 and M9–M13 are host milestones with separate CLDC portability checks.
 M5 is the approved preview publication, not a claim of full game accuracy or
 physical phone qualification. Their detailed evidence stays linked above.
 

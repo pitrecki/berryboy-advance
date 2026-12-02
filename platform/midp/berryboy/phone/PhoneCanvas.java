@@ -16,6 +16,7 @@ import berryboy.mobile.settings.PhoneOptions;
 import berryboy.mobile.playback.PlaybackSpeed;
 import berryboy.mobile.ui.PhoneRenderer;
 import berryboy.mobile.ui.PhoneScreen;
+import berryboy.video.BitmapRenderer;
 import javax.microedition.lcdui.Canvas;
 import javax.microedition.lcdui.Choice;
 import javax.microedition.lcdui.ChoiceGroup;
@@ -68,6 +69,7 @@ public final class PhoneCanvas extends Canvas implements CommandListener {
     private TextField cheatName;
     private TextField cheatSource;
     private ChoiceGroup cheatFormat;
+    private int[] presentedRgb;
     private long frameVersion;
     private long paintedVersion = -1;
     private long painted;
@@ -118,17 +120,24 @@ public final class PhoneCanvas extends Canvas implements CommandListener {
         slotSummaries = values; persistent = supported;
         if (page == SAVE || page == LOAD) { int selected = screen.selection(); show(page); screen.select(selected); repaint(); }
     }
-    synchronized void restored(int[] ownedRgb, String status) {
+    synchronized void restored(int[] sourceRgb, String status) {
         releaseKeys();
-        screen.setFrame(ownedRgb); frameVersion++; show(PAUSE); message(status);
+        copyFrame(sourceRgb); show(PAUSE); message(status);
     }
-    synchronized void present(int[] ownedRgb, int gbaTenths, int drawTenths, String audioError) {
-        screen.setFrame(ownedRgb); screen.setScaling(options.scaling()); screen.setSpeed(options.speed()); frameVersion++;
+    synchronized void present(int[] sourceRgb, int gbaTenths, int drawTenths, String audioError) {
+        copyFrame(sourceRgb); screen.setScaling(options.scaling()); screen.setSpeed(options.speed());
         if (page == GAME) {
             screen.setFps(options.showFps() ? "GBA " + rate(gbaTenths) + " / Draw " + rate(drawTenths) + " fps" : "");
             screen.setNotice(audioError == null ? "" : "Audio unavailable");
             repaint();
         }
+    }
+    // Called on the session owner with the same canvas lock used by paint.
+    // The guest frame stays with the session. Only this copy reaches the renderer.
+    private void copyFrame(int[] sourceRgb) {
+        if (presentedRgb == null) presentedRgb = new int[BitmapRenderer.WIDTH * BitmapRenderer.HEIGHT];
+        System.arraycopy(sourceRgb, 0, presentedRgb, 0, presentedRgb.length);
+        screen.setFrame(presentedRgb); frameVersion++;
     }
     synchronized void failed(String error) { releaseKeys(); if (loaded) show(PAUSE); message(error); if (active) display.setCurrent(this); }
     synchronized void message(String text) { screen.setMessage(text); repaint(); }
