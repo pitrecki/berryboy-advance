@@ -25,6 +25,7 @@ public final class UiHarness implements AutoCloseable {
     public void command(String label){display.getCurrent().fire(label);}
     public void text(int index,String value){((TextField)((Form)display.getCurrent()).get(index)).setString(value);}
     public String text(int index){return ((TextField)((Form)display.getCurrent()).get(index)).getString();}
+    public String formText(int index){return (String)((Form)display.getCurrent()).get(index);}
     public void choice(int item,int index){((ChoiceGroup)((Form)display.getCurrent()).get(item)).setSelectedIndex(index,true);}
     public String[] choices(){
         var list=(List)display.getCurrent();var result=new String[list.size()];

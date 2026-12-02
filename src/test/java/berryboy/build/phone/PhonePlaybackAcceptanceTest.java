@@ -83,7 +83,8 @@ class PhonePlaybackAcceptanceTest {
             h.select("Resume game"); h.frames(12);
             assertThat(h.screen().fps()).matches("GBA [0-9]+\\.[0-9]+ / Draw .* fps");
             h.render(); h.pause();
-            var after = MachineState.load(rom, bios, h.save(1));
+            var afterBytes = h.save(1);
+            var after = MachineState.load(rom, bios, afterBytes);
             var shown = h.presentations() - presented;
             var packets = drain(audio);
             var guest = after.clock.now() / LcdTiming.FRAME_CYCLES - before.clock.now() / LcdTiming.FRAME_CYCLES;
@@ -94,6 +95,19 @@ class PhonePlaybackAcceptanceTest {
                     .isEqualTo(after.memory.clockedAudio().producedFrames() - before.memory.clockedAudio().producedFrames());
             assertThat(after.memory.clockedAudio().overruns()).isZero();
             assertThat(after.memory.clockedAudio().underruns()).isZero();
+
+            h.select("Playback report"); h.awaitTitle("Playback report");
+            assertThat(h.formText(0).lines()).contains(
+                    "Speed: 1x", "Frame skip: 1 in 6", "Guest frames: " + guest,
+                    "Presentation requests: " + shown, "Skipped by display settings: " + (guest - shown),
+                    "Drawn frames: 1", "Guest PCM frames drained: "
+                            + (after.memory.clockedAudio().producedFrames() - before.memory.clockedAudio().producedFrames()));
+            h.command("Back");
+            assertThat(h.save(1)).as("opening the report leaves the paused machine untouched").isEqualTo(afterBytes);
+            h.load(0);
+            h.select("Playback report"); h.awaitTitle("Playback report");
+            assertThat(h.formText(0)).contains("Play the game to collect a report.");
+            h.command("Back");
 
             h.reopen(); h.select("Display & audio");
             var values = new String[]{"50%", "Off", "Mono", "1 in 6", "On", "Full screen", "Show", "1x"};

@@ -5,7 +5,7 @@ import berryboy.mobile.settings.PhoneOptions;
 
 /** Completes a command as soon as UI publication permits, making status races deterministic. */
 final class PhoneSession {
-    static final int DEMO=1,OPEN=2,SAVE=3,LOAD=4,RESTART=5,CHECKS=6,SLOTS=7,BIOS=8;
+    static final int DEMO=1,OPEN=2,SAVE=3,LOAD=4,RESTART=5,CHECKS=6,SLOTS=7,BIOS=8,REPORT=9;
     private final PhoneCanvas view;
     private Thread worker;
     private boolean closed;

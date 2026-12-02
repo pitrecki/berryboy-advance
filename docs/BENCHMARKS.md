@@ -1,9 +1,9 @@
 # Current status and roadmap
 
-Updated **2026-12-02**, for the
-[**0.9.2 phone preview**](https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.2).
+Updated **2026-12-02**, for **0.9.3-SNAPSHOT**. Latest phone preview
+[**0.9.2**](https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.2).
 
-**M1–M7 and M9 complete within their recorded host/preview scope. M8 requires a usable BBOS target.**
+**M1–M7 and M9 complete within their recorded host/preview scope. The next development cycle adds playback diagnostics and portable saves.**
 Use the supplied games and existing frontend. New CPU/DMA/VRAM investigations
 need a demonstrated milestone blocker or an explicit user priority.
 
@@ -41,18 +41,32 @@ matrices support a milestone; they do not complete it by themselves.
 
 | Priority / milestone | User-visible result | Acceptance and evidence | Dependency / status |
 | --- | --- | --- | --- |
-| **1. M8 — Native BBOS session and device playback** | Install the package, open a supplied game and use the implemented controls, audio and saves on the target. | Install → open → choose local BIOS/ROM → boot → play → pause/save/load → close/reopen. Verify native input/focus, file permissions and MMAPI. Separately on a Bold 9900, run the sustained suite: 30-second warmup, three 10-minute runs, full sound, no frame skips, native refresh, bounded memory/queues and measured transport losses/latency/A/V drift. | **Blocked on a working BBOS target; physical performance also needs a Bold.** The existing simulator attempt did not confirm app execution. Retry environment work only with new runtime evidence; the completed host milestones retain their stated scope. |
+| **1. M10 — Playback report** | Open a report from Pause to see how the current game ran. | Show the last play interval, speed, frame skip, guest frames, display requests, paints, deadline misses and drained PCM. Compare with owned host captures and confirm the report preserves the paused game. | Implemented on the host. Native viewing is part of M8. |
+| **2. M11 — Audio pipeline diagnostics** | Diagnose pauses, packet loss and audio startup failures from the playback report. | Count queued, finished and cleared packets and measure time spent waiting for queue space. Exercise actual adapter code with a controlled MMAPI player through normal completion, start failure, timeout and pause/resume. Preserve the two-packet queue bound. | Next host implementation step. Measure audible gaps and latency during M8. |
+| **3. M12 — Portable battery saves** | Keep in-game progress when changing the ROM folder or reinstalling the app. | Export a standard `.sav` to a user-selected folder. Validate size and associated ROM before a confirmed import. Prove a battery-only cold Continue after migration and retain committed progress across failed writes or cancelled imports. | Uses the existing cartridge backup and atomic sidecar commit path. |
+| **Parallel. M8 — Native BBOS session and device playback** | Install the package, open a supplied game and use the implemented controls, audio and saves on the target. | Install → open → choose local BIOS/ROM → boot → play → pause/save/load → close/reopen. Verify native input/focus, file permissions and MMAPI. Separately on a Bold 9900, run the sustained suite: 30-second warmup, three 10-minute runs, full sound, no frame skips, native refresh, bounded memory/queues and measured transport losses/latency/A/V drift. | **Requires a working BBOS target.** The existing simulator attempt did not confirm app execution. Physical performance requires a Bold. |
 
-### Next gated steps
+### Next implementation steps
 
-1. With new native runtime evidence, make one bounded M8 attempt:
-   install → open → choose external BIOS/ROM → play → pause/save/load → reopen.
-   Keep actual input/focus, file permissions and MMAPI results alongside the
-   source/package identity. A working BBOS target is currently unavailable.
-2. On an available Bold 9900, perform M8's 30-second warmup and three 10-minute
-   runs, retaining physical frame/audio timing and loss/latency/drift evidence.
-   Further host optimization needs a named repeatable bottleneck or a new user
-   priority; do not expand speculative CPU/DMA/VRAM sweeps.
+1. Exercise the real phone audio adapter with a controllable host MMAPI player.
+   Record one successful packet cycle and one failure or reset cycle, then add
+   the queue and wait counters to the playback report.
+2. Add battery export, then a confirmed import through the existing save
+   transaction. Verify a fresh game launch from the moved battery data.
+3. Use a working BBOS target for the M8 smoke run. Retain the build identity
+   and playback report alongside input, file access and audio observations.
+   On a Bold 9900, run the sustained playback checks with physical timing.
+
+### M10 playback report
+
+Open **Pause → Playback report** after playing. A play interval starts on
+resume and restarts when the playback settings change. Opening, restarting or
+loading a game clears the old sample. The report separates completed guest
+frames, requested pictures and unique paints. It measures the time up to the
+last completed frame and counts missed host deadlines before the pacing wait.
+PCM counts at this stage describe stereo frames drained from the guest.
+The host UI test reconciles the report with a full slot snapshot and captured
+PCM under frame skip. Opening the report leaves the paused game state unchanged.
 
 ### M9 completed host playback baseline
 
@@ -211,17 +225,18 @@ No physical Bold is available.
 When new runtime evidence becomes available, make one bounded attempt tied to
 **install → open app → browse ROM
 → play → pause/load**. If the same environment limitation prevents this, record
-the exact blocker. M9 host work is complete; further host work needs a named
-failure or a new user priority.
+the exact blocker. Playback diagnostics and portable save work can proceed
+through their host checks while native execution is unavailable.
 Do not spend successive delivery batches changing Wine/QEMU settings without
 new evidence. Native key input, file permissions, MMAPI behavior and device
 performance remain explicit target checks; host doubles do not pass them.
 
 ## Current validation
 
-- **5310 host tests**, **4975 exported-core tests** and **4975 tests against the
-  SDK's ECJ/CLDC classes** pass without failures or skips. The clean build
-  produces two COD siblings. Its MIDlet JAR reproduces all 3600 M9 frames,
+- **0.9.3-SNAPSHOT** passes **5311 host tests**, **4976 exported-core tests**
+  and **4976 tests against the SDK's ECJ/CLDC classes**, with no failures or
+  skips. The SDK/RAPC build passes.
+- The **0.9.2** candidate produces two COD siblings. Its MIDlet JAR reproduces all 3600 M9 frames,
   stereo PCM and four complete endpoint states on the Linux JVM. The build
   and replay hashes are in the
   [0.9.2 candidate record](../benchmarks/phone-preview-candidate-0.9.2-2026-12-02.json).

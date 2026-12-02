@@ -11,14 +11,16 @@ import berryboy.mobile.video.FramePresentation;
 import berryboy.mobile.audio.OutputMixer;
 import berryboy.mobile.settings.PhoneOptions;
 import berryboy.mobile.playback.PlaybackSpeed;
+import berryboy.mobile.playback.PlaybackStats;
 import berryboy.MachineState;
 import berryboy.video.LcdTiming;
 
 /** One persistent guest owner. UI commands and owned settings/cheat snapshots form a bounded mailbox. */
 final class PhoneSession implements Runnable {
-    static final int DEMO = 1, OPEN = 2, SAVE = 3, LOAD = 4, RESTART = 5, CHECKS = 6, SLOTS = 7, BIOS = 8;
+    static final int DEMO = 1, OPEN = 2, SAVE = 3, LOAD = 4, RESTART = 5, CHECKS = 6, SLOTS = 7, BIOS = 8, REPORT = 9;
     private final PhoneCanvas view;
     private final FramePresentation presentation = new FramePresentation();
+    private final PlaybackStats playbackStats = new PlaybackStats();
     private PhoneOptions options;
     private CheatList cheats = new CheatList();
     private PhoneOptions pendingOptions;
@@ -99,7 +101,7 @@ final class PhoneSession implements Runnable {
                 try {
                     boolean resetPacing = pendingChanges();
                     if (resetPacing && audio != null) audio.reset();
-                    if (operation != 0) {
+                    if (operation != 0 && operation != REPORT) {
                         if (audio != null) audio.reset();
                         flushBackup();
                         perform(operation, slot, path, biosPath);
@@ -109,6 +111,10 @@ final class PhoneSession implements Runnable {
                     if (stopped || machine == null) {
                         if (!wasPaused) { if (audio != null) audio.reset(); flushBackup(); }
                         if (machine != null) machine.memory.setPressedKeys(0);
+                        if (operation == REPORT) {
+                            view.playbackReport(playbackStats.summary(view.paintedFrames()));
+                            synchronized (this) { busy = false; }
+                        }
                         wasPaused = true; continue;
                     }
                     if (startup != null) {
@@ -125,7 +131,8 @@ final class PhoneSession implements Runnable {
                     }
                     if (wasPaused || wallOrigin == 0 || resetPacing) {
                         wallOrigin = System.currentTimeMillis(); cycleOrigin = machine.clock.now();
-                        rateOrigin = wallOrigin; paintOrigin = view.paintedFrames(); drawTenths = 0;
+                        rateOrigin = wallOrigin; paintOrigin = view.beginPlaybackInterval(); drawTenths = 0;
+                        playbackStats.begin(wallOrigin, paintOrigin, options.speed(), options.frameSkip());
                         presentation.reset(); wasPaused = false;
                     }
                     machine.memory.setPressedKeys(held);
@@ -146,14 +153,17 @@ final class PhoneSession implements Runnable {
                         drawTenths = (int) ((painted - paintOrigin) * 10000 / (now - rateOrigin));
                         rateOrigin = now; paintOrigin = painted;
                     }
-                    if (presentation.next(options.frameSkip(), options.speed(), now)) {
+                    boolean offered = presentation.next(options.frameSkip(), options.speed(), now);
+                    if (offered) {
                         int[] pixels = new int[240 * 160];
                         System.arraycopy(machine.memory.raster().completedFrame(), 0, pixels, 0, pixels.length);
                         view.present(pixels, presentation.guestTenths(), drawTenths, audio == null ? null : audio.failure());
                         view.awaitPresentation();
                     }
                     long deadline = wallOrigin + PlaybackSpeed.wallMillis(machine.clock.now() - cycleOrigin, options.speed());
-                    long remaining = deadline - System.currentTimeMillis();
+                    long ready = System.currentTimeMillis();
+                    playbackStats.frame(samples, offered, ready, deadline);
+                    long remaining = deadline - ready;
                     if (remaining > 0) Thread.sleep(remaining > 20 ? 20 : remaining);
                 } catch (Exception error) {
                     synchronized (this) { paused = true; busy = false; buttons = 0; }
@@ -205,6 +215,7 @@ final class PhoneSession implements Runnable {
             rom = nextRom; bios = nextBios; machine = candidate; storage = nextStorage; cheats = nextCheats;
             startup = bios != null && !options.showBoot() ? new BiosStartup(machine) : null;
             machine.memory.clockedAudio().setCapture(true);
+            playbackStats.clear();
             synchronized (this) { gameGeneration++; }
             if (operation == OPEN) view.pathsOpened(path, biosPath);
             view.loaded(machine.cartridge.title(), nextCheats.copy(), storage == null ? emptySlots() : storage.slots(), storage != null, gameGeneration);
@@ -252,6 +263,7 @@ final class PhoneSession implements Runnable {
         }
     }
     private void showRestored(String message) {
+        playbackStats.clear();
         int[] pixels = new int[240 * 160];
         System.arraycopy(machine.memory.raster().completedFrame(), 0, pixels, 0, pixels.length);
         view.restored(pixels, message);

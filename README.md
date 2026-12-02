@@ -2,7 +2,7 @@
   <img src="docs/images/brand/berryboy-icon.png" width="144" alt="BerryBoy Advance logo">
 </p>
 
-# BerryBoy Advance — 0.9.2
+# BerryBoy Advance — 0.9.3-SNAPSHOT
 
 Game Boy Advance emulation for the BlackBerry Bold 9900 and BBOS 7.1, with
 local games, save states, cheats and configurable controls. Desktop tools run

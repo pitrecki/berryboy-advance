@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.3-SNAPSHOT — unreleased
+
+- Add a playback report in the pause menu with guest frames, display requests,
+  paints, frame deadline misses and drained PCM for the last play interval.
+
 ## 0.9.2 — 2026-12-02 (preview)
 
 - Fix false EEPROM save-verification failures when a read command's trailing bit

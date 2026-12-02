@@ -17,8 +17,8 @@ public final class PhoneMenus {
         pause(screen, game, 1);
     }
     public static void pause(PhoneScreen screen, String game, int speed) {
-        show(screen, "Paused", game, new String[]{"Resume game", "Speed", "Save state", "Load state", "Cheats", "Display & audio", "Controls", "Restart game", "Home"},
-                new String[]{">", speed + "x", "5 slots", "5 slots", ">", ">", ">", ">", ">"}, null);
+        show(screen, "Paused", game, new String[]{"Resume game", "Speed", "Save state", "Load state", "Cheats", "Display & audio", "Controls", "Restart game", "Home", "Playback report"},
+                new String[]{">", speed + "x", "5 slots", "5 slots", ">", ">", ">", ">", ">", ">"}, null);
     }
     public static void settings(PhoneScreen screen, PhoneOptions options) {
         settings(screen, options, "Not set");

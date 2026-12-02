@@ -97,6 +97,11 @@ public final class PhoneCanvas extends Canvas implements CommandListener {
     public boolean awaitClosed(long timeout) throws InterruptedException { return session.awaitClosed(timeout); }
     synchronized void closeFailed(String message) { exiting = false; failed(message); }
     public synchronized long paintedFrames() { return painted; }
+    synchronized long beginPlaybackInterval() {
+        // A retained pause/load picture is not a paint for the new interval.
+        paintedVersion = frameVersion;
+        return painted;
+    }
     // Called without the canvas monitor: the UI thread must be able to paint.
     void awaitPresentation() { serviceRepaints(); }
     synchronized void loaded(String title, CheatList cheats, String[] slots, boolean persistent, int generation) {
@@ -246,7 +251,9 @@ public final class PhoneCanvas extends Canvas implements CommandListener {
             else if (selected == 5) show(SETTINGS);
             else if (selected == 6) show(CONTROLS);
             else if (selected == 7) confirmRestart();
-            else show(HOME);
+            else if (selected == 8) show(HOME);
+            else if (!session.requestForGame(PhoneSession.REPORT, 0, gameGeneration))
+                message("An operation is already in progress");
         } else if (page == SETTINGS) changeSetting(1);
         else if (page == CONTROLS) {
             if (selected == 0) {
@@ -397,6 +404,18 @@ public final class PhoneCanvas extends Canvas implements CommandListener {
             public void cancelled() { display.setCurrent(target); }
             public void failed(String error) { target.setTitle(error); display.setCurrent(target); }
         }, false, bios ? ".bin" : ".gba", bios ? FileUrls.parent(biosPath.getString()) : library.directory());
+    }
+    synchronized void playbackReport(String summary) {
+        if (!active || exiting || page != PAUSE || display.getCurrent() != this) return;
+        final Form form = new Form("Playback report");
+        form.append(game + "\n" + summary);
+        form.addCommand(back);
+        form.setCommandListener(new CommandListener() {
+            public void commandAction(Command command, Displayable source) {
+                if (command == back && display.getCurrent() == form) display.setCurrent(PhoneCanvas.this);
+            }
+        });
+        display.setCurrent(form);
     }
     private void diagnostics() {
         final Form form = new Form("Diagnostics");

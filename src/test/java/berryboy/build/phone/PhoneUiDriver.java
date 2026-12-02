@@ -54,6 +54,7 @@ public final class PhoneUiDriver implements AutoCloseable {
     public void command(String text) throws Exception { call("command", new Class<?>[]{String.class}, text); }
     public void text(int index, String text) throws Exception { call("text", new Class<?>[]{int.class, String.class}, index, text); }
     public String text(int index) throws Exception { return (String) call("text", new Class<?>[]{int.class}, index); }
+    public String formText(int index) throws Exception { return (String) call("formText", new Class<?>[]{int.class}, index); }
     public void choice(int item, int index) throws Exception { call("choice", new Class<?>[]{int.class, int.class}, item, index); }
     public void choose(String name) throws Exception { call("choose", new Class<?>[]{String.class}, name); }
     public String[] choices() throws Exception { return (String[]) call("choices", new Class<?>[0]); }
