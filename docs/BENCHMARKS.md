@@ -45,14 +45,11 @@ matrices support a milestone; they do not complete it by themselves.
 
 ### Next gated steps
 
-1. Verify the public **0.9.2 preview** package against the tagged source and
-   published checksums after the release workflow completes.
-   [Candidate evidence](../benchmarks/phone-preview-candidate-0.9.2-2026-12-02.json).
-2. With new native runtime evidence, make one bounded M8 attempt:
+1. With new native runtime evidence, make one bounded M8 attempt:
    install → open → choose external BIOS/ROM → play → pause/save/load → reopen.
    Keep actual input/focus, file permissions and MMAPI results alongside the
    source/package identity. A working BBOS target is currently unavailable.
-3. On an available Bold 9900, perform M8's 30-second warmup and three 10-minute
+2. On an available Bold 9900, perform M8's 30-second warmup and three 10-minute
    runs, retaining physical frame/audio timing and loss/latency/drift evidence.
    Further host optimization needs a named repeatable bottleneck or a new user
    priority; do not expand speculative CPU/DMA/VRAM sweeps.
@@ -228,6 +225,10 @@ performance remain explicit target checks; host doubles do not pass them.
   stereo PCM and four complete endpoint states on the Linux JVM. The build
   and replay hashes are in the
   [0.9.2 candidate record](../benchmarks/phone-preview-candidate-0.9.2-2026-12-02.json).
+- The **0.9.2 preview** is published. The public ZIP matches its SHA-256 and
+  internal checksums. The manifest identifies the tagged source and pinned SDK,
+  and the JAR classes match the four-scene candidate build.
+  [Release verification](../benchmarks/release-0.9.2-2026-12-02.json).
 - Confirmed restart/overwrite callbacks now publish acknowledgement before
   worker completion, preserving the final visible status. Both deterministic
   race cases pass alongside the production-session library tests. The Sonic

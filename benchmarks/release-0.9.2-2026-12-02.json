@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-02",
+  "version": "0.9.2",
+  "tag": "v0.9.2",
+  "tag_object": "861d48e141aad6ec2e78f9a31e873beef1a7a80b",
+  "source_commit": "0898dae9954fb5bf500ce4050206a316b8813bfc",
+  "publish_workflow": "https://github.com/pitrecki/berryboy-advance/actions/runs/46868975694",
+  "conclusion": "success",
+  "release": "https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.2",
+  "prerelease": true,
+  "asset_url": "https://github.com/pitrecki/berryboy-advance/releases/download/v0.9.2/BerryBoy-Advance-0.9.2-BBOS7.1.zip",
+  "published": {
+    "zip_sha256": "0dbae9f89191296f990956d0e0fb6d08789f3b3cb970006ee80c6e900db548c9",
+    "zip_bytes": 229915,
+    "manifest": {
+      "schema": 1,
+      "version": "0.9.2",
+      "target": "BlackBerry OS 7.1 / Bold 9900",
+      "commit": "0898dae9954fb5bf500ce4050206a316b8813bfc",
+      "source_dirty": false,
+      "signing": "No signing step performed by the SDK build script",
+      "compiler": "ecj",
+      "tool_sha256": {
+        "net_rim_api.jar": "b36d23121983e1115bbfa638eaf969c208d673ffb217b5ffc8e3cc90c045bb49",
+        "rapc.jar": "617107f0ca2b3710544fc12bd63f6da147abfd33d77e87cef1f473bdbf279d0a",
+        "ecj.jar": "9cddda75f4a1b4469e73f44e7b61a3e897d0f657df4797f9106ffe88c4eeade0"
+      },
+      "build_inputs_sha256": "725cbf856c0226c657dc51c565d9f222fe9dd1e0e497494449ca7ca83f727f61",
+      "files": {
+        "BerryBoyAdvance.cod": {
+          "bytes": 90652,
+          "sha256": "bac04d8eae6f5613badec5c7a02907d7e776d793fb56fd01da70cec826bb50db"
+        },
+        "BerryBoyAdvance-1.cod": {
+          "bytes": 21780,
+          "sha256": "503af01ede4711a181274816c0e9e7e032c62c4be868e5156fedbde7068b0daf"
+        },
+        "BerryBoyAdvance.jad": {
+          "bytes": 633,
+          "sha256": "22d56159b49b85a1d0606273be518cdddef7c309572e052d0916e916718109da"
+        },
+        "BerryBoyAdvance.jar": {
+          "bytes": 161972,
+          "sha256": "b48b821f8ac409270ad52de4e3f48c8f9cda8f7d4e37cc52e4b662fece39bd56"
+        },
+        "BerryBoyAdvance.alx": {
+          "bytes": 350,
+          "sha256": "995ac34cf8a03d250585ee7207a032976bd32029ad6fb526f7719acaad3877ff"
+        },
+        "INSTALL.txt": {
+          "bytes": 1480,
+          "sha256": "5cb8fef96d81a0345b66d815e3a2979cd59a8b170b0bfbf0dc9294b6f93ef23b"
+        }
+      }
+    }
+  },
+  "local_zip_sha256": "ddaa38343c8544f3ca519a53f7d73fe4ffd1165f3223725d4fd845f5730bd887",
+  "public_archive_checksums_verified": true,
+  "cod_jad_alx_and_cldc_jar_verified": true,
+  "published_jar_classes_match_all_four_scene_candidate": true,
+  "tooling_matches_local_release_build": true,
+  "candidate_evidence": "benchmarks/phone-preview-candidate-0.9.2-2026-12-02.json",
+  "host_tests": 5310,
+  "exported_core_tests": 4975,
+  "actual_cldc_tests": 4975,
+  "scope": "BBOS 7.1 preview. SDK validation and Linux JVM replay of CLDC classes. Native BBOS launch and physical playback remain M8."
+}
