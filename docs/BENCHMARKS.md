@@ -1,6 +1,6 @@
 # Current status and roadmap
 
-Updated **2026-11-30**, for **0.9.2-SNAPSHOT**. Latest published phone preview:
+Updated **2026-12-02**, for **0.9.2-SNAPSHOT**. Latest published phone preview:
 [**0.9.1**](https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.1).
 
 **M1–M7 and M9 complete within their recorded host/preview scope. Next acceptance: M8 on a usable BBOS target. The 0.9.2 preview awaits the release decision.**
@@ -45,9 +45,11 @@ matrices support a milestone; they do not complete it by themselves.
 
 ### Next gated steps
 
-1. The current host milestone pack is complete. The **0.9.2 preview awaits
-   release approval**. After approval, freeze the numeric version, verify the
-   clean release snapshot and publish the reviewed phone package.
+1. The **0.9.2 preview awaits release approval**. The clean candidate passes the
+   SDK build and all four M9 replays from the generated MIDlet JAR.
+   [Candidate evidence](../benchmarks/phone-preview-candidate-0.9.2-2026-12-02.json).
+   After approval, freeze the numeric version, verify the release snapshot and
+   publish the reviewed phone package.
 2. With new native runtime evidence, make one bounded M8 attempt:
    install → open → choose external BIOS/ROM → play → pause/save/load → reopen.
    Keep actual input/focus, file permissions and MMAPI results alongside the
@@ -224,9 +226,11 @@ performance remain explicit target checks; host doubles do not pass them.
 ## Current validation
 
 - **5310 host tests**, **4975 exported-core tests** and **4975 tests against the
-  actual new ECJ/CLDC classes** pass without failures or skips. Native JDE 7.1 /
-  ECJ 4.6.1 / RAPC builds the 0.9.2 development COD. Host: Linux x86_64,
-  Temurin 21.0.8, Maven 3.9.11.
+  SDK's ECJ/CLDC classes** pass without failures or skips. The clean build
+  produces two COD siblings. Its MIDlet JAR reproduces all 3600 M9 frames,
+  stereo PCM and four complete endpoint states on the Linux JVM. The build
+  and replay hashes are in the
+  [0.9.2 candidate record](../benchmarks/phone-preview-candidate-0.9.2-2026-12-02.json).
 - Confirmed restart/overwrite callbacks now publish acknowledgement before
   worker completion, preserving the final visible status. Both deterministic
   race cases pass alongside the production-session library tests. The Sonic

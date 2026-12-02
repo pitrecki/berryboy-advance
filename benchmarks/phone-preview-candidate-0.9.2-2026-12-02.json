@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-02",
+  "version": "0.9.2-SNAPSHOT",
+  "proposed_release": "0.9.2",
+  "status": "Clean phone preview candidate validated, pending release approval and native BBOS runtime acceptance.",
+  "source_commit": "3f785922582abc5ec030714d665bdec6f93482be",
+  "source_clean_at_build": true,
+  "scope": "Linux/JDK 21 correctness checks using the generated SDK application JAR and isolated desktop helpers. Native application launch, device input/file access and physical audio/video remain M8.",
+  "toolchain": {
+    "java": "Eclipse Temurin 21.0.8+9",
+    "maven": "3.9.11",
+    "cpu": "AMD EPYC 9V74, four-core cgroup quota",
+    "memory_bytes": 34359738368
+  },
+  "checks": {
+    "maven_host": 5310,
+    "console_host": 5310,
+    "console_exported_core": 4975,
+    "actual_cldc_core": 4975,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "rapc": "No errors",
+    "sdk_bootstrap": "Extracted the pinned JDE installer into a fresh SDK directory with cabextract, verified release-workflow SHA-256 pins, and matched build SDK and compiler byte-for-byte."
+  },
+  "sdk_build": {
+    "sdk": "BlackBerry JDE 7.1 / ECJ 4.6.1 / RAPC",
+    "inputs_sha256": "a13e210fb0f60a94ff796032d61ffb4d5e2d4a68a245e895bde4ee4e5e3f4b32",
+    "build_record_sha256": "35bdb36c1bb77c201eb7473aa23f0187931d605329e312baa6f6dcd4ba97e13c",
+    "tool_sha256": {
+      "net_rim_api.jar": "b36d23121983e1115bbfa638eaf969c208d673ffb217b5ffc8e3cc90c045bb49",
+      "rapc.jar": "617107f0ca2b3710544fc12bd63f6da147abfd33d77e87cef1f473bdbf279d0a",
+      "ecj.jar": "9cddda75f4a1b4469e73f44e7b61a3e897d0f657df4797f9106ffe88c4eeade0"
+    },
+    "signing": "No signing step performed by the SDK build script",
+    "midlet_version": "0.9.2",
+    "jar_bytes": 161969,
+    "jar_sha256": "ae57794ad94fa6620b2a0cfb79c0aff4d12b678e00393caffea5f67d922f0e78",
+    "jad_sha256": "f568304af1739b472260e5ed3a3cd1ae62c52e402c01baa1a3c37149b8d5038c",
+    "jar_class_count": 84,
+    "jar_class_versions_major_minor": [
+      [
+        45,
+        3
+      ]
+    ],
+    "jar_classes_sha256": "2182f40c65c24dd175daa5efd01c9e807d6c903ac1f39cc1c14d86a505d6500e",
+    "jar_project_resources": [
+      "berryboy-icon.png",
+      "berryboy-mark.png"
+    ],
+    "jar_has_only_cldc_classes_and_project_resources": true,
+    "jar_classes_match_prior_eeprom_corrected_build": true,
+    "raw_cod_modules": {
+      "BerryBoyAdvance.cod": {
+        "bytes": 90648,
+        "sha256": "69e494274b6a2a9e9dbbb95cece65ee94893174ed537feee1988f5d3a29b2d23"
+      },
+      "BerryBoyAdvance-1.cod": {
+        "bytes": 21780,
+        "sha256": "f9ef873c7a464fcfafcffa131bfe79c666ffebd3cedaec3e37d76396ea92476c"
+      }
+    },
+    "helper_class_manifest": {
+      "berryboy/desktop/profile/ProfileMetrics.class": "2b0d6697024c7a2d670aa247775f64e5169f7fd3470d365fcf4772851d809c66",
+      "berryboy/desktop/profile/ProfileOutput.class": "ab6111ca35ddea8dc0af44c87d5dab5c892d82c83b9dd4a355a760b001905778",
+      "berryboy/desktop/profile/ProfileRecordingSummary.class": "4b0a34c2b9a97f4277ee30fc5d71b03f8bc841eb3ddc124d639893e89aafb083",
+      "berryboy/desktop/profile/PlaybackProfiler.class": "b1170d5b39059885d240df433fd95e07d5d7791ee2489a3aaa4262b9b9233f3c",
+      "berryboy/desktop/profile/ProfileOutput$Frame.class": "1d5ee079bede9700c797aba887142f9adb060702144270c1ede7a025f1ab9c1c",
+      "berryboy/desktop/concurrent/BoundedWorker$Statistics.class": "fe5b9f8978244d4d7756769f4f969e83d9e52852ea89b10248922bd155623c9c",
+      "berryboy/desktop/concurrent/BoundedWorker$Processor.class": "34aac560b9ddffd800177298f509ccc33a287ecc39b7c64e1455989b25d2548c",
+      "berryboy/desktop/concurrent/BoundedWorker.class": "9ff1ae2feb3b5904f82bfa56035ad42ee21be49a6875c54ded09b1b05cd8eaa5",
+      "berryboy/desktop/scenario/FrameInputs$Input.class": "cc8be4458f5219e255967174371668e6ff0f930c55e148c537ac4f2e3bc42707",
+      "berryboy/desktop/scenario/FrameInputs$Playback.class": "f7bb157ead074d3e4ed0582ee610acbe58319117ff43b054291e06e905686eda",
+      "berryboy/desktop/scenario/FrameInputs.class": "f4d83d4f34cec3d856e60cde5eaedec664f8cf2bb84a13409903b081fd55c7a6",
+      "berryboy/desktop/capture/JsonReport.class": "d3fe5c1f2eaabf1abc7f86eead49e4806ebd114a3c391019eff50eda5d90c593"
+    }
+  },
+  "m9_baseline": {
+    "file": "benchmarks/demanding-playback-baseline-2026-11-30.json",
+    "sha256": "21329e90b73387f44df36f0c1ea230a74ad539cd6f4c8fbbf94e9990b5ca6a64"
+  },
+  "actual_jar_scene_replay": {
+    "frames_per_scene": 900,
+    "total_frames": 3600,
+    "total_stereo_pcm_frames": 1975050,
+    "sample_rate_hz": 32768,
+    "speed": 1,
+    "frame_skip": 0,
+    "classpath": "target/blackberry/output/BerryBoyAdvance.jar:target/m6-leafgreen-2026-11-20/native-helpers",
+    "host_core_fallback": false,
+    "oracle": "Accepted M9 RGB and PCM hashes and independently cold-replayed endpoint states. Concurrent correctness replays do not contribute timing samples to M9.",
+    "scenes": [
+      {
+        "id": "fzero",
+        "name": "F-Zero GP Legend, Tradition Park active first lap",
+        "accepted_m7_evidence": "benchmarks/fzero-tradition-park-2026-11-20.json",
+        "rom_sha256": "f499a88fae072452a1b157b266ff516f033eb792b6a442d28e273bb2eeee4391",
+        "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+        "frame_input_sha256": "0bc2c1aa48bd5c856d02b46140dfbdcb0de4afdce8ca07cb81ec0784b49daf9a",
+        "start_frame": 5744,
+        "frames": 900,
+        "endpoint_frame": 6644,
+        "stereo_pcm_frames": 493762,
+        "rgb_chain_sha256": "70bd468a6bf5fda790fb73284504c5a330343b649fff41322161f18b948f3454",
+        "pcm_sha256": "58e55f7be29a51bbb8e622f7d4afc8117b6136fb232fb690cad413d5d5418dee",
+        "prepared_state_sha256": "98e2cc91520ef0a544cd42ff0866ff48b56c54481a743ac19e82e1f67c0c129f",
+        "full_end_state_sha256": "aa6c81645c9ad1e9722a845b0af0769ca66d1b1cc83cfdacfecfa2955422c629",
+        "rgb_pcm_and_complete_state_exact": true,
+        "audio_overruns": 0,
+        "audio_underruns": 0,
+        "captured_frames": 900,
+        "queue_maximum": 1,
+        "replay_report_sha256": "c59faba9d2e88d48e911a0d16476278d82beafd8126a7a308a00e2e75af4192c"
+      },
+      {
+        "id": "tony-hawk",
+        "name": "Tony Hawk Pro Skater 2, The Hangar movement, boardslide and landing",
+        "accepted_m7_evidence": "benchmarks/tony-hawk-timed-run-2026-11-20.json",
+        "rom_sha256": "2b499d56f17ffe895ce9fb56154a2c5274048400462790b383212a69fa184b16",
+        "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+        "frame_input_sha256": "bee7ea1182f606a0dc013ea407afa497e711cc2636ec0af9db9b2c85e929a844",
+        "start_frame": 1800,
+        "frames": 900,
+        "endpoint_frame": 2700,
+        "stereo_pcm_frames": 493762,
+        "rgb_chain_sha256": "faec0fdced2ad3077804799f69e7d20fb9d0d2b4a3079f880d1f94ec8a037b00",
+        "pcm_sha256": "7d2f23ce9a86df31b28ba45af9456af2c39b27b064ec22e24d022bf82f5aecfd",
+        "prepared_state_sha256": "bf496d196084bd4b10fc22ecf2582d76aceef9af8b4c1960e06f14f5993dae2e",
+        "full_end_state_sha256": "071cfa160e00e89fa89c96561e5244768d248b20f0118801e0b6fb9c709beddf",
+        "rgb_pcm_and_complete_state_exact": true,
+        "audio_overruns": 0,
+        "audio_underruns": 0,
+        "captured_frames": 900,
+        "queue_maximum": 1,
+        "replay_report_sha256": "3f7f3f0080018c9d7667f909ea2df152b5e0d2f59566b3bf6f4cc931744ebccf"
+      },
+      {
+        "id": "doom",
+        "name": "Doom II, Entryway corridor and central-room approach",
+        "accepted_m7_evidence": "benchmarks/doom-eeprom-route-refresh-2026-11-30.json",
+        "rom_sha256": "2a4c00510638659b6b207a7d2aa51cbd17bbad9a63f42bc2dc01c121eb83cf95",
+        "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+        "frame_input_sha256": "ee9d4bdb6acaa34179b94cccee69f10331425035f2d13e9d36a940aab5929192",
+        "start_frame": 6198,
+        "frames": 900,
+        "endpoint_frame": 7098,
+        "stereo_pcm_frames": 493763,
+        "rgb_chain_sha256": "1f78b9fb70f19ef2ba6190bebcb937dc738a68852bf58c2f368eaedefdf538e5",
+        "pcm_sha256": "cd331482b11f153fcf34e1346f3a8d73b26851916517982d2ab51697ac037a8b",
+        "prepared_state_sha256": "5250ce285f65ee1a8a37067ff16553a9aae57f5f038735b9f7a47c8795bf4e4c",
+        "full_end_state_sha256": "dd67d7fa9a8d02738016c0cd9b413e1e9e5bb081e1facdf440d32063d1e7eb61",
+        "rgb_pcm_and_complete_state_exact": true,
+        "audio_overruns": 0,
+        "audio_underruns": 0,
+        "captured_frames": 900,
+        "queue_maximum": 1,
+        "replay_report_sha256": "5f204734051165e29b8f51f490fb11b54aa89cdb660a8fa688e7ba1e480594fb"
+      },
+      {
+        "id": "mario-luigi",
+        "name": "Mario and Luigi, active first Bowser battle",
+        "accepted_m7_evidence": "benchmarks/mario-luigi-save-continue-2026-11-20.json",
+        "rom_sha256": "af9066e7eacdab919e92987db8856d038e4b75d4ed011259c893702085a886be",
+        "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+        "frame_input_sha256": "acedcc01ec9cf249896abf083b652adbe6738f06844d998c2684d12f2e133ff5",
+        "start_frame": 14403,
+        "frames": 900,
+        "endpoint_frame": 15303,
+        "stereo_pcm_frames": 493763,
+        "rgb_chain_sha256": "300e10d9e08f45bfedabaf6c1e429b14839aec03600b29ec82d53b60713f576f",
+        "pcm_sha256": "f6039edb843596ab191f858f324227a078763000b5a66b9b4dd5096563e78761",
+        "prepared_state_sha256": "d06d5cff360ae1b9105dab37010bcf5f0d8eef14c8e740b01e3583710276fd4a",
+        "full_end_state_sha256": "5fd2c9f143b74581f9c8b81b9b110858643b0d3fec30807480372759e6c65314",
+        "rgb_pcm_and_complete_state_exact": true,
+        "audio_overruns": 0,
+        "audio_underruns": 0,
+        "captured_frames": 900,
+        "queue_maximum": 1,
+        "replay_report_sha256": "7269c562b5eabac6c79ac6ff59429d007da2fdd44c6b18f5bf8fc8d77226848d"
+      }
+    ]
+  },
+  "reproduction": {
+    "local_runs": "target/m9-release-candidate-2026-12-02",
+    "console": "tools/test-with-console.sh",
+    "sdk": "mvn -B -ntp -Pbb-sim verify -Dbb.compiler=ecj -Dbb.ecj=\"$BB_ECJ_JAR\" -Dbb.launch=false",
+    "actual_cldc": "tools/test-cldc-core.sh",
+    "replay": "java -Xms256m -Xmx512m -XX:+UseG1GC -Djava.awt.headless=true -cp <SDK MIDlet JAR>:<desktop-only helpers> berryboy.desktop.profile.PlaybackProfiler <scene.properties>",
+    "log_sha256": {
+      "bootstrap.log": "b2bd264e0e475d025d6e05ad4b9ea898c110f3d5abfc003756caed7a20ad28a6",
+      "cldc.log": "12c6c4dbb041a9b61e348c637053492cf161edf50d2d6703cf72b2475f374b19",
+      "console.log": "647d804cc99352ffb254822142b57d96114fedfeaa09d0096e222c6ef253d7a5",
+      "doom.log": "53fcac7cfe507f52750f855c4351d6dbc3ac22d62362f502458649c838f8cee6",
+      "fzero.log": "53fcac7cfe507f52750f855c4351d6dbc3ac22d62362f502458649c838f8cee6",
+      "mario-luigi.log": "53fcac7cfe507f52750f855c4351d6dbc3ac22d62362f502458649c838f8cee6",
+      "maven-sdk.log": "d49997cb1100ad239b27c7e015ab548d7ec49be198e2ea996683c5548e259d0e",
+      "tony-hawk.log": "53fcac7cfe507f52750f855c4351d6dbc3ac22d62362f502458649c838f8cee6"
+    }
+  },
+  "publication": {
+    "latest_preview": "v0.9.1",
+    "tag_created": false,
+    "release_zip_created": false,
+    "needs_explicit_approval": true
+  }
+}
