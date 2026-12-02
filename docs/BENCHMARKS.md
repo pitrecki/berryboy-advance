@@ -41,13 +41,13 @@ matrices support a milestone; they do not complete it by themselves.
 
 | Priority / milestone | User-visible result | Acceptance and evidence | Dependency / status |
 | --- | --- | --- | --- |
-| **1. Additional game progression** | Extend coverage of driving, timed platforming and room transitions. | Finish the first V-Rally 3 gravel stage, return to the portal during a Wario Land 4 timed escape and reach a Metroid: Zero Mission save station. Keep recorded controls and exact progression checkpoints. | V-Rally 3's stage entry and the other startup routes are recorded below. |
+| **1. Additional game progression** | Extend coverage of driving, timed platforming and room transitions. | Return to the portal during a Wario Land 4 timed escape and reach a Metroid: Zero Mission save station. Keep recorded controls and exact progression checkpoints. | The first V-Rally 3 gravel stage has reached Stage Ranking. The two remaining routes are recorded below. |
 | **Parallel. M8 — Native BBOS session and device playback** | Install the package, open a supplied game and use the implemented controls, audio and saves on the target. | Install → open → choose local BIOS/ROM → boot → play → pause/save/load → close/reopen. Verify native input/focus, file permissions and MMAPI. Separately on a Bold 9900, run the sustained suite: 30-second warmup, three 10-minute runs, full sound, no frame skips, native refresh, bounded memory/queues and measured transport losses/latency/A/V drift. | **Requires a working BBOS target.** The existing simulator attempt did not confirm app execution. Physical performance requires a Bold. |
 
 ### Next implementation steps
 
-1. Extend V-Rally 3 to the first result screen with recorded steering.
-   Then record the Wario Land 4 escape and the Metroid: Zero Mission save.
+1. Record the Wario Land 4 timed escape to the portal and the Metroid: Zero
+   Mission route to an in-game save station.
 2. Use a working BBOS target for the M8 smoke run. Retain the build identity
    and playback report alongside input, file access and audio observations.
    On a Bold 9900, run the sustained playback checks with physical timing.
@@ -94,14 +94,16 @@ startup and reference history.
 
 | Game | Next recorded objective |
 | --- | --- |
-| V-Rally 3 | Extend the [verified first gravel stage entry](../benchmarks/v-rally-gravel-start-2026-12-02.json) from 16.45 s to the result screen. Keep the steering, HUD and stage timer checkpoints. |
+| V-Rally 3 | Finished the first 4.08 km gravel stage in 5:26.80 and placed 10th on Stage Ranking. [Recorded controls and result](../benchmarks/v-rally-gravel-finish-2026-12-02.json). |
 | Wario Land 4 | Reach a timed escape and return to the portal. Use the active scene to localize the known PCM disagreement. |
 | Metroid: Zero Mission | Clear consecutive room transitions and reach an in-game save station. Compare room boundaries and cold-load the saved progress. |
 
-The V-Rally entry replays 11599 frames from BIOS startup, reproduces nine
-checkpoints and the complete driving endpoint, and matches all 120 continuation
-frames on host and CLDC classes. The older strict mGBA startup disagreement
-remains in the record. Stage completion remains the next gameplay objective.
+The [V-Rally entry](../benchmarks/v-rally-gravel-start-2026-12-02.json) replays
+11599 frames from BIOS startup to the first driving checkpoint. Two further
+segments replay 19230 frames of recorded controls through Stage Ranking.
+Host and CLDC classes match RGB, stereo PCM and the complete state at each
+segment boundary. The separate strict mGBA startup disagreement remains
+recorded in the entry evidence.
 
 ### M10 playback report
 

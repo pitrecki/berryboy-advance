@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-02",
+  "version": "0.9.3-SNAPSHOT",
+  "source_commit": "1e2f58acd87e5e8e6f7283234d5d215fcf984b05",
+  "scope": "Deterministic gameplay on the Linux host and on the SDK-generated CLDC classes. Stage Ranking verifies the game outcome. Native BBOS runtime and independent-emulator full-stage comparison remain open.",
+  "hardware": "Linux x86_64, AMD EPYC 9V74, 4-core cgroup quota, Temurin 21.0.8",
+  "game": "V-Rally 3 (USA), AVRE",
+  "rom_sha256": "5818fa74fdcacf39b53a1acea99432c4362979dd656c8153fd9861094aca51f7",
+  "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+  "route": {
+    "stage": 1,
+    "surface": "Dirt / Gravel",
+    "length_km": 4.08,
+    "cold_start_frame": 0,
+    "initial_save_sha256": null,
+    "rank": 10,
+    "entrants": 10,
+    "player_name": "A",
+    "car": "Volkswagen",
+    "time": "05:26.80",
+    "time_gap": "+03:08.60",
+    "result_frame": 30829,
+    "screen": "STAGE RANKING",
+    "result_png_sha256": "154ed05487a176afa2dd8d2bf4151ab7cff9b0813aeabfb54cce6b2b38152d8a"
+  },
+  "inputs": {
+    "prior_entry_evidence": "benchmarks/v-rally-gravel-start-2026-12-02.json",
+    "boot_input_sha256": "dde03b75877a4641dadaebb008800a7e2f167e1a63dcb7825e1cb945e014ef7b",
+    "original_frame_controls": "benchmarks/inputs/v-rally-gravel-start.tsv",
+    "original_frame_controls_sha256": "d0330aad01aff903cde6e8a75ffaa5654b1e77e1433e60729843feb6b913aa40",
+    "finish_frame_controls": "benchmarks/inputs/v-rally-gravel-finish.tsv",
+    "finish_frame_controls_sha256": "24ccc523e7df0bc9e0f08d205b3edee41d53c1c43fc847ed63bd1f7af657d120",
+    "combined_frame_controls_sha256": "f074b34d5b1afbaee22f9cef48c885cb8416c87531e05ebbb18783521f4e77be",
+    "finish_events": 271,
+    "first_finish_input_after_frame": 11599,
+    "last_input_after_frame": 30271,
+    "method": "Record GBA button masks from minimap steering and manual recovery; replay with fixed inputs and unmodified guest memory."
+  },
+  "observed_checkpoints": {
+    "13099": {
+      "screen": "Active gravel stage, 41.35 s and 79 km/h",
+      "png_sha256": "91ae255f1f3be970ee782b7f75eb1fe21d2d13213cbc7aca3ce98c3de2cb0042"
+    },
+    "22999": {
+      "screen": "Approaching the banner section at 3:25.55",
+      "png_sha256": "134574809e091211b6e017aa4cee06f90f91a6b09071c8ac8801aa6a5a52af74"
+    },
+    "25559": {
+      "screen": "Back on the road after steering along the barrier, 4:08.20",
+      "png_sha256": "5b220f37358c62132c2b35c178025a11d7e0b480a345de9b041396b8bc58dbc8"
+    },
+    "28939": {
+      "screen": "Accelerating on the route after the final tight turn, 5:04.55",
+      "png_sha256": "3bcf71e47670807e03f67b997b175353c898e4bfe867ff33b2f39fa069be897b"
+    },
+    "30529": {
+      "screen": "Finish timestamp 5:26.80 and +3:08.60 checkpoint gap",
+      "png_sha256": "90b31082889c4ed507ec340e9d2275e53a73907e7aacd9245c751c954e518eca"
+    }
+  },
+  "verification": {
+    "cold_entry": {
+      "frame": 11599,
+      "state_sha256": "4bb4e081dcd8699273bfd3724427d004db8d67892369d5b0944c5d261382376e",
+      "matches_previous_entry": true,
+      "matching_host_save_restore_continuation_frames": 120,
+      "final_state_sha256": "963b01dd7200d3924bebb9becaa9321b1e6f62c4da98522eb1f610934f7b6756"
+    },
+    "segment_replay": "Replay the same recorded inputs from the verified cold entry to frame 25859 and then from the exact complete intermediate state to the results. Each host and CLDC segment matches the corresponding exploration endpoint. The RGB and stereo PCM hashes match across all 19230 continuation frames.",
+    "segments": [
+      {
+        "start_frame": 11599,
+        "end_frame": 25859,
+        "frames": 14260,
+        "audio_frames": 7823392,
+        "rgb_chain_sha256": "eca1d88da802726eaddea39fb170c27a7dce6513243b1818ed8c7b98de19641e",
+        "pcm_sha256": "4464dab06b9fc38854628cf4d0da30ad739c3877283094d718e5c7f71cb7c50f",
+        "state_sha256": "66668570b56a9daf0eb963388629c21e121f1f84a349f92bbb9efc23194e8fd7",
+        "overruns": 0,
+        "underruns": 0,
+        "checkpoint_png_sha256": "318f1c382c9d0fc9a856fb9e05b60c320f9fe4a3e0d83100d4ab263087b70ecb"
+      },
+      {
+        "start_frame": 25859,
+        "end_frame": 30829,
+        "frames": 4970,
+        "audio_frames": 2726667,
+        "rgb_chain_sha256": "3860e0f368e64a8a72fa6338ae07a8895753d34e46231eb270d79f22c5f8343d",
+        "pcm_sha256": "a4943a3a09d8cea4c581e12ff8e02d3f0568a1d221bbfa1150db5d548e9c670e",
+        "state_sha256": "51072f655457c34688ef60ca5893c3053cc6d660375df5c6eb58317c0a28bb65",
+        "overruns": 0,
+        "underruns": 0,
+        "checkpoint_png_sha256": "154ed05487a176afa2dd8d2bf4151ab7cff9b0813aeabfb54cce6b2b38152d8a"
+      }
+    ],
+    "sdk_classes": "ECJ/RAPC output from the M13 BlackBerry 7.1 verification build at the source commit above.",
+    "input_parser": "All 289 merged events replayed through the repository FrameInputs parser at the recorded boundaries."
+  },
+  "reproduction": {
+    "boot_input": "Concatenate benchmarks/inputs/eleven-game-start-a.tsv and benchmarks/inputs/phone-gallery-AVRE.tsv with one extra LF between them.",
+    "frame_input": "Concatenate benchmarks/inputs/v-rally-gravel-start.tsv and benchmarks/inputs/v-rally-gravel-finish.tsv in that order.",
+    "scenario": "Use rom, bios, input and frame_input properties with the matching SHA-256 properties. Use frames=30829 and checkpoints=11599,25859,30529,30829 with ScenarioRunner.",
+    "result_state": "Compile tools/StateRoundTrip.java against target/classes, then run berryboy.desktop.StateRoundTrip scene.properties 30829 0 freshOutput."
+  },
+  "local_output": "target/avre-stage-finish-2026-12-02"
+}
