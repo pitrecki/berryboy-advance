@@ -37,9 +37,9 @@ final class PhoneAudio implements Runnable, PlayerListener {
     void reset() {
         Player player;
         synchronized (this) {
-            generation++; frames = 0; size = 0; head = 0;
+            generation++; frames = 0;
             failure = null;
-            queue[0] = null; queue[1] = null;
+            clearQueue();
             player = current; current = null; ended = true; notifyAll();
         }
         if (player != null) player.close();
@@ -48,7 +48,10 @@ final class PhoneAudio implements Runnable, PlayerListener {
     public void playerUpdate(Player player, String event, Object data) {
         synchronized (this) {
             if (player == current && (PlayerListener.END_OF_MEDIA.equals(event) || PlayerListener.ERROR.equals(event))) {
-                if (PlayerListener.ERROR.equals(event)) failure = "Audio: " + data;
+                if (PlayerListener.ERROR.equals(event)) {
+                    failure = "Audio: " + data;
+                    clearQueue();
+                }
                 ended = true; notifyAll();
             }
         }
@@ -78,7 +81,10 @@ final class PhoneAudio implements Runnable, PlayerListener {
                 }
             } catch (Exception error) {
                 synchronized (this) {
-                    if (alive && epoch == generation) { failure = "Audio unavailable: " + error.toString(); size = 0; queue[0] = null; queue[1] = null; }
+                    if (alive && epoch == generation) {
+                        failure = "Audio unavailable: " + error.toString();
+                        clearQueue();
+                    }
                     notifyAll();
                 }
             } finally {
@@ -86,5 +92,13 @@ final class PhoneAudio implements Runnable, PlayerListener {
                 synchronized (this) { if (current == player) current = null; }
             }
         }
+    }
+
+    // Called with the audio monitor held, before waking the producer.
+    private void clearQueue() {
+        head = 0;
+        size = 0;
+        queue[0] = null;
+        queue[1] = null;
     }
 }

@@ -4,6 +4,8 @@
 
 - Add a playback report in the pause menu with guest frames, display requests,
   paints, frame deadline misses and drained PCM for the last play interval.
+- Discard queued audio after an MMAPI player error and allow playback to
+  recover on the next audio reset.
 
 ## 0.9.2 — 2026-12-02 (preview)
 
