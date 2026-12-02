@@ -3,7 +3,7 @@
 Updated **2026-12-02**, for **0.9.3-SNAPSHOT**. Latest phone preview
 [**0.9.2**](https://github.com/pitrecki/berryboy-advance/releases/tag/v0.9.2).
 
-**M1–M7 and M9–M10 complete within their recorded host/preview scope. Next are audio diagnostics and portable saves.**
+**M1–M7 and M9–M11 complete within their recorded host/preview scope. Next are portable saves and measured presentation improvements.**
 Use the supplied games and existing frontend. New CPU/DMA/VRAM investigations
 need a demonstrated milestone blocker or an explicit user priority.
 
@@ -41,17 +41,17 @@ matrices support a milestone; they do not complete it by themselves.
 
 | Priority / milestone | User-visible result | Acceptance and evidence | Dependency / status |
 | --- | --- | --- | --- |
-| **1. M11 — Audio pipeline diagnostics** | Diagnose pauses, packet loss and audio startup failures from the playback report. | Count queued, finished and cleared packets and measure time spent waiting for queue space. Exercise actual adapter code with a controlled MMAPI player through normal completion, start failure, timeout and pause/resume. Preserve the two-packet queue bound. | Queued playback after player error is fixed and reset recovery is tested. Queue counters, start failure and timeout coverage are next. Measure audible gaps and latency during M8. |
-| **2. M12 — Portable battery saves** | Keep in-game progress when changing the ROM folder or reinstalling the app. | Export a standard `.sav` to a user-selected folder. Validate size and associated ROM before a confirmed import. Prove a battery-only cold Continue after migration and retain committed progress across failed writes or cancelled imports. | Uses the existing cartridge backup and atomic sidecar commit path. |
+| **1. M12 — Portable battery saves** | Keep in-game progress when changing the ROM folder or reinstalling the app. | Export a standard `.sav` to a user-selected folder. Validate backup size and confirm the target game before importing raw saves. Prove a battery-only cold Continue after migration and retain committed progress across failed writes or cancelled imports. | Uses the existing cartridge backup and atomic sidecar commit path. |
+| **2. M13 — Presentation allocations** | Reduce allocation pressure when presenting the game at full refresh. | Measure the phone controller on the host using one recorded scene at 1× and no frame skip. Evaluate reuse of owned RGB buffers only when the measurement confirms a material cost. Require the same RGB, PCM and full end state across pause, load, and focus changes. | Every submitted 240×160 snapshot currently allocates a 150 KiB pixel array. Keep capture ownership and queue bounds intact. |
 | **Parallel. M8 — Native BBOS session and device playback** | Install the package, open a supplied game and use the implemented controls, audio and saves on the target. | Install → open → choose local BIOS/ROM → boot → play → pause/save/load → close/reopen. Verify native input/focus, file permissions and MMAPI. Separately on a Bold 9900, run the sustained suite: 30-second warmup, three 10-minute runs, full sound, no frame skips, native refresh, bounded memory/queues and measured transport losses/latency/A/V drift. | **Requires a working BBOS target.** The existing simulator attempt did not confirm app execution. Physical performance requires a Bold. |
 
 ### Next implementation steps
 
-1. Extend the controlled MMAPI player test to cover start failure and timeout.
-   Add queue and wait counters to the playback report and check how counters
-   behave across pause and reset.
-2. Add battery export, then a confirmed import through the existing save
+1. Add battery export, then a confirmed import through the existing save
    transaction. Verify a fresh game launch from the moved battery data.
+2. Measure allocations from frame snapshots and the renderer through the phone
+   harness. Try a focused presentation change only when the same scene shows
+   a repeatable reduction with exact output and state.
 3. Use a working BBOS target for the M8 smoke run. Retain the build identity
    and playback report alongside input, file access and audio observations.
    On a Bold 9900, run the sustained playback checks with physical timing.
@@ -67,10 +67,22 @@ PCM counts at this stage describe stereo frames drained from the guest.
 The host UI test reconciles the report with a full slot snapshot and captured
 PCM under frame skip. Opening the report leaves the paused game state unchanged.
 
-The M11 regression uses the real phone adapter with a controlled MMAPI player.
-Before the fix, a queued packet starts after the active player reports
-`ERROR`. The adapter now clears waiting packets, resumes output after reset
-and ignores a late callback from the previous player.
+### M11 audio report
+
+The playback report keeps MMAPI packets queued, finished, cleared and failed
+alongside peak queue depth, wait count, wait time and the last error. Pause
+preserves the interval totals. Clearing the queue includes any active packet
+cancelled by a reset. Resume starts a fresh interval. The counters cover
+accepted packets of 4096 stereo frames. The guest PCM counter also covers
+samples that never enter a full packet.
+
+The host runs the real phone audio adapter with a controlled MMAPI player.
+With two packets waiting, a further producer offer blocks until one slot
+becomes available. The pause test reconciles four queued packets with one
+finished and three cleared. Other cases verify the player error, start failure
+and terminal-event timeout, with reset recovery and stale callback isolation.
+An MMAPI completion event measures the adapter outcome. The M8 device run will
+measure audible gaps and latency.
 
 ### M9 completed host playback baseline
 
@@ -202,8 +214,9 @@ Rewind, link play, encrypted cheats and new sensor work remain deferred.
 | **M7 — Demanding-game progression pack** | Progress beyond intro/control checkpoints in four supplied demanding games. | Finish one F-Zero race; complete a Tony Hawk 2 timed run with trick/score; reach Doom II's first-level exit/result; win Mario & Luigi's first battle, save in-game and cold-load that progress. Retain controls, named captures, complete frames, capture accounting and exact host/CLDC continuations. | **Host accepted, 2026-11-20; Doom refreshed 2026-11-30.** [F-Zero first place](../benchmarks/fzero-tradition-park-2026-11-20.json), [Tony Hawk 2 timed run](../benchmarks/tony-hawk-timed-run-2026-11-20.json), [Doom II current-core Entryway exit](../benchmarks/doom-eeprom-route-refresh-2026-11-30.json), [Mario & Luigi battle/save/cold Continue and acceptance matrix](../benchmarks/mario-luigi-save-continue-2026-11-20.json). Independent-reference disagreements remain explicit. Native runtime/performance acceptance is M8. |
 | **M9 — Demanding-game playback baseline** | Measure active-scene frame-budget headroom and output continuity in all four M7 games. | Two paced warmups, three measured 900-frame repetitions and a separate JFR pass per scene at 1×, full sound and no skips. Retain exact accepted RGB/PCM and independent cold endpoint state, allocations/GC, queue bounds and capture accounting. | **Host accepted, 2026-11-30.** [Four-scene raw results and provenance](../benchmarks/demanding-playback-baseline-2026-11-30.json), with [explicit current-core Doom progression refresh](../benchmarks/doom-eeprom-route-refresh-2026-11-30.json). All four scenes pass; scheduling tails remain recorded. Native/physical acceptance stays in M8. |
 | **M10 — Playback report** | Inspect the last play interval from Pause. | Reconcile guest frames, display requests, paints and drained PCM with the host capture. Preserve the paused game and clear the interval after a load. | **Host accepted, 2026-12-02.** [Report behavior and acceptance](#m10-playback-report). Native viewing remains M8. |
+| **M11 — Audio pipeline diagnostics** | Inspect queue pressure and playback failures. | Reconcile packet outcomes and time spent waiting with the real audio adapter and controlled player. Preserve the two-packet queue and reset isolation. | **Host accepted, 2026-12-02.** [MMAPI checks](#m11-audio-report). Physical audio measurements remain M8. |
 
-M1–M4, M6, M7, M9 and M10 are host milestones with separate CLDC portability checks.
+M1–M4, M6, M7 and M9–M11 are host milestones with separate CLDC portability checks.
 M5 is the approved preview publication, not a claim of full game accuracy or
 physical phone qualification. Their detailed evidence stays linked above.
 
@@ -238,7 +251,7 @@ performance remain explicit target checks; host doubles do not pass them.
 
 ## Current validation
 
-- **0.9.3-SNAPSHOT** passes **5312 host tests**, **4976 exported-core tests**
+- **0.9.3-SNAPSHOT** passes **5315 host tests**, **4976 exported-core tests**
   and **4976 tests against the SDK's ECJ/CLDC classes**, with no failures or
   skips. The SDK/RAPC build passes.
 - The **0.9.2** candidate produces two COD siblings. Its MIDlet JAR reproduces all 3600 M9 frames,

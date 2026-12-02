@@ -100,13 +100,13 @@ class PhonePlaybackAcceptanceTest {
             assertThat(h.formText(0).lines()).contains(
                     "Speed: 1x", "Frame skip: 1 in 6", "Guest frames: " + guest,
                     "Presentation requests: " + shown, "Skipped by display settings: " + (guest - shown),
-                    "Drawn frames: 1", "Guest PCM frames drained: "
+                    "Drawn frames: 1", "MMAPI unavailable on the host test adapter", "Guest PCM frames drained: "
                             + (after.memory.clockedAudio().producedFrames() - before.memory.clockedAudio().producedFrames()));
             h.command("Back");
             assertThat(h.save(1)).as("opening the report leaves the paused machine untouched").isEqualTo(afterBytes);
             h.load(0);
             h.select("Playback report"); h.awaitTitle("Playback report");
-            assertThat(h.formText(0)).contains("Play the game to collect a report.");
+            assertThat(h.formText(0)).contains("Play the game to collect a report.").doesNotContain("MMAPI");
             h.command("Back");
 
             h.reopen(); h.select("Display & audio");

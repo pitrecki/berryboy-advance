@@ -6,6 +6,8 @@
   paints, frame deadline misses and drained PCM for the last play interval.
 - Discard queued audio after an MMAPI player error and allow playback to
   recover on the next audio reset.
+- Show MMAPI packet outcomes, queue depth and time spent waiting for space
+  in the playback report. Retain the last audio error through pause.
 
 ## 0.9.2 — 2026-12-02 (preview)
 

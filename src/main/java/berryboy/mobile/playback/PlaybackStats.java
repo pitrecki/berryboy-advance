@@ -25,6 +25,8 @@ public final class PlaybackStats {
         frames = submitted = pcmFrames = elapsed = lateFrames = worstLateness = 0;
     }
 
+    public boolean hasFrames() { return frames != 0; }
+
     /** The frame finished and its PCM was drained; ready is sampled before any pacing wait. */
     public void frame(int samples, boolean offered, long ready, long deadline) {
         frames++;

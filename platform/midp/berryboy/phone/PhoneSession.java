@@ -112,7 +112,9 @@ final class PhoneSession implements Runnable {
                         if (!wasPaused) { if (audio != null) audio.reset(); flushBackup(); }
                         if (machine != null) machine.memory.setPressedKeys(0);
                         if (operation == REPORT) {
-                            view.playbackReport(playbackStats.summary(view.paintedFrames()));
+                            String report = playbackStats.summary(view.paintedFrames());
+                            if (audio != null && playbackStats.hasFrames()) report += "\n\n" + audio.summary();
+                            view.playbackReport(report);
                             synchronized (this) { busy = false; }
                         }
                         wasPaused = true; continue;
@@ -133,6 +135,7 @@ final class PhoneSession implements Runnable {
                         wallOrigin = System.currentTimeMillis(); cycleOrigin = machine.clock.now();
                         rateOrigin = wallOrigin; paintOrigin = view.beginPlaybackInterval(); drawTenths = 0;
                         playbackStats.begin(wallOrigin, paintOrigin, options.speed(), options.frameSkip());
+                        if (audio != null) audio.beginInterval();
                         presentation.reset(); wasPaused = false;
                     }
                     machine.memory.setPressedKeys(held);
